@@ -9,8 +9,9 @@
     function fail() {
       if (!box) return
       img.remove()
-      box.classList.add("is-fallback")
+      box.classList.add("type-cover")
       box.classList.remove("is-mark")
+      box.classList.remove("is-fallback")
     }
     function measure() {
       if (!box || !img.isConnected) return
@@ -164,11 +165,11 @@
       var oldCap = fig.querySelector(".img-credit")
       if (oldImg) oldImg.remove()
       if (oldCap) oldCap.remove()
-      var sketch = document.querySelector("#sketch-bank [data-kind='" + (item.kind || "report") + "']")
-      var illus = fig.querySelector(".illus")
-      if (sketch && illus) illus.innerHTML = sketch.innerHTML
-      fig.className = "frame dialog-frame kind-" + (item.kind || "report")
+      fig.className = "frame dialog-frame type-cover kind-" + (item.kind || "report")
+      var name = fig.querySelector("b")
+      if (name) name.textContent = item.title || ""
       if (item.imageUrl) {
+        fig.classList.remove("type-cover")
         fig.classList.remove("is-fallback")
         var src = String(item.imageUrl).replace(/^http:\/\//, "https://")
         if (/logo|wordmark|\.svg(?:$|\?)/i.test(src)) fig.classList.add("is-mark")

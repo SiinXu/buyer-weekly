@@ -15,21 +15,19 @@ function imageIsMark(url) {
   return /logo|wordmark|\.svg(?:$|\?)/i.test(url || "")
 }
 
-function frameHtml({ url, kind, ratio = "thumb", name = "" }) {
+function frameHtml({ url, kind, ratio = "thumb", name = "", meta = "" }) {
   const src = httpsImage(url)
   const mark = src && imageIsMark(src)
-  const classes = ["frame", ratio, `kind-${kind || "report"}`, src ? "" : "is-fallback", mark ? "is-mark" : ""].filter(Boolean)
-  const img = src
-    ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.remove();this.parentElement.classList.add('is-fallback');this.parentElement.classList.remove('is-mark')">`
-    : ""
-  const type = name ? `<b class="cover-name">${esc(name)}</b>` : ""
-  return `<figure class="${classes.join(" ")}">${img}<span class="illus">${coverSketch(kind)}</span>${type}</figure>`
+  const type = `<b>${esc(name || "")}</b>${meta ? `<span>${esc(meta)}</span>` : ""}`
+  if (!src) return `<figure class="frame type-cover ${ratio} kind-${kind || "report"}">${type}</figure>`
+  const classes = ["frame", ratio, `kind-${kind || "report"}`, mark ? "is-mark" : ""].filter(Boolean)
+  return `<figure class="${classes.join(" ")}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.remove();this.parentElement.classList.add('type-cover');this.parentElement.classList.remove('is-mark')">${type}</figure>`
 }
 
 function fontHref(lang) {
-  const families = ["Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;1,9..144,500", "Newsreader:opsz,wght@16..72,400;16..72,500", "Outfit:wght@400;500"]
-  if (lang === "zh-CN") families.push("Noto+Serif+SC:wght@520;640", "Noto+Sans+SC:wght@500")
-  else if (lang === "zh-TW") families.push("Noto+Serif+TC:wght@520;640", "Noto+Sans+TC:wght@500")
+  const families = ["Bodoni+Moda:opsz,wght@6..96,500;6..96,700", "Inter:wght@400;500;600"]
+  if (lang === "zh-CN") families.push("Noto+Serif+SC:wght@700", "Noto+Sans+SC:wght@500")
+  else if (lang === "zh-TW") families.push("Noto+Serif+TC:wght@700", "Noto+Sans+TC:wght@500")
   else if (lang === "ja") families.push("Noto+Sans+JP:wght@500")
   else if (lang === "ko") families.push("Noto+Sans+KR:wght@500")
   return `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join("&")}&display=swap`
@@ -89,8 +87,8 @@ ${alts}
 <meta property="og:image" content="${esc(abs(origin, base, "/assets/og.svg"))}">
 <meta property="og:locale" content="${esc(lang.replace("-", "_"))}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${esc(base)}/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -189,16 +187,15 @@ export function homePage(ctx) {
   const medium = rest.slice(0, 2)
   const briefs = rest.slice(2, 8)
   const stat = (key) => STATS[key][lang] || STATS[key].en
-  const main = `<section class="hero-stage wrap rise">
+  const main = `<section class="hero-bleed">
+      <div class="hero-photo">
+        ${lead ? storyCard(lang, lead, true) : ""}
+      </div>
       <div class="hero-copy">
         <p class="kicker">${esc(t.latest)} · ${esc(formatDate(issue?.titleDate || calendar.updatedAt.slice(0, 10), lang))}</p>
         <h1><em>${esc(label)}</em></h1>
         <p class="dek">${esc(t.dek)}</p>
         <p class="ago-line">${agoTime(lang, fetchedAt)}</p>
-      </div>
-      <div class="hero-visual">
-        ${lead ? storyCard(lang, lead, true) : ""}
-        <div class="hero-fig">${heroDrawing()}</div>
       </div>
     </section>
     ${banner(issue, calendar, lang)}
@@ -291,7 +288,7 @@ function storyCard(lang, story, lead) {
     : ""
   return `<article class="story ${lead ? "lead" : "side-story"}">
       <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb" })}
+      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb", name: storyTitle(lang, story) })}
       <p class="kicker k">${categoryIcon(story.kind)} ${esc(tag)} · ${esc(who)}</p>
       <h3>${esc(storyTitle(lang, story))}</h3>
       <p class="summary${lead ? " drop" : ""}">${esc(storySummary(lang, story))}</p>
@@ -307,7 +304,7 @@ function briefCard(lang, story) {
     : ""
   return `<article class="brief">
     <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-    <span class="chip kind-${esc(story.kind || "report")}${src ? "" : " is-fallback"}${src && imageIsMark(src) ? " is-mark" : ""}">${photo}${coverSketch(story.kind)}</span>
+    <span class="chip kind-${esc(story.kind || "report")}${src ? "" : " type-cover"}${src && imageIsMark(src) ? " is-mark" : ""}">${photo}</span>
     <h3>${esc(storyTitle(lang, story))}</h3>
     <p>${esc(t.kinds[story.kind] || t.kinds.report)}</p>
   </article>`
@@ -323,7 +320,7 @@ function ticket(lang, event) {
     : ""
   return `<article class="ticket">
     <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
-    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster" })}
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: label, meta: formatShortRange(event.start, event.end, lang) })}
     <span class="when">${esc(formatShortRange(event.start, event.end, lang))}</span>
     <strong>${esc(label)}</strong>
     <em>${esc(t.kinds[event.kind] || "")}${place ? ` · ${esc(place)}` : ""}</em>
@@ -335,7 +332,7 @@ function tile(lang, event) {
   const label = displayEventName(event.name, lang)
   return `<article class="tile kind-${esc(event.kind || "fair")}">
     <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
-    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster" })}
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: label, meta: formatShortRange(event.start, event.end, lang) })}
     <strong>${esc(label)}</strong>
     <span>${esc(formatShortRange(event.start, event.end, lang))}</span>
   </article>`
@@ -392,8 +389,8 @@ function dialogHtml(lang, previews) {
   return `<div class="overlay" data-overlay hidden>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" tabindex="-1">
       <button type="button" class="close" data-close>${esc(chrome(lang, "close"))}</button>
-      <figure class="frame dialog-frame is-fallback kind-report" data-figure>
-        <span class="illus">${coverSketch("report")}</span>
+      <figure class="frame dialog-frame type-cover kind-report" data-figure>
+        <b></b>
       </figure>
       <p class="kicker" data-kicker></p>
       <h2 id="preview-title" data-title></h2>
@@ -461,7 +458,7 @@ export function calendarPage(ctx) {
       ${events.map((e) => {
         const label = displayEventName(e.name, lang)
         const where = [displayVenue(e.venue, lang), cityName(e.cityKey, lang)].filter(Boolean).join(" · ")
-        return `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(label)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatShortRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster" })}<div class="agenda-copy"><strong>${esc(label)}</strong><span>${esc(t.kinds[e.kind] || "")}${where ? " · " + esc(where) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`
+        return `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(label)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatShortRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster", name: label, meta: [cityName(e.cityKey, lang), formatShortRange(e.start, e.end, lang)].filter(Boolean).join(" · ") })}<div class="agenda-copy"><strong>${esc(label)}</strong><span>${esc(t.kinds[e.kind] || "")}${where ? " · " + esc(where) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`
       }).join("")}
     </section>`
   }).join("")

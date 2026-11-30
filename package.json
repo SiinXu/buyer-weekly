@@ -1,0 +1,16 @@
+{
+  "name": "buyer-weekly",
+  "private": true,
+  "type": "module",
+  "description": "Buyer Weekly, a static folio of independent designer news, trade fairs, and showroom dates.",
+  "scripts": {
+    "pipeline": "node scripts/pipeline.mjs",
+    "pipeline:issue": "node scripts/pipeline.mjs --issue",
+    "pipeline:calendar": "node scripts/pipeline.mjs --calendar",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

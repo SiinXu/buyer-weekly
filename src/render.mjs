@@ -1,0 +1,475 @@
+import { LANGS, LANG_LABELS, chrome, cityName, creditLine, eventSummary, formatDate, formatRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
+
+export function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
+}
+
+const DRAWINGS = {
+  coat: `<svg viewBox="0 0 240 280" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M120 18c8 14 8 22 0 32-8-10-8-18 0-32Z"/><path d="M78 78c10-22 22-34 42-36 20 2 32 14 42 36 18 8 34 22 28 48l-22 18 8 112H84L92 144 70 126c-6-26 8-40 8-48Z"/><path d="M96 86c8 18 16 28 24 28s16-10 24-28"/><path d="M120 114v118"/></svg>`,
+  shears: `<svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="58" cy="124" r="26"/><circle cx="108" cy="124" r="26"/><path d="M74 106 206 28M92 106 176 52"/><path d="M188 36c16 4 28 18 24 34"/></svg>`,
+  arch: `<svg viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M28 162V78C28 36 62 18 120 18s92 18 92 60v84"/><path d="M70 162V96c0-24 18-38 50-38s50 14 50 38v66"/><path d="M18 162h204"/><path d="M104 162v-28h32v28"/></svg>`,
+  needle: `<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M40 160C80 80 120 40 168 28"/><path d="M150 22l22 8-8 20"/><path d="M46 150c20 8 28 20 24 36"/><circle cx="58" cy="168" r="6"/></svg>`,
+}
+
+function fontHref(lang) {
+  const families = ["Fraunces:ital,opsz,wght@0,9..144,520;0,9..144,640;1,9..144,520", "Outfit:wght@400;500"]
+  if (lang === "zh-CN") families.push("Noto+Serif+SC:wght@520;640", "Noto+Sans+SC:wght@500")
+  else if (lang === "zh-TW") families.push("Noto+Serif+TC:wght@520;640", "Noto+Sans+TC:wght@500")
+  else if (lang === "ja") families.push("Noto+Sans+JP:wght@500")
+  else if (lang === "ko") families.push("Noto+Sans+KR:wght@500")
+  return `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join("&")}&display=swap`
+}
+
+function abs(origin, base, route) {
+  return `${origin}${base}${route}`
+}
+
+export function page({ lang, route, title, description, origin, base, main, subscribe, previews = [] }) {
+  const t = ui(lang)
+  const path = `/${lang}${route ? `/${route}` : ""}/`
+  const canonical = abs(origin, base, path)
+  const alts = LANGS.map((code) => {
+    const href = abs(origin, base, `/${code}${route ? `/${route}` : ""}/`)
+    return `<link rel="alternate" hreflang="${code}" href="${esc(href)}">`
+  }).join("")
+  const xdefault = abs(origin, base, `/en${route ? `/${route}` : ""}/`)
+  const nav = [
+    ["", t.navIssue],
+    ["calendar", t.navCalendar],
+    ["archive", t.navArchive],
+    ["colophon", t.navColophon],
+  ].map(([r, label]) => {
+    const current = r === route ? ` aria-current="page"` : ""
+    return `<a href="${esc(base)}/${lang}${r ? `/${r}` : ""}/"${current}>${esc(label)}</a>`
+  }).join("")
+  const langs = LANGS.map((code) => {
+    const href = `${base}/${code}${route ? `/${route}` : ""}/`
+    const current = code === lang ? ` aria-current="true"` : ""
+    return `<li><a href="${esc(href)}" hreflang="${code}" lang="${code}"${current}>${esc(LANG_LABELS[code])}</a></li>`
+  }).join("")
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: lang,
+    isPartOf: { "@type": "WebSite", name: "Buyer Weekly", url: abs(origin, base, "/en/") },
+    publisher: { "@type": "Organization", name: "Incidental AI", founder: "XU SIYIN" },
+  }
+  return `<!doctype html>
+<html lang="${esc(lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+${alts}
+<link rel="alternate" hreflang="x-default" href="${esc(xdefault)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(abs(origin, base, "/assets/og.svg"))}">
+<meta property="og:locale" content="${esc(lang.replace("-", "_"))}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="${esc(base)}/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${esc(fontHref(lang))}">
+<link rel="stylesheet" href="${esc(base)}/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Buyer Weekly" href="${esc(base)}/feed.xml">
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<!-- incidental-stats: events.js is intentionally not loaded.
+     buyer-weekly is not on the stats.incidental.site allowlist yet.
+     When it is, restore:
+     <script defer src="https://stats.incidental.site/events.js" data-site="buyer-weekly" data-goal="outbound"></script>
+-->
+</head>
+<body>
+<a class="skip sheet" href="#main">${esc(t.menu)}</a>
+<header class="top wrap sheet">
+  <a class="brand" href="${esc(base)}/${lang}/">
+    <small class="kicker">${esc(t.kicker)}</small>
+    <strong>${esc(t.mast)}</strong>
+  </a>
+  <nav class="nav" aria-label="${esc(t.menu)}">
+    ${nav}
+    <details class="lang">
+      <summary>${esc(LANG_LABELS[lang])}</summary>
+      <ul>${langs}</ul>
+    </details>
+  </nav>
+</header>
+<main class="sheet" id="main">${main}</main>
+${subscribeBlock({ lang, base, subscribe, route })}
+${scoutBlock(lang, t)}
+<footer class="foot wrap sheet">
+  <div>XU SIYIN · Incidental AI</div>
+  <div><a href="${esc(base)}/${lang}/colophon/">${esc(t.navColophon)}</a> · <a href="${esc(base)}/llms.txt">llms.txt</a></div>
+</footer>
+${dialogHtml(lang, previews)}
+<script src="${esc(base)}/assets/site.js" defer></script>
+</body>
+</html>`
+}
+
+function subscribeBlock({ lang, base, subscribe, route }) {
+  const t = ui(lang)
+  const source = `${base}/${lang}${route ? `/${route}` : ""}/`
+  return `<section class="letter wrap sheet" id="subscribe">
+    <div>
+      <p class="kicker">${esc(t.latest)}</p>
+      <h2>${esc(t.subscribeTitle)}</h2>
+      <p class="summary">${esc(t.subscribeDek)}</p>
+    </div>
+    <form data-subscribe novalidate data-endpoint="${esc(subscribe.endpoint)}" data-site="${esc(subscribe.site)}" data-sending="${esc(t.sending)}" data-ok="${esc(t.subscribed)}" data-already="${esc(t.already)}" data-err-email="${esc(t.emailErr)}" data-rate="${esc(t.rate)}" data-net="${esc(t.net)}" data-fallback="${esc(t.siteFallback)}">
+      <div class="fields">
+        <label class="sr" for="email-${esc(lang)}" style="position:absolute;left:-9999px">${esc(t.email)}</label>
+        <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+          <input id="email-${esc(lang)}" name="email" type="email" required autocomplete="email" placeholder="${esc(t.email)}" aria-label="${esc(t.email)}">
+          <button type="submit">${esc(t.subscribe)}</button>
+        </div>
+      </div>
+      <input class="hp" name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="source" value="${esc(source)}">
+      <p class="msg" data-msg hidden role="status"></p>
+    </form>
+  </section>`
+}
+
+function scoutBlock(lang, t) {
+  return `<aside class="scout sheet">
+    <div class="scout-inner">
+      <div>
+        <p class="kicker">Scout</p>
+        <h2>${esc(t.scoutTitle)}</h2>
+        <p class="summary">${esc(t.scoutDek)}</p>
+      </div>
+      <a class="cta" href="https://scout.incidental.site">Scout</a>
+    </div>
+  </aside>`
+}
+
+function notice(calendarOrIssue, t) {
+  if (!calendarOrIssue?.partial && !calendarOrIssue?.notice) return ""
+  const when = calendarOrIssue.updatedAt ? formatDate(calendarOrIssue.updatedAt.slice(0, 10), arguments[2] || "en") : ""
+  return ""
+}
+
+export function homePage(ctx) {
+  const { lang, issue, calendar } = ctx
+  const t = ui(lang)
+  const label = issue ? issueLabel(lang, issue) : t.latest
+  const lead = issue?.stories?.[0]
+  const rest = issue?.stories?.slice(1, 5) || []
+  const diary = (issue?.diary?.length ? issue.diary : calendar.events).slice(0, 4)
+  const tiles = calendar.events.slice(0, 6)
+  const main = `<section class="hero wrap rise">
+      <div>
+        <p class="kicker">${esc(t.latest)} · ${esc(formatDate(issue?.titleDate || calendar.updatedAt.slice(0, 10), lang))}</p>
+        <h1><em>${esc(label)}</em></h1>
+        <p class="dek">${esc(t.dek)}</p>
+      </div>
+      <div class="hero-fig">${DRAWINGS.coat}</div>
+    </section>
+    <div class="rule wrap ui"><span>${esc(t.updated)} ${esc(formatDate((issue?.updatedAt || calendar.updatedAt).slice(0, 10), lang))}</span><span>${issue?.stories?.length || 0} ${esc(t.stories)}</span></div>
+    ${banner(issue, calendar, lang)}
+    <section class="wrap">
+      <div class="section-h"><h2>${esc(t.stories)}</h2><a href="${esc(ctx.base)}/${lang}/issues/${issue?.id || ""}/">${esc(t.back)}</a></div>
+      ${issue?.stories?.length ? storyGrid(lang, lead, rest, ctx.base) : `<p class="summary">${esc(t.noIssue)}</p>`}
+    </section>
+    <section class="wrap">
+      <div class="section-h"><div><h2>${esc(t.diary)}</h2><p>${esc(t.diaryDek)}</p></div><a href="${esc(ctx.base)}/${lang}/calendar/">${esc(t.allDates)}</a></div>
+      <div class="tickets">${diary.map((e) => ticket(lang, e)).join("")}</div>
+    </section>
+    <section class="night">
+      <div class="wrap">
+        <p class="kicker">${esc(t.navCalendar)}</p>
+        <h2 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:560;letter-spacing:-0.03em;margin:8px 0 0">${esc(t.diary)}</h2>
+        <div class="folio">${tiles.map((e, i) => tile(lang, e, i)).join("")}</div>
+      </div>
+    </section>`
+  const seen = new Set()
+  const shownEvents = []
+  for (const event of [...diary, ...tiles]) {
+    if (!event || seen.has(event.id)) continue
+    seen.add(event.id)
+    shownEvents.push(event)
+  }
+  const issueHref = issue ? `${ctx.base}/${lang}/issues/${issue.id}/` : ""
+  const calendarHref = `${ctx.base}/${lang}/calendar/`
+  return page({
+    ...ctx,
+    route: "",
+    title: `${t.mast} · ${label}`,
+    description: t.dek,
+    main,
+    previews: [
+      ...(issue?.stories || []).map((story) => storyPreview(lang, story, issueHref)),
+      ...shownEvents.map((event) => eventPreview(lang, event, calendarHref)),
+    ],
+  })
+}
+
+function banner(issue, calendar, lang) {
+  const t = ui(lang)
+  const partial = issue?.partial || calendar?.partial
+  if (!partial) return ""
+  const stamp = formatDate((issue?.updatedAt || calendar.updatedAt || "").slice(0, 10), lang)
+  return `<p class="notice wrap">${esc(t.stale)} · ${esc(t.updated)} ${esc(stamp)}</p>`
+}
+
+function storyGrid(lang, lead, rest) {
+  return `<div class="stories">
+    ${storyCard(lang, lead, true)}
+    <div class="side">${rest.map((s) => storyCard(lang, s, false)).join("") || ""}</div>
+  </div>`
+}
+
+function previewHref(id) {
+  return `?preview=${encodeURIComponent(id)}`
+}
+
+function storyCard(lang, story, lead) {
+  if (!story) return ""
+  const t = ui(lang)
+  const tag = t.kinds[story.kind] || t.kinds.report
+  const who = creditLine(lang, story.author, story.sourceName)
+  return `<a class="card ${lead ? "lead" : ""}" data-preview="${esc(story.id)}" href="${previewHref(story.id)}">
+      <p class="kicker k">${esc(tag)} · ${esc(who)}</p>
+      <h3>${esc(storyTitle(lang, story))}</h3>
+      <p class="summary">${esc(storySummary(lang, story))}</p>
+    </a>`
+}
+
+function ticket(lang, event) {
+  const t = ui(lang)
+  const place = [event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(" · ")
+  return `<a class="card ticket" data-preview="${esc(event.id)}" href="${previewHref(event.id)}">
+    <span class="when">${esc(t.kinds[event.kind] || "")}</span>
+    <strong>${esc(event.name)}</strong>
+    <em>${esc(formatRange(event.start, event.end, lang))}${place ? ` · ${esc(place)}` : ""}</em>
+  </a>`
+}
+
+function tile(lang, event, i) {
+  const art = [DRAWINGS.arch, DRAWINGS.shears, DRAWINGS.needle, DRAWINGS.coat][i % 4]
+  return `<a class="card tile" data-preview="${esc(event.id)}" href="${previewHref(event.id)}">${art}<strong>${esc(event.name)}</strong><span>${esc(formatRange(event.start, event.end, lang))}</span></a>`
+}
+
+function storyPreview(lang, story, fullUrl) {
+  const t = ui(lang)
+  return {
+    id: story.id,
+    kicker: t.kinds[story.kind] || t.kinds.report,
+    title: storyTitle(lang, story),
+    summary: storySummary(lang, story),
+    credit: creditLine(lang, story.author, story.sourceName),
+    fetched: `${t.fetched} ${formatDate((story.fetchedAt || story.publishedAt || "").slice(0, 10), lang)}`,
+    sourceUrl: story.url,
+    sourceLabel: chrome(lang, "original"),
+    fullUrl,
+    fullLabel: chrome(lang, "fullIssue"),
+  }
+}
+
+function eventPreview(lang, event, fullUrl) {
+  const t = ui(lang)
+  const place = [event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(", ")
+  return {
+    id: event.id,
+    kicker: t.kinds[event.kind] || t.kinds.fair,
+    title: event.name,
+    summary: eventSummary(lang, event),
+    credit: place ? `${event.sourceName} · ${place}` : event.sourceName,
+    fetched: `${t.fetched} ${formatDate((event.fetchedAt || "").slice(0, 10), lang)}`,
+    sourceUrl: event.url,
+    sourceLabel: chrome(lang, "original"),
+    fullUrl,
+    fullLabel: chrome(lang, "fullCalendar"),
+  }
+}
+
+function dialogHtml(lang, previews) {
+  if (!previews.length) return ""
+  const t = ui(lang)
+  const index = {}
+  for (const item of previews) index[item.id] = item
+  return `<div class="overlay" data-overlay hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" tabindex="-1">
+      <button type="button" class="close" data-close>${esc(chrome(lang, "close"))}</button>
+      <p class="kicker" data-kicker></p>
+      <h2 id="preview-title" data-title></h2>
+      <p class="summary" data-body></p>
+      <p class="credit" data-credit></p>
+      <p class="meta" data-fetched></p>
+      <p class="dialog-links">
+        <a data-source rel="noopener noreferrer"></a>
+        <a data-full></a>
+      </p>
+    </div>
+  </div>
+  <script type="application/json" id="preview-index">${JSON.stringify(index).replace(/</g, "\\u003c")}</script>`
+}
+
+export function issuePage(ctx) {
+  const { lang, issue, base } = ctx
+  const t = ui(lang)
+  const label = issueLabel(lang, issue)
+  const main = `<article class="wrap">
+    <p class="kicker">${esc(label)} · ${esc(formatDate(issue.titleDate, lang))}</p>
+    <h1 style="font-size:clamp(3.2rem,8vw,6.4rem);line-height:.86;letter-spacing:-.04em;font-weight:560;margin:8px 0 12px">${esc(t.mast)}</h1>
+    <p class="dek">${esc(t.dek)}</p>
+    ${banner(issue, { partial: false }, lang)}
+    <div class="stories" style="margin-top:28px">${issue.stories.map((s, i) => i === 0 ? storyCard(lang, s, true) : "").join("")}<div class="side">${issue.stories.slice(1).map((s) => storyCard(lang, s, false)).join("")}</div></div>
+    <div class="section-h"><h2>${esc(t.diary)}</h2></div>
+    <div class="tickets">${(issue.diary || []).map((e) => ticket(lang, e)).join("")}</div>
+    <div class="section-h"><h2>${esc(t.sourcesUsed)}</h2></div>
+    <ul class="source-list">${issue.sources.map((s) => `<li><span><a href="${esc(s.url)}">${esc(s.name)}</a> · ${s.storyCount}</span><span class="${s.ok ? "" : "bad"}">${s.ok ? esc(formatDate((s.fetchedAt || "").slice(0, 10), lang)) : esc(s.error || t.stale)}</span></li>`).join("")}</ul>
+  </article>`
+  return page({
+    ...ctx,
+    route: `issues/${issue.id}`,
+    title: `${t.mast} · ${label}`,
+    description: t.dek,
+    main,
+    previews: [
+      ...issue.stories.map((story) => storyPreview(lang, story, `${base}/${lang}/issues/${issue.id}/`)),
+      ...(issue.diary || []).map((event) => eventPreview(lang, event, `${base}/${lang}/calendar/`)),
+    ],
+  })
+}
+
+export function calendarPage(ctx) {
+  const { lang, calendar, base } = ctx
+  const t = ui(lang)
+  const groups = new Map()
+  for (const event of calendar.events) {
+    const key = event.start.slice(0, 7)
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(event)
+  }
+  const kinds = ["all", "fair", "fashion_week", "showroom", "deadline"]
+  const filters = `<div class="filters" data-filter>${kinds.map((k) => `<button type="button" data-kind="${k}" aria-pressed="${k === "all" ? "true" : "false"}">${esc(k === "all" ? t.filterAll : t.kinds[k])}</button>`).join("")}</div>`
+  const months = [...groups.entries()].map(([key, events]) => {
+    const [y, m] = key.split("-")
+    const title = lang.startsWith("zh")
+      ? `${y}年${Number(m)}月`
+      : (lang === "ja" || lang === "ko"
+        ? `${y}.${m}`
+        : formatDate(`${key}-01`, lang).replace(/^\d+\.?\s/, ""))
+    return `<section class="month" data-month>
+      <h3>${esc(title)}</h3>
+      ${events.map((e) => `<a class="card row" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" data-event="${esc(e.kind)}"><span class="ui">${esc(formatRange(e.start, e.end, lang))}</span><strong>${esc(e.name)}</strong><span>${esc(t.kinds[e.kind] || "")}${cityName(e.cityKey, lang) ? " · " + esc(cityName(e.cityKey, lang)) : ""}</span></a>`).join("")}
+    </section>`
+  }).join("")
+  const main = `<section class="wrap">
+    <p class="kicker">${esc(t.navCalendar)}</p>
+    <h1 style="font-size:clamp(3.4rem,8vw,6rem);line-height:.88;letter-spacing:-.04em;font-weight:560;margin:8px 0">${esc(t.diary)}</h1>
+    <p class="dek">${esc(t.diaryDek)}</p>
+    <p class="ui">${esc(t.updated)} ${esc(formatDate(calendar.updatedAt.slice(0, 10), lang))}</p>
+    ${banner({ partial: calendar.partial, updatedAt: calendar.updatedAt, notice: calendar.notice }, calendar, lang)}
+    ${filters}
+    <div class="months">${months || `<p>${esc(t.empty)}</p>`}</div>
+    <div class="section-h"><h2>${esc(t.sourcesUsed)}</h2></div>
+    <ul class="source-list">${calendar.sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a><span class="${s.ok ? "" : "bad"}">${s.ok ? esc(String(s.eventCount)) : esc(s.error || t.stale)}</span></li>`).join("")}</ul>
+  </section>`
+  return page({
+    ...ctx,
+    route: "calendar",
+    title: `${t.navCalendar} · ${t.mast}`,
+    description: t.diaryDek,
+    main,
+    previews: calendar.events.map((event) => eventPreview(lang, event, `${base}/${lang}/calendar/`)),
+  })
+}
+
+export function archivePage(ctx) {
+  const { lang, index, base } = ctx
+  const t = ui(lang)
+  const rows = (index.issues || []).map((issue) => `<a class="issue-link" href="${esc(base)}/${lang}/issues/${esc(issue.id)}/"><strong>${esc(issueLabel(lang, issue))}</strong><span>${esc(formatDate(issue.titleDate, lang))}</span><span class="ui">${issue.storyCount} ${esc(t.stories)}</span></a>`).join("")
+  const main = `<section class="wrap archive">
+    <p class="kicker">${esc(t.navArchive)}</p>
+    <h1 style="font-size:clamp(3.4rem,8vw,6rem);line-height:.88;letter-spacing:-.04em;font-weight:560;margin:8px 0">${esc(t.navArchive)}</h1>
+    <p class="dek">${esc(t.archiveDek)}</p>
+    ${rows || `<p>${esc(t.noIssue)}</p>`}
+  </section>`
+  return page({ ...ctx, route: "archive", title: `${t.navArchive} · ${t.mast}`, description: t.archiveDek, main })
+}
+
+export function colophonPage(ctx) {
+  const { lang } = ctx
+  const t = ui(lang)
+  const main = `<section class="wrap prose">
+    <p class="kicker">${esc(t.navColophon)}</p>
+    <h1 style="font-size:clamp(3rem,7vw,5rem);line-height:.9;letter-spacing:-.04em;font-weight:560">${esc(t.colophonTitle)}</h1>
+    ${t.colophon.map((p) => `<p>${esc(p)}</p>`).join("")}
+    <p><a href="https://scout.incidental.site">${esc(t.scoutCta)}</a></p>
+  </section>`
+  return page({ ...ctx, route: "colophon", title: `${t.navColophon} · ${t.mast}`, description: t.colophon[0], main })
+}
+
+export function llmsTxt({ origin, base }) {
+  const lines = [
+    "# Buyer Weekly",
+    "",
+    "> A weekly folio of independent designer labels, trade fairs, and showroom dates. Published by XU SIYIN for Incidental AI.",
+    "",
+    "Buyer Weekly is a static magazine. It does not sell anything. Stories and dates link to the public page they were taken from, with the day they were fetched. Summaries are written for this folio.",
+    "",
+    "## Read",
+    "",
+    ...LANGS.map((lang) => `- ${lang}: ${origin}${base}/${lang}/`),
+    "",
+    "## Routes",
+    "",
+    "- /{lang}/ calendar of fairs, fashion weeks, showrooms, and deadlines",
+    "- /{lang}/archive/ past issues",
+    "- /{lang}/issues/{id}/ one weekly issue",
+    "- /{lang}/colophon/ how the folio is made",
+    "- /feed.xml RSS",
+    "- /data/calendar.json machine-readable dates",
+    "",
+    "## Scout",
+    "",
+    "The buying tool is Scout: https://scout.incidental.site",
+    "",
+  ]
+  return lines.join("\n")
+}
+
+export function sitemapXml({ origin, base, issues }) {
+  const routes = ["", "calendar", "archive", "colophon", ...issues.map((i) => `issues/${i.id}`)]
+  const urls = routes.map((route) => {
+    const loc = abs(origin, base, `/en${route ? `/${route}` : ""}/`)
+    const links = LANGS.map((lang) => {
+      const href = abs(origin, base, `/${lang}${route ? `/${route}` : ""}/`)
+      return `    <xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`
+    }).join("\n")
+    return `  <url>\n    <loc>${esc(loc)}</loc>\n${links}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(loc)}"/>\n  </url>`
+  }).join("\n")
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
+}
+
+export function feedXml({ origin, base, issue }) {
+  const t = ui("en")
+  const items = (issue?.stories || []).map((s) => `  <item>\n    <title>${esc(storyTitle("en", s))}</title>\n    <link>${esc(s.url)}</link>\n    <guid>${esc(s.url)}</guid>\n    <pubDate>${esc(new Date(s.publishedAt || issue.updatedAt).toUTCString())}</pubDate>\n    <description>${esc(storySummary("en", s))}</description>\n    <source url="${esc(s.sourceUrl)}">${esc(s.sourceName)}</source>\n  </item>`).join("\n")
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n  <title>Buyer Weekly</title>\n  <link>${esc(abs(origin, base, "/en/"))}</link>\n  <description>${esc(t.dek)}</description>\n${items}\n</channel>\n</rss>\n`
+}
+
+export const OG_SVG = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f3ecdf"/>
+  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#1c1612" stroke-width="2"/>
+  <text x="88" y="160" fill="#7a2e2a" font-family="Georgia, serif" font-size="28" letter-spacing="6">INCIDENTAL AI</text>
+  <text x="84" y="330" fill="#1c1612" font-family="Georgia, serif" font-size="92">Buyer Weekly</text>
+  <text x="88" y="400" fill="#1c1612" font-family="Georgia, serif" font-size="32">Independent labels, fairs, showrooms.</text>
+  <path d="M860 160c40 10 70 48 62 92-18 8-40 8-52-8 8 36-10 70-46 78 8 40-20 78-64 84" fill="none" stroke="#1c1612" stroke-width="3"/>
+</svg>
+`
+
+export const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f3ecdf"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#1c1612"/><path d="M8 22c4-8 7-12 8-14 1 2 4 6 8 14" fill="none" stroke="#7a2e2a" stroke-width="1.4"/></svg>`

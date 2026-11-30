@@ -302,7 +302,8 @@ button:disabled { opacity: 0.6; }
 .msg[data-state="ok"] { color: var(--ink); }
 .msg[data-state="err"] { color: var(--blood); }
 
-.scout { margin: 0; background: var(--olive); color: #f3ecdf; padding: 42px 0; }
+.scout { margin: 0; background: var(--olive); color: #f6efe4; padding: 42px 0; }
+.scout h2, .scout .summary, .scout p { color: #f6efe4; }
 .scout .wrap { display: contents; }
 .scout-inner { width: min(1180px, calc(100% - 40px)); margin: 0 auto; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: end; }
 .scout a.cta {

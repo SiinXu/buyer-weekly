@@ -70,7 +70,7 @@ for (const event of calendar.events) {
   for (const lang of LANGS) {
     const text = eventSummary(lang, event)
     if (!text) fail(`empty event summary ${event.id} ${lang}`)
-    if (lang !== "zh-CN" && lang !== "zh-TW" && han.test(text)) fail(`Han in event summary ${lang} ${event.id}: ${text}`)
+    if (lang !== "zh-CN" && lang !== "zh-TW" && lang !== "ja" && han.test(text)) fail(`Han in event summary ${lang} ${event.id}: ${text}`)
   }
 }
 
@@ -83,7 +83,7 @@ for (const story of issue.stories) {
   if (!story.fetchedAt) fail(`story missing fetchedAt ${story.id}`)
   for (const lang of LANGS) {
     const text = storySummary(lang, story)
-    if (lang !== "zh-CN" && lang !== "zh-TW" && han.test(text)) fail(`Han in story ${lang}: ${text}`)
+    if (lang !== "zh-CN" && lang !== "zh-TW" && lang !== "ja" && han.test(text)) fail(`Han in story ${lang}: ${text}`)
   }
 }
 
@@ -139,6 +139,13 @@ if (fs.existsSync(path.join(dist, "data/calendar.json")) || fs.existsSync(path.j
 const feedPage = JSON.parse(fs.readFileSync(path.join(dist, "data/feed/en/1.json"), "utf8"))
 const calPage = JSON.parse(fs.readFileSync(path.join(dist, "data/calendar/en/1.json"), "utf8"))
 if ((feedPage.items || []).length > 50 || (calPage.items || []).length > 50) fail("a data page has more than 50 items")
+
+const nyfw = calendar.events.find((event) => /Official NYFW/.test(event.name))
+if (!displayEventName(nyfw.name, "zh-TW").includes("紐約時裝週")) fail("zh-TW NYFW deadline name")
+if (displayEventName(nyfw.name, "ja") !== "NYFW 2027年2月 公式スケジュール申請締切") fail(`ja NYFW name: ${displayEventName(nyfw.name, "ja")}`)
+const twCal = fs.readFileSync(path.join(dist, "zh-TW/calendar/index.html"), "utf8")
+if (twCal.includes("Official NYFW")) fail("zh-TW calendar still shows Official NYFW")
+if (!twCal.includes("紐約時裝週")) fail("zh-TW calendar missing the translated NYFW name")
 
 if (failures.length) {
   console.error(failures.join("\n"))

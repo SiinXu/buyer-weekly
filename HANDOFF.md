@@ -31,6 +31,12 @@ The repo keeps `data/latest.json` and `data/calendar.json` so a failed fetch can
 
 A later page is fetched only when someone asks for more.
 
+## Images
+
+Before this pass the live folio was a text list: one small line drawing, hairline rules between items, and no photographs. The first screen is now a paper-grain cover with the lead photograph, the issue number, and a line illustration. Stories sit in a bento (large photo cards, thumbnail briefs, a burgundy / ochre / ink count band, and a dated agenda). Cards, buttons, tags and inputs are colour blocks with radius and shadow. There is no structural hairline.
+
+Each fetch stores `imageUrl` from the source page `og:image`, `twitter:image`, or the first real article image, plus `imageCredit` (the source name) and `imageCreditUrl` (the article or official event page). The hourly job runs the same image step. Tracking pixels, store badges and logos are dropped. If a picture is missing or fails to load, the card shows the category line drawing. The credit line is `Image: WWD` (translated) and links to the original page. No stock photo and no generated photo is used as a stand-in for a real event.
+
 ## How to verify
 
 ```bash

@@ -147,13 +147,33 @@ export function rssItems(xml) {
       return m ? decode(m[1]) : ""
     }
     const link = grab("link") || (body.match(/<link[^>]*href="([^"]+)"/i) || [])[1] || ""
+    const media = (body.match(/<media:content[^>]+url=["']([^"']+)["']/i) || body.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*type=["']image/i) || [])[1] || ""
     return {
       title: grab("title"),
       link: link.trim(),
       date: grab("pubDate") || grab("dc:date") || grab("published"),
       author: cleanAuthor(grab("dc:creator") || grab("creator") || grab("author")),
+      image: media,
     }
   }).filter((it) => it.title && it.link)
+}
+
+export function imageFromMarkup(html) {
+  const text = String(html || "")
+  const meta = (name) => {
+    const a = new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]+content=["']([^"']+)["']`, "i")
+    const b = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${name}["']`, "i")
+    return (text.match(a) || text.match(b) || [])[1] || ""
+  }
+  let url = meta("og:image") || meta("twitter:image") || meta("twitter:image:src")
+  if (!url) {
+    const img = text.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i)
+    url = img ? img[1] : ""
+  }
+  if (url.startsWith("//")) url = `https:${url}`
+  if (!/^https?:\/\//i.test(url)) return ""
+  if (/pixel|spacer|1x1|blank\.gif|google-play|app-store|facebook\.com\/tr|doubleclick|analytics|logo-|\/logo[./]|badge/i.test(url)) return ""
+  return url
 }
 
 export function atomEntries(xml) {

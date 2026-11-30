@@ -18,7 +18,7 @@ import {
   parseTranoi,
   parseWsn,
 } from "./lib/parse.mjs"
-import { isoWeek } from "./lib/text.mjs"
+import { imageFromMarkup, isoWeek } from "./lib/text.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dataDir = path.join(root, "data")
@@ -145,6 +145,42 @@ async function loadSource(source) {
   }
 }
 
+async function attachImages(items, previous, nowIso) {
+  const prevByUrl = new Map((previous || []).filter((item) => item?.url).map((item) => [item.url, item]))
+  for (const item of items) {
+    const old = prevByUrl.get(item.url)
+    if (item.imageUrl) {
+      item.imageCredit = item.imageCredit || item.sourceName
+      item.imageCreditUrl = item.imageCreditUrl || item.url
+      continue
+    }
+    if (old?.imageUrl) {
+      item.imageUrl = old.imageUrl
+      item.imageCredit = old.imageCredit || item.sourceName
+      item.imageCreditUrl = old.imageCreditUrl || item.url
+    }
+    const gate = await isAllowed(item.url)
+    if (!gate.allowed) {
+      console.error(`[fetch] image skipped for ${item.sourceId || "item"}: ${gate.reason}`)
+      continue
+    }
+    try {
+      const res = await fetchText(item.url, { timeout: 15000 })
+      const found = res.ok ? imageFromMarkup(res.text) : ""
+      if (found) {
+        item.imageUrl = found
+        item.imageCredit = item.sourceName
+        item.imageCreditUrl = item.url
+        item.imageFetchedAt = nowIso
+      } else if (!item.imageUrl) {
+        console.error(`[fetch] no image on ${item.url}`)
+      }
+    } catch (err) {
+      console.error(`[fetch] image failed for ${item.url}: ${err.name === "AbortError" ? "timeout" : "fetch failed"}`)
+    }
+  }
+}
+
 function previousEvents(calendar, sourceId) {
   return (calendar?.events || []).filter((e) => e.sourceId === sourceId)
 }
@@ -205,6 +241,7 @@ export async function refreshCalendar(nowIso) {
     }
   }
   events.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name))
+  await attachImages(events, prev?.events, fetchedAt)
   if (!events.length && prev?.events?.length) {
     console.error("[fetch] calendar produced no events; keeping the previous snapshot")
     return prev
@@ -316,6 +353,7 @@ export async function refreshIssue(nowIso, calendar) {
     })
   }
   const unique = dedupeStories(stories).sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || "")).slice(0, 12)
+  await attachImages(unique, prevIssue?.stories, nowIso)
   const diary = (calendar?.events || []).filter((e) => e.end >= today).slice(0, 8).map((e) => ({
     id: e.id,
     name: e.name,
@@ -328,6 +366,9 @@ export async function refreshIssue(nowIso, calendar) {
     sourceName: e.sourceName,
     sourceUrl: e.sourceUrl,
     fetchedAt: e.fetchedAt,
+    imageUrl: e.imageUrl || "",
+    imageCredit: e.imageCredit || "",
+    imageCreditUrl: e.imageCreditUrl || "",
   }))
   if (!unique.length && prevIssue?.stories?.length) {
     console.error("[fetch] issue produced no stories; keeping the previous issue")
@@ -401,6 +442,7 @@ export async function refreshLatest(nowIso, calendar) {
     }
   }
   const unique = dedupeStories(stories).sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || "")).slice(0, 12)
+  await attachImages(unique, prev?.stories, nowIso)
   if (!unique.length && prev?.stories?.length) {
     console.error("[fetch] latest feed produced no stories; keeping the previous feed")
     return prev

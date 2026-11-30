@@ -123,6 +123,32 @@
   var ignorePop = false
 
   function fill(item) {
+    var fig = overlay.querySelector("[data-figure]")
+    if (fig) {
+      var oldImg = fig.querySelector("img")
+      var oldCap = fig.querySelector(".img-credit")
+      if (oldImg) oldImg.remove()
+      if (oldCap) oldCap.remove()
+      if (item.imageUrl) {
+        fig.classList.remove("is-fallback")
+        var img = document.createElement("img")
+        img.alt = ""
+        img.loading = "lazy"
+        img.width = 1200
+        img.height = 800
+        img.src = item.imageUrl
+        img.addEventListener("error", function () { img.remove(); fig.classList.add("is-fallback") })
+        fig.insertBefore(img, fig.firstChild)
+        if (item.imageCredit) {
+          var cap = document.createElement("a")
+          cap.className = "img-credit"
+          cap.rel = "noopener noreferrer"
+          cap.href = item.imageCreditUrl || item.sourceUrl || "#"
+          cap.textContent = (item.imageWord || "Image") + ": " + item.imageCredit
+          fig.appendChild(cap)
+        }
+      } else fig.classList.add("is-fallback")
+    }
     overlay.querySelector("[data-kicker]").textContent = item.kicker || ""
     overlay.querySelector("[data-title]").textContent = item.title || ""
     overlay.querySelector("[data-body]").textContent = item.summary || ""

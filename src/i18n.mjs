@@ -918,6 +918,13 @@ export const CHROME = {
   fullIssue: { en: "Full issue", "zh-CN": "完整一期", "zh-TW": "完整一期", ja: "このイシュー", ko: "이번 호 전체", ms: "Isu penuh", vi: "Trọn số", fr: "Le numéro", es: "El número", de: "Ganze Ausgabe" },
   fullCalendar: { en: "Full calendar", "zh-CN": "完整日历", "zh-TW": "完整日曆", ja: "カレンダーぜんたい", ko: "캘린더 전체", ms: "Kalendar penuh", vi: "Trọn lịch", fr: "Le calendrier", es: "El calendario", de: "Ganzer Kalender" },
   more: { en: "More", "zh-CN": "更多", "zh-TW": "更多", ja: "つづき", ko: "더 보기", ms: "Lagi", vi: "Xem thêm", fr: "Suite", es: "Más", de: "Weiter" },
+  image: { en: "Image", "zh-CN": "图片", "zh-TW": "圖片", ja: "Image", ko: "이미지", ms: "Imej", vi: "Anh", fr: "Image", es: "Imagen", de: "Bild" },
+}
+
+export const STATS = {
+  shows: { en: "Shows", "zh-CN": "展会", "zh-TW": "展會", ja: "ショー", ko: "쇼", ms: "Pameran", vi: "Sự kiện", fr: "Salons", es: "Ferias", de: "Messen" },
+  deadlines: { en: "Deadlines", "zh-CN": "截止", "zh-TW": "截止", ja: "しめきり", ko: "마감", ms: "Tarikh tutup", vi: "Hạn", fr: "Échéances", es: "Cierres", de: "Fristen" },
+  collections: { en: "Collections", "zh-CN": "系列", "zh-TW": "系列", ja: "コレクション", ko: "컬렉션", ms: "Koleksi", vi: "Bộ sưu tập", fr: "Collections", es: "Colecciones", de: "Kollektionen" },
 }
 
 export function chrome(lang, key) {

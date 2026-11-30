@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-11-30T03:54:10.958Z",
-  "updatedAt": "2026-11-30T03:54:10.958Z",
+  "fetched_at": "2026-11-30T03:58:31.532Z",
+  "updatedAt": "2026-11-30T03:58:31.532Z",
   "partial": false,
   "notice": null,
   "sources": [
@@ -9,7 +9,7 @@
       "name": "WWD",
       "url": "https://wwd.com/fashion-news/feed/",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 5,
       "keptPrevious": false
@@ -19,7 +19,7 @@
       "name": "Wallpaper",
       "url": "https://www.wallpaper.com/feeds/rss",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FashionUnited",
       "url": "https://fashionunited.com/sitemap.xml",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 2,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "ssstein",
       "url": "https://ssstein.com/blogs/news.atom",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "The Industry",
       "url": "https://www.theindustry.fashion/feed/",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/rss.xml",
       "ok": true,
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -73,13 +73,17 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-28",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Sandra Salibian",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px%2C275px%2C1600px%2C897px&#038;resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/designer-luxury/blumarine-david-koma-creative-director-designer-exit-brand-1239395298/",
       "who": "Blumarine",
       "partner": "David Koma",
       "topicKey": "collaboration-ended",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "fashionunited-hion-pre-fall-27-prediction-open-knitwear-is-a-t",
@@ -88,13 +92,17 @@
       "sourceName": "FashionUnited",
       "sourceUrl": "https://fashionunited.com/sitemap.xml",
       "publishedAt": "2026-11-28",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "",
+      "imageUrl": "https://r.fashionunited.com/_Iuv139c7OMb_heYG4owxplSN5Q0nO0D20Q2ZuFbSlY/resize:fit:1200:630:0/gravity:ce/aHR0cHM6Ly9mYXNoaW9udW5pdGVkLmNvbS9pbWcvdXBsb2FkLzIwMjYvMTEvMjEvb3BlbndlYXZlLWNvcHktazB0dXV6eXEtMjAyNi0xMS0yMS5qeGw.jpeg",
+      "imageCredit": "FashionUnited",
+      "imageCreditUrl": "https://fashionunited.com/news/fashion/pre-fall-27-prediction-open-knitwear-is-a-transitional-wardrobe-essential/2026112875901",
       "who": "FashionUnited",
       "partner": "",
       "topicKey": "knit-pre-fall",
       "kind": "report",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "wwd-ay-pre-fall-2027-london-alexander-mcqueen-review",
@@ -103,13 +111,17 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Samantha Conti",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px%2C84px%2C2732px%2C1528px&#038;resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/alexander-mcqueen/review/",
       "who": "Alexander McQueen",
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "wwd-way-pre-fall-2027-london-victoria-beckham-review",
@@ -118,13 +130,17 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Samantha Conti",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px%2C0px%2C1364px%2C764px&#038;resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/victoria-beckham/review/",
       "who": "Victoria Beckham",
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "wwd-on-scoops-simone-rocha-collaborates-red-20th-ann",
@@ -133,13 +149,17 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Lisa Lockwood",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px%2C828px%2C3295px%2C1845px&#038;resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/simone-rocha-collaborates-red-20th-anniversary-aids-fight-1239465945/",
       "who": "Simone Rocha",
       "partner": "(RED)",
       "topicKey": "holiday-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "wwd-on-scoops-rh-skiwear-collection-thermore-padding",
@@ -148,13 +168,17 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Martino Carrera",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg?w=1000&#038;h=563&#038;crop=1",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/rh-skiwear-collection-thermore-padding-1239466890/",
       "who": "Rh+",
       "partner": "Thermore",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "ssstein-https-ssstein-com-blogs-news-fritzhansen-ssstein",
@@ -163,13 +187,17 @@
       "sourceName": "ssstein",
       "sourceUrl": "https://ssstein.com/blogs/news.atom",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "SHIRAISHIMUST",
+      "imageUrl": "http://ssstein.com/cdn/shop/articles/FRITZHANSEN-ssstein_01.webp?v=1795615595",
+      "imageCredit": "ssstein",
+      "imageCreditUrl": "https://ssstein.com/blogs/news/fritzhansen-ssstein",
       "who": "ssstein",
       "partner": "Fritz Hansen",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z",
+      "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
       "id": "wallpaper-beauty-saman-amel-mytheresa-alpine-winter-collab",
@@ -178,13 +206,16 @@
       "sourceName": "Wallpaper",
       "sourceUrl": "https://www.wallpaper.com/feeds/rss",
       "publishedAt": "2026-11-24",
-      "fetchedAt": "2026-11-30T03:54:10.958Z",
+      "fetchedAt": "2026-11-30T03:58:31.532Z",
       "author": "Jack Moss",
+      "imageUrl": "https://cdn.mos.cms.futurecdn.net/sktvUp8jvjBxEdVGKQbstE-1920-80.jpg",
+      "imageCredit": "Wallpaper",
+      "imageCreditUrl": "https://www.wallpaper.com/fashion-beauty/saman-amel-mytheresa-alpine-winter-collaboration-collection",
       "who": "Saman Amel",
       "partner": "",
       "topicKey": "alpine-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T03:54:10.958Z"
+      "fetched_at": "2026-11-30T03:58:31.532Z"
     }
   ]
 }

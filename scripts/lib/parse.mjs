@@ -340,6 +340,9 @@ export function storiesFromFeed(items, { sourceId, sourceName, sourceUrl, fetche
       publishedAt,
       fetchedAt,
       author: item.author || "",
+      imageUrl: /^https?:\/\//i.test(item.image || "") ? item.image : "",
+      imageCredit: /^https?:\/\//i.test(item.image || "") ? sourceName : "",
+      imageCreditUrl: /^https?:\/\//i.test(item.image || "") ? url : "",
       ...classified,
     })
   }

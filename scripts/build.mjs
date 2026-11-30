@@ -68,6 +68,10 @@ for (const lang of LANGS) {
     fullUrl: `${base}/${lang}/issues/${current.id}/`,
     fullLabel: chrome(lang, "fullIssue"),
     kind: story.kind,
+    imageUrl: story.imageUrl || "",
+    imageCredit: story.imageCredit || "",
+    imageCreditUrl: story.imageCreditUrl || story.url,
+    imageWord: chrome(lang, "image"),
   }))
   const dates = (calendar.events || []).map((event) => ({
     id: event.id,
@@ -83,6 +87,10 @@ for (const lang of LANGS) {
     kind: event.kind,
     start: event.start,
     end: event.end,
+    imageUrl: event.imageUrl || "",
+    imageCredit: event.imageCredit || "",
+    imageCreditUrl: event.imageCreditUrl || event.url,
+    imageWord: chrome(lang, "image"),
   }))
   const notePages = chunk(notes)
   const datePages = chunk(dates)

@@ -1111,3 +1111,58 @@ export function issueLabel(lang, issue) {
   if (lang === "ms") return `Isu ${n}`
   return `No. ${n}`
 }
+
+// One concise card line per story, built only from parsed facts (who, partner,
+// topic, source, date). No model, no invented detail.
+const STRIP_ARTICLE = {
+  "zh-CN": /^(一个|一组|一次|一段|一则)/,
+  "zh-TW": /^(一個|一組|一次|一段|一則)/,
+  vi: /^(một )/,
+}
+function shortDate(iso, lang) {
+  if (!iso) return ""
+  const [, m, d] = iso.slice(0, 10).split("-").map(Number)
+  if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja") return `${m}月${d}日`
+  if (lang === "ko") return `${m}월 ${d}일`
+  const out = formatDate(iso, lang).replace(/\s*\d{4}$/, "")
+  return lang === "es" ? out.replace(/^(\d+) /, "$1 de ") : out
+}
+const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
+
+export function cardLine(lang, story) {
+  const who = story.who || story.sourceName
+  const partner = story.partner
+  const source = story.sourceName
+  let n = thing(lang, story.topicKey)
+  if (STRIP_ARTICLE[lang]) n = n.replace(STRIP_ARTICLE[lang], "")
+  const date = shortDate(story.publishedAt, lang)
+  const fullDate = formatDate(story.publishedAt, lang)
+  // A fair or show named as "who" is news about the event, not a label's collection.
+  const eventish = /\b(fair|week|show|salon|expo|trade|festival)\b|\b20\d\d\b/i.test(who) && !partner
+  const type = story.topicKey === "collaboration-ended" ? "E"
+    : eventish && story.kind !== "deadline" && story.topicKey !== "nyfw-applications" ? "N"
+    : (story.kind === "deadline" || story.topicKey === "nyfw-applications") ? "D"
+    : story.kind === "report" ? "R"
+    : story.topicKey === "collaboration" ? "K"
+    : partner ? "CP" : "C"
+  const L = {
+    en: { N: `Latest on ${who}`, C: `${who} unveils ${n}`, CP: `${who} and ${partner} unveil ${n}`, K: `${who} and ${partner} launch ${n}`, E: `${who} and ${partner} part ways`, R: `A closer look at ${n}`, D: `${cap(n)} close on ${fullDate}` },
+    "zh-CN": { N: `${who}最新消息`, C: `${who}推出${n}`, CP: `${who}与${partner}推出${n}`, K: `${who}与${partner}推出新合作`, E: `${who}与${partner}结束合作`, R: `聚焦${n}`, D: `${n}于${fullDate}截止` },
+    "zh-TW": { N: `${who}最新消息`, C: `${who}推出${n}`, CP: `${who}與${partner}推出${n}`, K: `${who}與${partner}推出新合作`, E: `${who}與${partner}結束合作`, R: `聚焦${n}`, D: `${n}於${fullDate}截止` },
+    ja: { N: `${who}の最新情報`, C: `${who}が${n}を発表`, CP: `${who}と${partner}が${n}を発表`, K: `${who}と${partner}が新しいコラボレーションを発表`, E: `${who}と${partner}がコラボレーションを終了`, R: `${n}に注目`, D: `${n}は${fullDate}締切` },
+    ko: { N: `${who} 최신 소식`, C: `${who}, ${n} 공개`, CP: `${who}·${partner}, ${n} 공개`, K: `${who}·${partner}, 새 협업 공개`, E: `${who}·${partner}, 협업 종료`, R: `${n} 조명`, D: `${n} ${fullDate} 마감` },
+    ms: { N: `Berita terkini ${who}`, C: `${who} memperkenalkan ${n}`, CP: `${who} dan ${partner} memperkenalkan ${n}`, K: `${who} dan ${partner} melancarkan ${n}`, E: `${who} dan ${partner} menamatkan kolaborasi`, R: `Tinjauan: ${n}`, D: `${cap(n)} ditutup pada ${fullDate}` },
+    vi: { N: `Tin mới về ${who}`, C: `${who} ra mắt ${n}`, CP: `${who} và ${partner} ra mắt ${n}`, K: `${who} và ${partner} ra mắt ${n}`, E: `${who} và ${partner} kết thúc hợp tác`, R: `Góc nhìn: ${n}`, D: `Hạn ${n}: ${fullDate}` },
+    fr: { N: `Du nouveau pour ${who}`, C: `${who} dévoile ${n}`, CP: `${who} et ${partner} dévoilent ${n}`, K: `${who} et ${partner} lancent ${n}`, E: `${who} et ${partner} mettent fin à leur collaboration`, R: `Regard sur ${n}`, D: `${cap(n)} : clôture le ${fullDate}` },
+    es: { N: `Novedades de ${who}`, C: `${who} presenta ${n}`, CP: `${who} y ${partner} presentan ${n}`, K: `${who} y ${partner} lanzan ${n}`, E: `${who} y ${partner} ponen fin a su colaboración`, R: `Una mirada a ${n}`, D: `${cap(n)}: cierre el ${fullDate}` },
+    de: { N: `Neues von ${who}`, C: `${who} zeigt ${n}`, CP: `${who} und ${partner} zeigen ${n}`, K: `${who} und ${partner} starten ${n}`, E: `${who} und ${partner} beenden ihre Zusammenarbeit`, R: `Im Blick: ${n}`, D: `${cap(n)}: Schluss am ${fullDate}` },
+  }[lang] || null
+  const pack = L || null
+  if (!pack) return storySummary(lang, story)
+  const core = pack[type]
+  const by = type === "D" ? who : source
+  const when = type === "D" ? "" : date
+  if (lang === "zh-CN" || lang === "zh-TW") return `${core}（${[by, when].filter(Boolean).join("，")}）。`
+  if (lang === "ja") return `${core}（${[by, when].filter(Boolean).join("・")}）。`
+  return `${core} (${[by, when].filter(Boolean).join(", ")}).`
+}

@@ -1,4 +1,4 @@
-import { AGO, LANGS, LANG_LABELS, STATS, chrome, cityName, creditLine, displayEventName, displayVenue, eventSummary, formatDate, formatShortRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
+import { AGO, LANGS, LANG_LABELS, STATS, cardLine, chrome, cityName, creditLine, displayEventName, displayVenue, eventSummary, formatDate, formatShortRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
 import { trimSentences } from "../scripts/lib/text.mjs"
 import { categoryIcon, coverSketch, COVER_KINDS, heroDrawing, marginRule, vignette } from "./drawings.mjs"
 
@@ -96,6 +96,7 @@ function cjkFontHref(lang, html) {
   const chars = new Set()
   for (const ch of parts.join("").replace(/<[^>]+>/g, "")) if (/[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u.test(ch)) chars.add(ch)
   if (!chars.size) return ""
+  for (const ch of "+×·") chars.add(ch)
   return `https://fonts.googleapis.com/css2?family=${family}:wght@700&display=swap&text=${encodeURIComponent([...chars].sort().join(""))}`
 }
 
@@ -352,7 +353,7 @@ function heroStory(lang, story, img) {
       <div class="hero-cap">
         <p class="tag">${esc(t.kinds[story.kind] || t.kinds.report)} · ${esc(creditLine(lang, story.author, story.sourceName))}</p>
         <h2>${esc(title)}</h2>
-        <p class="summary clamp">${esc(readText(lang, story, storySummary(lang, story)))}</p>
+        <p class="summary clamp">${esc(cardLine(lang, story))}</p>
       </div>
       ${credit}
     </article>`
@@ -396,11 +397,6 @@ function cardSummary(lang, item, fallback) {
   return (lang === "en" && excerptFor(lang, item, 2, 240)) || fallback
 }
 
-// Text a card shows: the source's own words when we have them, else the template line.
-function readText(lang, item, fallback) {
-  return excerptFor(lang, item, 3, 620) || fallback
-}
-
 // News card for the home grid and issue pages. The source excerpt is readable in
 // place (Read more expands it); the whole card still opens the preview, and
 // Read original goes to the publisher. No photo -> a compact ink strip, no title on it.
@@ -410,8 +406,6 @@ function newsCard(lang, story, size = "small", eager = false) {
   const title = storyTitle(lang, story)
   const kind = t.kinds[story.kind] || t.kinds.report
   const who = creditLine(lang, story.author, story.sourceName)
-  const excerpt = excerptFor(lang, story, 3, 620)
-  const text = excerpt || storySummary(lang, story)
   const photo = hasCover(story.imageUrl)
   const sizes = size === "big" ? "(max-width: 860px) 92vw, 580px" : size === "wide" ? "(max-width: 860px) 92vw, 700px" : "(max-width: 860px) 92vw, 380px"
   const cover = photo
@@ -420,22 +414,14 @@ function newsCard(lang, story, size = "small", eager = false) {
   const credit = photo && story.imageCredit
     ? `<a class="img-credit" href="${esc(story.imageCreditUrl || story.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(story.imageCredit)}</a>`
     : ""
-  const long = excerpt.length > 150
-  const source = excerpt
-    ? `<p class="excerpt-src"><cite>— ${esc(story.sourceName)}</cite><span>${esc(chrome(lang, "excerptNote"))}</span></p>`
-    : ""
-  const more = long
-    ? `<details class="more"><summary><span class="o">${esc(chrome(lang, "readMore"))}</span><span class="c">${esc(chrome(lang, "readLess"))}</span></summary></details>`
-    : ""
   return `<article class="story ncard size-${size}${photo ? "" : " no-photo"}">
       <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(title)}"></a>
       ${cover}
       <div class="ncard-body">
         <p class="tag">${esc(kind)} · ${esc(who)}</p>
         <h3>${esc(title)}</h3>
-        <p class="summary excerpt-lead${long ? " clamp" : ""}">${esc(text)}</p>
-        ${source}
-        <div class="card-links">${more}<a class="read-original" href="${esc(story.url)}" target="_blank" rel="noopener noreferrer">${esc(chrome(lang, "readOriginal"))} ↗</a>${credit}</div>
+        <p class="summary card-line">${esc(cardLine(lang, story))}</p>
+        <div class="card-links"><a class="src-link" href="${esc(story.url)}" target="_blank" rel="noopener noreferrer">${esc(chrome(lang, "readOriginal"))} ↗</a>${credit}</div>
       </div>
     </article>`
 }
@@ -519,7 +505,7 @@ function storyPreview(lang, story, fullUrl) {
     id: story.id,
     kicker: t.kinds[story.kind] || t.kinds.report,
     title: storyTitle(lang, story),
-    summary: storySummary(lang, story),
+    summary: cardLine(lang, story),
     excerpt: excerptFor(lang, story, 3, 620),
     excerptLabel: chrome(lang, "excerpt"),
     excerptNote: chrome(lang, "excerptNote"),

@@ -226,18 +226,26 @@ for (const rel of ["zh-CN/index.html", "en/index.html", "zh-CN/calendar/index.ht
   }
   if (rel.endsWith("/index.html") && !rel.includes("calendar") && cards < 4) fail(`${rel}: home has too few event cards (${cards})`)
 }
-// News cards: readable in place, no title on a placeholder cover, real excerpt over the template line.
-for (const rel of ["zh-CN/index.html", "en/index.html", "zh-CN/issues/" + issue.id + "/index.html"]) {
-  const html = fs.readFileSync(path.join(dist, rel), "utf8")
-  const cards = [...html.matchAll(/<article class="story ncard[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1])
-  if (cards.length < 5) fail(`${rel}: too few news cards (${cards.length})`)
-  for (const body of cards) {
-    if (/class="frame type-cover/.test(body)) fail(`${rel}: news card has a placeholder cover`)
-    if (!/class="read-original"[^>]*target="_blank"/.test(body)) fail(`${rel}: news card without Read original`)
+// News cards: one localized summary line, no excerpt block (the excerpt lives in the preview).
+for (const lang of LANGS) {
+  for (const rel of [`${lang}/index.html`, `${lang}/issues/${issue.id}/index.html`]) {
+    const html = fs.readFileSync(path.join(dist, rel), "utf8")
+    const cards = [...html.matchAll(/<article class="story ncard[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1])
+    if (cards.length < 5) fail(`${rel}: too few news cards (${cards.length})`)
+    for (const body of cards) {
+      if (/class="frame type-cover/.test(body)) fail(`${rel}: news card has a placeholder cover`)
+      if (/excerpt|class="more"|<details/.test(body)) fail(`${rel}: news card still has an inline excerpt block`)
+      const line = (body.match(/<p class="summary card-line">([\s\S]*?)<\/p>/) || [])[1] || ""
+      if (!line.trim()) fail(`${rel}: news card has no summary line`)
+      if (/以链接页面为准|以連結頁面為準|linked page is the source/.test(line)) fail(`${rel}: card uses the old template line`)
+      if ((lang === "zh-CN" || lang === "zh-TW") && !han.test(line)) fail(`${rel}: card line is not Chinese: ${line}`)
+      if (lang !== "zh-CN" && lang !== "zh-TW" && lang !== "ja" && han.test(line)) fail(`${rel}: card line has Han: ${line}`)
+    }
   }
-  if (rel.startsWith("zh-CN") && cards.filter((b) => /以链接页面为准/.test(b) && /excerpt-src/.test(b)).length) fail(`${rel}: card shows the template line next to an excerpt`)
-  if (cards.filter((b) => /excerpt-src/.test(b)).length < 4) fail(`${rel}: too few cards with an inline source excerpt`)
 }
+const zhIndex = fs.readFileSync(path.join(dist, "zh-CN/index.html"), "utf8")
+const previewIdx = JSON.parse((zhIndex.match(/<script type="application\/json" id="preview-index">([\s\S]*?)<\/script>/) || [])[1] || "{}")
+if (Object.values(previewIdx).filter((p) => p.excerpt && p.excerptNote && p.readLabel).length < 4) fail("preview index lacks source excerpts with a note")
 
 const zhHome = fs.readFileSync(path.join(dist, "zh-CN/index.html"), "utf8")
 if (/resize=1000|-150x150\./.test(zhHome.match(/<section class="hero-bleed">[\s\S]*?<\/section>/)?.[0] || "")) fail("hero still uses a small rendition")

@@ -39,7 +39,7 @@ if (enHtml.includes('class="go"')) fail("card still has a separate open control"
 if (!enHtml.includes("data-fetched-at=")) fail("home is missing fetched_at")
 if (/src="http:\/\//.test(enHtml)) fail("home loads an image over http")
 if (!enHtml.includes("cover-sketch")) fail("home is missing cover sketches")
-if (!css.includes(".folio {") || !/display:\s*grid/.test(css)) fail("all dates is not a grid")
+if (!/\.folio\s*\{/.test(css) || !/display:\s*grid/.test(css)) fail("all dates is not a grid")
 if (!enHtml.includes("https://buyer.incidental.site/")) fail("canonical origin is not the custom domain")
 if (fs.readFileSync(path.join(dist, "CNAME"), "utf8").trim() !== "buyer.incidental.site") fail("CNAME is wrong")
 const latestFeed = JSON.parse(fs.readFileSync(path.join(root, "data/latest.json"), "utf8"))
@@ -101,9 +101,10 @@ for (const file of walk(dist)) {
   if (lang !== "en" && !LANGS.includes(lang)) continue
   const pageLang = LANGS.includes(lang) ? lang : "en"
   let html = fs.readFileSync(file, "utf8")
-  if (!html.includes('src="https://stats.incidental.site/events.js"')) fail(`${rel} missing events.js`)
-  if (!html.includes('data-site="buyer"')) fail(`${rel} events site key is not buyer`)
-  if (!html.includes('data-auto="off"')) fail(`${rel} events.js is not manual-only`)
+  if (!html.includes('s.src="https://stats.incidental.site/events.js"')) fail(`${rel} missing events.js`)
+  if (!html.includes('s.setAttribute("data-site","buyer")')) fail(`${rel} events site key is not buyer`)
+  if (!html.includes('s.setAttribute("data-auto","off")')) fail(`${rel} events.js is not manual-only`)
+  if (!/addEventListener\("load"/.test(html)) fail(`${rel} events.js should load after the page`)
   if (html.includes("/buyer-weekly/") || html.includes("buyer-weekly")) fail(`${rel} still has the old base path`)
   if (html.includes("徐思尹") || html.includes("XU SIYIN") || html.includes("was not stored")) fail(`${rel} still names a person or the old subscribe note`)
   html = html.replace(/<!--[\s\S]*?-->/g, "")
@@ -117,11 +118,69 @@ for (const file of walk(dist)) {
     fail(`${rel} contains Han outside the language switcher: ${hit?.[0]}`)
   }
   if (pageLang === "zh-CN" && !html.includes("买手周报")) fail("zh-CN missing masthead")
+  // English source excerpts are allowed on Chinese pages; event names are not.
+  if (pageLang === "zh-CN" || pageLang === "zh-TW") html = html.replace(/"excerpt":"(?:[^"\\]|\\.)*"/g, '"excerpt":""')
   if ((pageLang === "zh-CN" || pageLang === "zh-TW") && /\b(Men's|Women's|Menswear|Womenswear|Autumn\/Winter|Fall\/Winter|Spring\/Summer|schedule applications|Fashion Week|Haute Couture|Official NYFW)\b/.test(html)) {
     const hit = html.match(/\b(Men's|Women's|Menswear|Womenswear|Autumn\/Winter|Fall\/Winter|Spring\/Summer|schedule applications|Fashion Week|Haute Couture|Official NYFW)\b/)
     fail(`${rel} still has an English descriptive event name: ${hit?.[0]}`)
   }
 }
+
+// Every item carries a summary and a source link, in every language's data pages.
+for (const lang of LANGS) {
+  for (const kind of ["feed", "calendar"]) {
+    const meta = JSON.parse(fs.readFileSync(path.join(dist, `data/${kind}/${lang}/index.json`), "utf8"))
+    for (let n = 1; n <= meta.pages; n++) {
+      const pageData = JSON.parse(fs.readFileSync(path.join(dist, `data/${kind}/${lang}/${n}.json`), "utf8"))
+      for (const item of pageData.items || []) {
+        if (!String(item.summary || "").trim()) fail(`${kind} ${lang} ${item.id} has no summary`)
+        if (!/^https:\/\//.test(item.sourceUrl || "")) fail(`${kind} ${lang} ${item.id} has no source link`)
+        if (!item.readLabel) fail(`${kind} ${lang} ${item.id} has no read-original label`)
+        if (lang !== "zh-CN" && lang !== "zh-TW" && lang !== "ja" && han.test(`${item.summary} ${item.excerpt || ""}`)) fail(`${kind} ${lang} ${item.id} summary has Han`)
+      }
+    }
+  }
+}
+const withExcerpt = [...(latestFeed.stories || []), ...(calendar.events || [])].filter((i) => String(i.excerpt || "").trim()).length
+if (withExcerpt < 5) fail(`too few source excerpts (${withExcerpt})`)
+
+// User-facing copy says "updated", never scrape / crawl / fetch.
+const wording = /抓取|爬取|爬虫|爬蟲|采集|採集|\bscrap(e|ed|ing)\b|\bcrawl(ed|ing)?\b|\bfetch(ed)?\b|abgerufen|\bAbruf|récupér|extraíd|\bdiambil\b|thu thập|수집|가져온|取得/i
+for (const file of walk(dist)) {
+  const visible = fs.readFileSync(file, "utf8")
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<style[\s\S]*?<\/style>/g, "")
+    .replace(/<[^>]+>/g, " ")
+  const hit = visible.match(wording)
+  if (hit) fail(`${path.relative(dist, file)} has scrape wording: ${hit[0]}`)
+}
+for (const lang of LANGS) {
+  const idx = fs.readFileSync(path.join(dist, `${lang}/index.html`), "utf8")
+  const m = idx.match(/<script type="application\/json" id="preview-index">([\s\S]*?)<\/script>/)
+  for (const item of Object.values(JSON.parse(m[1]))) {
+    for (const key of ["fetched", "readLabel", "excerptLabel", "summary"]) {
+      const hit = String(item[key] || "").match(wording)
+      if (hit) fail(`${lang} preview ${key} has scrape wording: ${hit[0]}`)
+    }
+  }
+}
+for (const extra of ["llms.txt"]) {
+  const hit = fs.readFileSync(path.join(dist, extra), "utf8").match(wording)
+  if (hit) fail(`${extra} has scrape wording: ${hit[0]}`)
+}
+
+// Calendar month / list toggle.
+for (const lang of LANGS) {
+  const cal = fs.readFileSync(path.join(dist, `${lang}/calendar/index.html`), "utf8")
+  if (!cal.includes("data-view-toggle") || !cal.includes('data-view="month"') || !cal.includes('data-view="list"')) fail(`${lang} calendar has no month/list toggle`)
+  if (!cal.includes("data-month-view") || !cal.includes("data-list-view")) fail(`${lang} calendar is missing a view container`)
+  if (!cal.includes("data-mv-prev") || !cal.includes("data-mv-next") || !cal.includes("data-mv-today")) fail(`${lang} month view has no navigation`)
+  const idx = JSON.parse(cal.match(/<script type="application\/json" id="preview-index">([\s\S]*?)<\/script>/)[1])
+  if (Object.values(idx).filter((e) => e.start && e.end).length !== calendar.events.length) fail(`${lang} month view index is missing events`)
+}
+const js = fs.readFileSync(path.join(dist, "assets/site.js"), "utf8")
+if (!/localStorage/.test(js) || !/Intl\.DateTimeFormat/.test(js)) fail("month view must remember the view and use the visitor locale")
+if (!fs.existsSync(path.join(dist, "_headers"))) fail("missing _headers for long cache")
 
 const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8")
 if (han.test(llms)) fail("llms.txt contains Han")

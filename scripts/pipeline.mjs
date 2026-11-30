@@ -18,7 +18,7 @@ import {
   parseTranoi,
   parseWsn,
 } from "./lib/parse.mjs"
-import { imageFromMarkup, isoWeek, normalizeImage } from "./lib/text.mjs"
+import { excerptFromMarkup, imageFromMarkup, isoWeek, normalizeImage } from "./lib/text.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dataDir = path.join(root, "data")
@@ -145,40 +145,56 @@ async function loadSource(source) {
   }
 }
 
+// One polite request per source page gives both the lead image (og:image) and the
+// summary (meta description + first paragraphs). Results are reused hour to hour.
 async function attachImages(items, previous, nowIso) {
   const prevByUrl = new Map((previous || []).filter((item) => item?.url).map((item) => [item.url, item]))
+  const pageCache = new Map()
+  async function loadPage(url) {
+    if (pageCache.has(url)) return pageCache.get(url)
+    let out = null
+    const gate = await isAllowed(url)
+    if (!gate.allowed) {
+      console.error(`[update] page skipped for ${url}: ${gate.reason}`)
+    } else {
+      try {
+        const res = await fetchText(url, { timeout: 15000 })
+        if (res.ok) out = { image: imageFromMarkup(res.text, url), excerpt: excerptFromMarkup(res.text) }
+      } catch (err) {
+        console.error(`[update] page failed for ${url}: ${err.name === "AbortError" ? "timeout" : "request failed"}`)
+      }
+    }
+    pageCache.set(url, out)
+    return out
+  }
   for (const item of items) {
     const old = prevByUrl.get(item.url)
     if (item.imageUrl) {
       item.imageUrl = normalizeImage(item.imageUrl) || ""
       item.imageCredit = item.imageUrl ? (item.imageCredit || item.sourceName) : ""
       item.imageCreditUrl = item.imageUrl ? (item.imageCreditUrl || item.url) : ""
-      if (item.imageUrl) continue
     }
-    if (old?.imageUrl) {
+    if (!item.imageUrl && old?.imageUrl) {
       item.imageUrl = normalizeImage(old.imageUrl) || ""
       item.imageCredit = item.imageUrl ? (old.imageCredit || item.sourceName) : ""
       item.imageCreditUrl = item.imageUrl ? (old.imageCreditUrl || item.url) : ""
     }
-    const gate = await isAllowed(item.url)
-    if (!gate.allowed) {
-      console.error(`[fetch] image skipped for ${item.sourceId || "item"}: ${gate.reason}`)
-      continue
+    if (!item.excerpt && old?.excerpt) item.excerpt = old.excerpt
+    // Feed descriptions are often one line; the page adds the first paragraphs.
+    const thin = !item.excerpt || item.excerpt.length < 160
+    if (item.imageUrl && !thin) continue
+    if (old?.excerptCheckedAt && item.imageUrl && item.excerpt) continue
+    const pageData = await loadPage(item.url)
+    item.excerptCheckedAt = nowIso
+    if (!pageData) continue
+    if (!item.imageUrl && pageData.image) {
+      item.imageUrl = pageData.image
+      item.imageCredit = item.sourceName
+      item.imageCreditUrl = item.url
+      item.imageFetchedAt = nowIso
     }
-    try {
-      const res = await fetchText(item.url, { timeout: 15000 })
-      const found = res.ok ? imageFromMarkup(res.text, item.url) : ""
-      if (found) {
-        item.imageUrl = found
-        item.imageCredit = item.sourceName
-        item.imageCreditUrl = item.url
-        item.imageFetchedAt = nowIso
-      } else if (!item.imageUrl) {
-        console.error(`[fetch] no image on ${item.url}`)
-      }
-    } catch (err) {
-      console.error(`[fetch] image failed for ${item.url}: ${err.name === "AbortError" ? "timeout" : "fetch failed"}`)
-    }
+    if (pageData.excerpt && (!item.excerpt || pageData.excerpt.length > item.excerpt.length)) item.excerpt = pageData.excerpt
+    if (!item.imageUrl) console.error(`[update] no image on ${item.url}`)
   }
 }
 
@@ -351,6 +367,7 @@ export async function refreshIssue(nowIso, calendar) {
       partner: "",
       topicKey: "nyfw-applications",
       kind: "deadline",
+      excerpt: event.excerpt || "",
     })
   }
   const unique = dedupeStories(stories).sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || "")).slice(0, 12)
@@ -370,6 +387,7 @@ export async function refreshIssue(nowIso, calendar) {
     imageUrl: e.imageUrl || "",
     imageCredit: e.imageCredit || "",
     imageCreditUrl: e.imageCreditUrl || "",
+    excerpt: e.excerpt || "",
   }))
   if (!unique.length && prevIssue?.stories?.length) {
     console.error("[fetch] issue produced no stories; keeping the previous issue")

@@ -1,6 +1,8 @@
 (function () {
+  // events.js loads after the page; calls made before it arrives wait in a queue.
   function ievt(name, props) {
     if (window.ievt) window.ievt(name, props || {})
+    else (window.__bwq = window.__bwq || []).push([name, props || {}])
   }
   function watchImage(img) {
     if (!img || img.dataset.fit) return
@@ -8,6 +10,8 @@
     var box = img.closest("figure, .chip")
     function fail() {
       if (!box) return
+      // A proxy miss retries the original URL once before giving up.
+      if (img.dataset.retrying === "2") { img.dataset.retrying = ""; return }
       img.remove()
       box.classList.add("type-cover")
       box.classList.remove("is-mark")
@@ -137,6 +141,7 @@
         var kind = btn.getAttribute("data-kind")
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false") })
         ievt("filter", { kind: kind, label: btn.textContent.trim() })
+        document.dispatchEvent(new CustomEvent("bw:filter", { detail: kind }))
         document.querySelectorAll("[data-event]").forEach(function (row) {
           var show = kind === "all" || row.getAttribute("data-event") === kind
           row.hidden = !show
@@ -178,7 +183,14 @@
         img.loading = "lazy"
         img.width = 1200
         img.height = 800
-        img.src = src
+        if (!fig.classList.contains("is-mark")) {
+          img.src = "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=1200&output=webp&q=72&we"
+          img.addEventListener("error", function retry() {
+            img.removeEventListener("error", retry)
+            img.dataset.retrying = "2"
+            img.src = src
+          })
+        } else img.src = src
         watchImage(img)
         fig.insertBefore(img, fig.firstChild)
         if (item.imageCredit) {
@@ -194,10 +206,16 @@
     overlay.querySelector("[data-kicker]").textContent = item.kicker || ""
     overlay.querySelector("[data-title]").textContent = item.title || ""
     overlay.querySelector("[data-body]").textContent = item.summary || ""
+    var exBox = overlay.querySelector("[data-excerpt-box]")
+    if (exBox) {
+      exBox.hidden = !item.excerpt
+      overlay.querySelector("[data-excerpt-label]").textContent = item.excerptLabel || ""
+      overlay.querySelector("[data-excerpt]").textContent = item.excerpt || ""
+    }
     overlay.querySelector("[data-credit]").textContent = item.credit || ""
     overlay.querySelector("[data-fetched]").textContent = item.fetched || ""
     var source = overlay.querySelector("[data-source]")
-    source.textContent = item.sourceLabel || ""
+    source.textContent = (item.readLabel || item.sourceLabel || "") + " ↗"
     source.href = item.sourceUrl || "#"
     var full = overlay.querySelector("[data-full]")
     if (item.fullUrl) {
@@ -308,6 +326,171 @@
 
   var initial = new URL(location.href).searchParams.get("preview")
   if (initial && index[initial]) openPreview(initial, true)
+
+
+  // Month view: built in the browser from the embedded, hourly-rebuilt event index,
+  // in the visitor's own time zone and locale.
+  var mv = document.querySelector("[data-month-view]")
+  var listView = document.querySelector("[data-list-view]")
+  var toggle = document.querySelector("[data-view-toggle]")
+  if (mv && listView && toggle) {
+    var lang = mv.getAttribute("data-lang") || document.documentElement.lang || "en"
+    var kindNow = "all"
+    var events = Object.keys(index).map(function (k) { return index[k] }).filter(function (e) { return e && e.start })
+    events.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0 })
+    function pad(n) { return (n < 10 ? "0" : "") + n }
+    function key(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) }
+    function fromKey(s) { var p = s.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) }
+    var now = new Date()
+    var todayKey = key(now)
+    var view = new Date(now.getFullYear(), now.getMonth(), 1)
+    var selected = todayKey
+    var firstDay = 1
+    try {
+      var loc = new Intl.Locale(lang)
+      var wi = (loc.getWeekInfo && loc.getWeekInfo()) || loc.weekInfo
+      if (wi && wi.firstDay) firstDay = wi.firstDay % 7
+      else firstDay = /^(en|ja|ko|zh-TW)/.test(lang) ? 0 : 1
+    } catch (e) { firstDay = /^(en|ja|ko|zh-TW)/.test(lang) ? 0 : 1 }
+    var titleFmt = new Intl.DateTimeFormat(lang, { year: "numeric", month: "long" })
+    var dayFmt = new Intl.DateTimeFormat(lang, { weekday: "long", month: "long", day: "numeric" })
+    var wdFmt = new Intl.DateTimeFormat(lang, { weekday: "short" })
+    var grid = mv.querySelector("[data-mv-grid]")
+    var agenda = mv.querySelector("[data-mv-agenda]")
+    var countWord = mv.getAttribute("data-count") || "{n}"
+    function visible() { return events.filter(function (e) { return kindNow === "all" || e.kind === kindNow }) }
+    function on(dayKey) { return visible().filter(function (e) { return e.start <= dayKey && (e.end || e.start) >= dayKey }) }
+    function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+    function weekdays() {
+      var box = mv.querySelector("[data-mv-weekdays]")
+      box.textContent = ""
+      var base = new Date(2024, 0, 7)
+      for (var i = 0; i < 7; i++) {
+        var d = new Date(2024, 0, 7 + ((firstDay + i) % 7))
+        box.appendChild(el("span", "", wdFmt.format(d)))
+      }
+      void base
+    }
+    function eventButton(e, cls) {
+      var b = el("button", cls + " k-" + (e.kind || "fair"))
+      b.type = "button"
+      b.setAttribute("data-preview", e.id)
+      b.setAttribute("aria-label", (e.title || "") + (e.range ? " · " + e.range : ""))
+      b.appendChild(el("span", "", e.title || ""))
+      return b
+    }
+    function renderAgenda() {
+      agenda.textContent = ""
+      var list = on(selected)
+      agenda.appendChild(el("h3", "mv-day", dayFmt.format(fromKey(selected))))
+      if (!list.length) { agenda.appendChild(el("p", "mv-none", mv.getAttribute("data-none") || "")); return }
+      var ul = el("ul", "mv-list")
+      list.forEach(function (e) {
+        var li = el("li")
+        var b = eventButton(e, "mv-item")
+        var meta = el("small", "", [e.kicker, e.range, e.place].filter(Boolean).join(" · "))
+        b.appendChild(meta)
+        li.appendChild(b)
+        ul.appendChild(li)
+      })
+      agenda.appendChild(ul)
+    }
+    function render() {
+      mv.querySelector("[data-mv-title]").textContent = titleFmt.format(view)
+      grid.textContent = ""
+      var start = new Date(view.getFullYear(), view.getMonth(), 1)
+      var shift = (start.getDay() - firstDay + 7) % 7
+      start.setDate(start.getDate() - shift)
+      var month = view.getMonth()
+      for (var w = 0; w < 6; w++) {
+        var weekStart = new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7)
+        if (w > 3 && weekStart.getMonth() !== month) break
+        var row = el("div", "mv-week")
+        var keys = []
+        for (var i = 0; i < 7; i++) {
+          var d = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i)
+          var k = key(d)
+          keys.push(k)
+          var hits = on(k)
+          var cell = el("button", "mv-day-cell")
+          cell.type = "button"
+          cell.style.gridColumn = String(i + 1)
+          cell.setAttribute("data-day", k)
+          if (d.getMonth() !== month) cell.classList.add("out")
+          if (k === todayKey) { cell.classList.add("today"); cell.setAttribute("aria-current", "date") }
+          if (k === selected) cell.classList.add("sel")
+          if (hits.length) cell.classList.add("has")
+          cell.setAttribute("aria-label", dayFmt.format(d) + (hits.length ? " · " + countWord.replace("{n}", hits.length) : ""))
+          cell.appendChild(el("b", "", String(d.getDate())))
+          var dots = el("i", "dots")
+          hits.slice(0, 4).forEach(function (e) { dots.appendChild(el("u", "k-" + (e.kind || "fair"))) })
+          cell.appendChild(dots)
+          row.appendChild(cell)
+        }
+        // Bars that cross this week, packed into lanes.
+        var lanes = []
+        var wk0 = keys[0], wk6 = keys[6]
+        visible().filter(function (e) { return e.start <= wk6 && (e.end || e.start) >= wk0 }).forEach(function (e) {
+          var s = Math.max(0, keys.indexOf(e.start < wk0 ? wk0 : e.start))
+          var endKey = (e.end || e.start) > wk6 ? wk6 : (e.end || e.start)
+          var t = keys.indexOf(endKey)
+          if (t < 0) t = 6
+          var lane = 0
+          while (lanes[lane] && lanes[lane].some(function (r) { return !(t < r[0] || s > r[1]) })) lane++
+          ;(lanes[lane] = lanes[lane] || []).push([s, t])
+          if (lane > 2) return
+          var bar = eventButton(e, "mv-bar")
+          bar.style.gridColumn = (s + 1) + " / " + (t + 2)
+          bar.style.gridRow = String(lane + 2)
+          if (e.start < wk0) bar.classList.add("cont-l")
+          if ((e.end || e.start) > wk6) bar.classList.add("cont-r")
+          row.appendChild(bar)
+        })
+        row.style.setProperty("--lanes", String(Math.min(3, lanes.length)))
+        grid.appendChild(row)
+      }
+      renderAgenda()
+    }
+    grid.addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-preview]")) return
+      var cell = ev.target.closest("[data-day]")
+      if (!cell) return
+      selected = cell.getAttribute("data-day")
+      var hits = on(selected)
+      grid.querySelectorAll(".sel").forEach(function (n) { n.classList.remove("sel") })
+      cell.classList.add("sel")
+      renderAgenda()
+      if (hits.length === 1) { lastFocus = cell; openPreview(hits[0].id, false) }
+      else if (hits.length > 1) { var first = agenda.querySelector("button"); if (first) first.focus() }
+    })
+    function go(delta) { view = new Date(view.getFullYear(), view.getMonth() + delta, 1); render() }
+    mv.querySelector("[data-mv-prev]").addEventListener("click", function () { go(-1) })
+    mv.querySelector("[data-mv-next]").addEventListener("click", function () { go(1) })
+    mv.querySelector("[data-mv-today]").addEventListener("click", function () {
+      view = new Date(now.getFullYear(), now.getMonth(), 1); selected = todayKey; render()
+    })
+    document.addEventListener("bw:filter", function (ev) { kindNow = ev.detail || "all"; render() })
+    function setView(v) {
+      var month = v !== "list"
+      mv.hidden = !month
+      listView.hidden = month
+      toggle.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false") })
+      try { localStorage.setItem("bw-cal-view", v) } catch (e) {}
+    }
+    toggle.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-view]")
+      if (b) { setView(b.getAttribute("data-view")); ievt("calendar_view", { view: b.getAttribute("data-view") }) }
+    })
+    var saved = "month"
+    try { saved = localStorage.getItem("bw-cal-view") || "month" } catch (e) {}
+    var qv = new URL(location.href).searchParams.get("view")
+    if (qv === "list" || qv === "month") saved = qv
+    var qm = new URL(location.href).searchParams.get("month")
+    if (qm && /^\d{4}-\d{2}$/.test(qm)) { view = new Date(Number(qm.slice(0, 4)), Number(qm.slice(5)) - 1, 1); selected = qm + "-01" }
+    weekdays()
+    render()
+    setView(saved)
+  }
 
   document.querySelectorAll("[data-load-more]").forEach(function (btn) {
     btn.addEventListener("click", function () {

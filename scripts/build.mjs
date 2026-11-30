@@ -2,7 +2,10 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { LANGS, chrome, cityName, creditLine, displayEventName, displayVenue, eventSummary, storySummary, storyTitle, ui } from "../src/i18n.mjs"
+import crypto from "node:crypto"
 import {
+  ASSETS,
+  excerptFor,
   FAVICON,
   OG_SVG,
   archivePage,
@@ -32,14 +35,52 @@ const calendar = read(path.join(root, "data/calendar.json"))
 const latest = read(path.join(root, "data/latest.json"))
 const index = read(path.join(root, "data/issues/index.json"))
 const issues = index.issues.map((item) => read(path.join(root, "data/issues", `${item.id}.json`)))
+const latestByUrl = new Map((latest.stories || []).map((s) => [s.url, s]))
+const eventById = new Map((calendar.events || []).map((e) => [e.id, e]))
+for (const issue of issues) {
+  for (const story of issue.stories || []) if (!story.excerpt && latestByUrl.get(story.url)?.excerpt) story.excerpt = latestByUrl.get(story.url).excerpt
+  for (const e of issue.diary || []) if (!e.excerpt && eventById.get(e.id)?.excerpt) e.excerpt = eventById.get(e.id).excerpt
+}
 const current = issues[0]
 if (!current) throw new Error("No issue JSON. Run npm run pipeline first.")
 if (!latest?.stories?.length || !calendar?.events?.length) throw new Error("Refusing to build an empty latest feed or calendar.")
 
 fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(path.join(dist, "assets"), { recursive: true })
-fs.copyFileSync(path.join(root, "src/site.css"), path.join(dist, "assets/site.css"))
-fs.copyFileSync(path.join(root, "src/site.js"), path.join(dist, "assets/site.js"))
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};:,>])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .trim()
+}
+function minifyJs(js) {
+  // Conservative: drop full-line comments and indentation only.
+  return js.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).join("\n")
+}
+const cssText = minifyCss(fs.readFileSync(path.join(root, "src/site.css"), "utf8"))
+const jsText = minifyJs(fs.readFileSync(path.join(root, "src/site.js"), "utf8"))
+const jsName = `site.${crypto.createHash("sha256").update(jsText).digest("hex").slice(0, 10)}.js`
+fs.writeFileSync(path.join(dist, "assets/site.css"), cssText)
+fs.writeFileSync(path.join(dist, "assets/site.js"), jsText)
+fs.writeFileSync(path.join(dist, "assets", jsName), jsText)
+ASSETS.css = cssText
+ASSETS.js = jsName
+// Cloudflare static assets read _headers; GitHub Pages ignores it.
+fs.writeFileSync(path.join(dist, "_headers"), `/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+/data/*
+  Cache-Control: public, max-age=300
+/
+  Cache-Control: public, max-age=300, must-revalidate
+/*/
+  Cache-Control: public, max-age=300, must-revalidate
+`)
 fs.writeFileSync(path.join(dist, "assets/og.svg"), OG_SVG)
 fs.writeFileSync(path.join(dist, "favicon.svg"), FAVICON)
 const PAGE_SIZE = 50
@@ -61,6 +102,9 @@ for (const lang of LANGS) {
     kicker: t.kinds[story.kind] || t.kinds.report,
     title: storyTitle(lang, story),
     summary: storySummary(lang, story),
+    excerpt: excerptFor(lang, story),
+    excerptLabel: chrome(lang, "excerpt"),
+    readLabel: chrome(lang, "readOriginal"),
     credit: creditLine(lang, story.author, story.sourceName),
     fetched: story.fetched_at || story.fetchedAt || latest.fetched_at,
     sourceUrl: story.url,
@@ -78,6 +122,9 @@ for (const lang of LANGS) {
     kicker: t.kinds[event.kind] || t.kinds.fair,
     title: displayEventName(event.name, lang),
     summary: eventSummary(lang, event),
+    excerpt: excerptFor(lang, event),
+    excerptLabel: chrome(lang, "excerpt"),
+    readLabel: chrome(lang, "readOriginal"),
     credit: [event.sourceName, displayVenue(event.venue, lang), cityName(event.cityKey, lang)].filter(Boolean).join(" · "),
     fetched: event.fetched_at || event.fetchedAt || calendar.fetched_at,
     sourceUrl: event.url,

@@ -10,7 +10,11 @@ export function decode(s) {
     .replace(/&#0?39;|&apos;/g, "'")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&rsquo;|&lsquo;/g, "'")
+    .replace(/&rdquo;|&ldquo;/g, '"')
+    .replace(/&hellip;/g, "…")
     .replace(/\s+/g, " ")
     .trim()
 }
@@ -154,12 +158,13 @@ export function rssItems(xml) {
       date: grab("pubDate") || grab("dc:date") || grab("published"),
       author: cleanAuthor(grab("dc:creator") || grab("creator") || grab("author")),
       image: media,
+      description: grab("description") || grab("content:encoded"),
     }
   }).filter((it) => it.title && it.link)
 }
 
 export function normalizeImage(url, pageUrl = "") {
-  let value = String(url || "").trim().replace(/&amp;/g, "&")
+  let value = String(url || "").trim().replace(/&amp;/g, "&").replace(/&#0?38;/g, "&")
   if (!value) return ""
   if (value.startsWith("//")) value = `https:${value}`
   else if (value.startsWith("http://")) value = `https://${value.slice(7)}`
@@ -199,7 +204,8 @@ export function atomEntries(xml) {
     const published = decode((body.match(/<published[^>]*>([\s\S]*?)<\/published>/i) || [])[1] || "")
     const updated = decode((body.match(/<updated[^>]*>([\s\S]*?)<\/updated>/i) || [])[1] || "")
     const author = cleanAuthor((body.match(/<author[^>]*>[\s\S]*?<name>([\s\S]*?)<\/name>/i) || [])[1] || "")
-    return { title, link: href, date: published || updated, author }
+    const summary = decode((body.match(/<summary[^>]*>([\s\S]*?)<\/summary>/i) || body.match(/<content[^>]*>([\s\S]*?)<\/content>/i) || [])[1] || "")
+    return { title, link: href, date: published || updated, author, description: summary }
   }).filter((it) => it.title && it.link)
 }
 
@@ -211,4 +217,70 @@ export function toIsoFromRfc(date) {
     return /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null
   }
   return d.toISOString().slice(0, 10)
+}
+
+// Summary text taken only from the source page itself: its meta description and
+// its first paragraphs. Deterministic trimming, no model involved.
+function metaContent(text, name) {
+  const a = new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]*content=["']([^"']*)["']`, "i")
+  const b = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${name}["']`, "i")
+  return decode((text.match(a) || text.match(b) || [])[1] || "")
+}
+
+const BOILER = /cookie|subscribe|newsletter|sign up|log in|javascript|all rights reserved|privacy policy|terms of use|click here|advertis|copyright|©/i
+
+export function splitSentences(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").replace(/\s*\[(?:…|\.\.\.)\]\s*$/, "").trim()
+  if (!clean) return []
+  const parts = clean.match(/[^.!?。！？]+(?:[.!?。！？]+["'”’)]*|$)/g) || [clean]
+  const out = []
+  for (const raw of parts) {
+    const s = raw.trim()
+    if (!s) continue
+    // Re-join splits on abbreviations like "Mr." "St." "U.S." or a lone initial.
+    if (out.length && /(?:\b(?:Mr|Mrs|Ms|Dr|St|Inc|Co|Jr|Sr|vs|No)\.|\b[A-Z]\.)$/.test(out[out.length - 1])) {
+      out[out.length - 1] = `${out[out.length - 1]} ${s}`
+      continue
+    }
+    out.push(s)
+  }
+  return out
+}
+
+const NOISE = /appeared first on|continue reading|read more|read the full|click to|share this/i
+
+export function trimSentences(text, max = 3, maxChars = 420) {
+  const list = splitSentences(decode(decode(text))).filter((s) => !NOISE.test(s) && /[\p{L}]{2}/u.test(s))
+  let out = ""
+  for (const raw of list.slice(0, max)) {
+    const s = raw.replace(/\s+([’',.;:!?)])/g, "$1")
+    const next = out ? `${out} ${s}` : s
+    if (next.length > maxChars && out) break
+    out = next
+  }
+  if (out.length > maxChars) out = `${out.slice(0, maxChars - 1).replace(/\s+\S*$/, "")}…`
+  return out
+}
+
+export function excerptFromMarkup(html) {
+  const text = String(html || "")
+  const metaText = metaContent(text, "og:description") || metaContent(text, "description") || metaContent(text, "twitter:description")
+  const scope = (text.match(/<article\b[\s\S]*?<\/article>/i) || text.match(/<main\b[\s\S]*?<\/main>/i) || [text])[0]
+  const paras = []
+  for (const m of scope.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const p = decode(m[1])
+    if (p.length < 60 || BOILER.test(p)) continue
+    paras.push(p)
+    if (paras.length >= 3) break
+  }
+  const pieces = []
+  const seen = new Set()
+  for (const piece of [metaText, ...paras]) {
+    const key = piece.slice(0, 60).toLowerCase()
+    if (!piece || BOILER.test(piece) && piece.length < 120 || seen.has(key)) continue
+    if (pieces.some((p) => p.includes(piece.slice(0, 60)) || piece.includes(p.slice(0, 60)))) continue
+    seen.add(key)
+    pieces.push(piece)
+  }
+  return trimSentences(pieces.join(" "), 5, 760)
 }

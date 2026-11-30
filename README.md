@@ -17,7 +17,7 @@ Ten languages, the same set as [skills.incidental.site](https://skills.incidenta
 
 ## Data
 
-`npm run pipeline` fetches public pages, checks `robots.txt` first, and writes JSON under `data/`. It is plain RSS and HTML parsing. It does not call a language model or any AI API, and it does not need an AI key. Every card keeps the source URL and the time it was fetched. Summaries are generated for this folio from those facts. They are not copies of the articles. If a source fails, and an older snapshot exists, that snapshot is kept, the error is logged, and the page is not emptied.
+`npm run pipeline` updates from public pages, checks `robots.txt` first, and writes JSON under `data/`. It is plain RSS and HTML parsing. It does not call a language model or any AI API, and it does not need an AI key. Every card keeps the source URL and the time it was fetched. Summaries are generated for this folio from those facts. They are not copies of the articles. If a source fails, and an older snapshot exists, that snapshot is kept, the error is logged, and the page is not emptied.
 
 `data/latest.json` and `data/calendar.json` each carry `fetched_at`. The pages turn that into “updated N minutes ago” in the browser, and refresh the phrase every minute.
 

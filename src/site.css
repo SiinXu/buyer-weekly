@@ -552,7 +552,130 @@ button, .scout a.cta { border-radius: 999px; }
   .hero-visual { position: relative; }
   .hero-fig { position: absolute; right: -6px; bottom: 12px; width: 96px; pointer-events: none; }
   .hero-fig .ornament-hero { width: 96px; }
-  .row.agenda { grid-template-columns: 72px 88px minmax(0, 1fr); }
-  .row.agenda .frame.mini { width: 88px; height: 72px; }
+  .row.agenda { grid-template-columns: 72px minmax(0, 1fr); }
+  .row.agenda .frame.mini { grid-column: 1 / -1; width: 100%; height: 168px; }
+  .folio { grid-template-columns: 1fr; }
   .lang ul { left: 0; right: auto; }
+}
+
+.kind-fair { --cover: #7a2e2a; --cover-ink: #f6efe4; }
+.kind-fashion_week { --cover: #2c211c; --cover-ink: #f3ecdf; }
+.kind-showroom { --cover: #c47a45; --cover-ink: #1c1612; }
+.kind-deadline { --cover: #a24b32; --cover-ink: #f6efe4; }
+.kind-collection { --cover: #eadfce; --cover-ink: #7a2e2a; }
+.kind-collaboration { --cover: #d9c2b0; --cover-ink: #1c1612; }
+.kind-report { --cover: #e7dccb; --cover-ink: #1c1612; }
+.frame.is-fallback,
+.frame.is-mark,
+.chip.is-fallback,
+.chip.is-mark,
+.chip:not(:has(img)) {
+  background: var(--cover, #7a2e2a);
+  color: var(--cover-ink, #f6efe4);
+}
+.frame.is-fallback .illus { display: block; color: var(--cover-ink, #f6efe4); inset: 0 0 36% 0; }
+.chip .cover-sketch { color: var(--cover-ink, #f6efe4); }
+.frame.is-fallback .illus .cover-sketch,
+.chip .cover-sketch { width: 100%; height: 100%; display: block; }
+.frame.is-mark .illus,
+.chip:has(img) .cover-sketch,
+.chip.is-mark .cover-sketch { display: none; }
+.frame.is-mark img,
+.chip.is-mark img {
+  object-fit: contain;
+  object-position: center;
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 52%;
+  top: 8%;
+  padding: 8px;
+  background: #f6efe4;
+  border-radius: 14px;
+}
+.cover-name { display: none; }
+.frame.is-fallback .cover-name,
+.frame.is-mark .cover-name {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  font-family: Fraunces, Palatino, serif;
+  font-weight: 560;
+  font-size: clamp(1.05rem, 1.4vw, 1.45rem);
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+.ticket .frame.poster { aspect-ratio: 4 / 5; }
+.ticket:has(.is-fallback) > strong,
+.ticket:has(.is-mark) > strong { display: none; }
+.frame.is-mark:hover img { transform: none; }
+.night { margin: 18px 0 0; padding: 16px 0 24px; background: #14110f; color: #f3ecdf; }
+.night a, .night h2, .night .kicker { color: #f3ecdf; }
+.night .section-h,
+.night-h { margin: 0; }
+.night h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.folio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  columns: auto;
+}
+.tile,
+.tile:nth-child(3n),
+.tile:nth-child(3n+1) {
+  min-height: 280px;
+  margin: 0;
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+  background: var(--cover, #2c211c);
+  color: var(--cover-ink, #f6efe4);
+  border: 0;
+}
+.tile .frame {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: inherit;
+}
+.tile .illus .cover-sketch { width: 100%; height: 72%; }
+.tile strong,
+.tile > span { position: relative; z-index: 2; }
+.tile strong {
+  font-size: clamp(1.55rem, 2vw, 2.15rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.tile > span { color: inherit; opacity: 0.82; }
+.tile:has(.frame:not(.is-fallback):not(.is-mark)) { color: #f6efe4; }
+.tile:has(.frame:not(.is-fallback):not(.is-mark)) > span { color: #f6efe4; }
+.tile .frame:not(.is-fallback):not(.is-mark):after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54%;
+  background: linear-gradient(to top, rgba(20, 12, 10, 0.72), transparent);
+  pointer-events: none;
+}
+.row.agenda { grid-template-columns: 84px minmax(168px, 210px) minmax(0, 1fr); }
+.row.agenda .frame.mini { width: 100%; height: 148px; }
+.brief { grid-template-columns: 112px minmax(0, 1fr); }
+.brief .chip { width: 112px; height: 136px; border-radius: 18px; }
+.brief .chip img { object-fit: cover; }
+@media (max-width: 860px) {
+  .folio { grid-template-columns: 1fr; }
+  .tile { min-height: 240px; }
+  .row.agenda { grid-template-columns: 72px minmax(0, 1fr); }
+  .row.agenda .frame.mini { grid-column: 1 / -1; width: 100%; height: 168px; }
 }

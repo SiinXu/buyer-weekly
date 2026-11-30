@@ -1,8 +1,29 @@
 import { AGO, LANGS, LANG_LABELS, STATS, chrome, cityName, creditLine, eventSummary, formatDate, formatRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
-import { categoryIcon, heroDrawing, marginRule, vignette } from "./drawings.mjs"
+import { categoryIcon, coverSketch, COVER_KINDS, heroDrawing, marginRule, vignette } from "./drawings.mjs"
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
+}
+
+function httpsImage(url) {
+  const raw = String(url || "").trim()
+  if (raw.startsWith("http://")) return `https://${raw.slice(7)}`
+  return raw
+}
+
+function imageIsMark(url) {
+  return /logo|wordmark|\.svg(?:$|\?)/i.test(url || "")
+}
+
+function frameHtml({ url, kind, ratio = "thumb", name = "" }) {
+  const src = httpsImage(url)
+  const mark = src && imageIsMark(src)
+  const classes = ["frame", ratio, `kind-${kind || "report"}`, src ? "" : "is-fallback", mark ? "is-mark" : ""].filter(Boolean)
+  const img = src
+    ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="1200" height="800" onerror="this.remove();this.parentElement.classList.add('is-fallback');this.parentElement.classList.remove('is-mark')">`
+    : ""
+  const type = name ? `<b class="cover-name">${esc(name)}</b>` : ""
+  return `<figure class="${classes.join(" ")}">${img}<span class="illus">${coverSketch(kind)}</span>${type}</figure>`
 }
 
 function fontHref(lang) {
@@ -101,6 +122,7 @@ ${scoutBlock(lang, t)}
   <div>${esc(t.kicker)}</div>
   <div><a href="${esc(base)}/${lang}/colophon/">${esc(t.navColophon)}</a> · <a href="${esc(base)}/llms.txt">llms.txt</a></div>
 </footer>
+<div id="sketch-bank" hidden>${COVER_KINDS.map((kind) => `<div data-kind="${kind}">${coverSketch(kind)}</div>`).join("")}</div>
 ${dialogHtml(lang, previews)}
 <script src="${esc(base)}/assets/site.js" defer></script>
 </body>
@@ -159,7 +181,7 @@ export function homePage(ctx) {
   const lead = feed[0]
   const rest = feed.slice(1)
   const diary = calendar.events.slice(0, 4)
-  const later = calendar.events.slice(4, 10)
+  const later = calendar.events.slice(4, 16)
   const fetchedAt = latest?.fetched_at || latest?.updatedAt || issue?.fetched_at || issue?.updatedAt || calendar.fetched_at || calendar.updatedAt
   const shows = calendar.events.filter((e) => e.kind === "fair" || e.kind === "fashion_week" || e.kind === "showroom").length
   const deadlines = calendar.events.filter((e) => e.kind === "deadline").length
@@ -199,8 +221,7 @@ export function homePage(ctx) {
     </section>
     <section class="night">
       <div class="wrap">
-        <p class="kicker">${esc(t.navCalendar)}</p>
-        <h2 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:560;letter-spacing:-0.03em;margin:8px 0 0">${esc(t.allDates)}</h2>
+        <div class="section-h night-h"><div>${vignette("calendar")}<h2>${esc(t.allDates)}</h2></div><a href="${esc(ctx.base)}/${lang}/calendar/">${esc(t.navCalendar)}</a></div>
         <div class="folio">${later.map((e) => tile(lang, e)).join("")}</div>
       </div>
     </section>`
@@ -270,10 +291,7 @@ function storyCard(lang, story, lead) {
     : ""
   return `<article class="story ${lead ? "lead" : "side-story"}">
       <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-      <figure class="frame ${lead ? "lead-ratio" : "thumb"}${story.imageUrl ? "" : " is-fallback"}">
-        ${story.imageUrl ? `<img src="${esc(story.imageUrl)}" alt="" loading="lazy" decoding="async" width="1200" height="1500" onerror="this.remove();this.parentElement.classList.add('is-fallback')">` : ""}
-        <span class="illus">${categoryIcon(story.kind)}</span>
-      </figure>
+      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb" })}
       <p class="kicker k">${categoryIcon(story.kind)} ${esc(tag)} · ${esc(who)}</p>
       <h3>${esc(storyTitle(lang, story))}</h3>
       <p class="summary${lead ? " drop" : ""}">${esc(storySummary(lang, story))}</p>
@@ -283,12 +301,13 @@ function storyCard(lang, story, lead) {
 
 function briefCard(lang, story) {
   const t = ui(lang)
-  const photo = story.imageUrl
-    ? `<img src="${esc(story.imageUrl)}" alt="" loading="lazy" decoding="async" width="88" height="88" onerror="this.remove()">`
+  const src = httpsImage(story.imageUrl)
+  const photo = src
+    ? `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" width="160" height="200" onerror="this.remove();this.parentElement.classList.add('is-fallback');this.parentElement.classList.remove('is-mark')">`
     : ""
   return `<article class="brief">
     <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-    <span class="chip">${photo}${categoryIcon(story.kind)}</span>
+    <span class="chip kind-${esc(story.kind || "report")}${src ? "" : " is-fallback"}${src && imageIsMark(src) ? " is-mark" : ""}">${photo}${coverSketch(story.kind)}</span>
     <h3>${esc(storyTitle(lang, story))}</h3>
     <p>${esc(t.kinds[story.kind] || t.kinds.report)}</p>
   </article>`
@@ -303,10 +322,7 @@ function ticket(lang, event) {
     : ""
   return `<article class="ticket">
     <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(event.name)}"></a>
-    <figure class="frame thumb${event.imageUrl ? "" : " is-fallback"}">
-      ${event.imageUrl ? `<img src="${esc(event.imageUrl)}" alt="" loading="lazy" decoding="async" width="800" height="600" onerror="this.remove();this.parentElement.classList.add('is-fallback')">` : ""}
-      <span class="illus">${categoryIcon(event.kind)}</span>
-    </figure>
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: event.name })}
     <span class="when">${esc(formatRange(event.start, event.end, lang))}</span>
     <strong>${esc(event.name)}</strong>
     <em>${esc(t.kinds[event.kind] || "")}${place ? ` · ${esc(place)}` : ""}</em>
@@ -315,12 +331,9 @@ function ticket(lang, event) {
 }
 
 function tile(lang, event) {
-  return `<article class="tile">
+  return `<article class="tile kind-${esc(event.kind || "fair")}">
     <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(event.name)}"></a>
-    <figure class="frame thumb${event.imageUrl ? "" : " is-fallback"}">
-      ${event.imageUrl ? `<img src="${esc(event.imageUrl)}" alt="" loading="lazy" decoding="async" width="800" height="1000" onerror="this.remove();this.parentElement.classList.add('is-fallback')">` : ""}
-      <span class="illus">${categoryIcon(event.kind)}</span>
-    </figure>
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster" })}
     <strong>${esc(event.name)}</strong>
     <span>${esc(formatRange(event.start, event.end, lang))}</span>
   </article>`
@@ -337,7 +350,8 @@ function storyPreview(lang, story, fullUrl) {
     fetched: `${t.fetched} ${formatDate((story.fetchedAt || story.publishedAt || "").slice(0, 10), lang)}`,
     sourceUrl: story.url,
     sourceLabel: chrome(lang, "original"),
-    imageUrl: story.imageUrl || "",
+    imageUrl: httpsImage(story.imageUrl),
+    kind: story.kind || "report",
     imageCredit: story.imageCredit || "",
     imageCreditUrl: story.imageCreditUrl || story.url,
     imageWord: chrome(lang, "image"),
@@ -358,7 +372,8 @@ function eventPreview(lang, event, fullUrl) {
     fetched: `${t.fetched} ${formatDate((event.fetchedAt || "").slice(0, 10), lang)}`,
     sourceUrl: event.url,
     sourceLabel: chrome(lang, "original"),
-    imageUrl: event.imageUrl || "",
+    imageUrl: httpsImage(event.imageUrl),
+    kind: event.kind || "fair",
     imageCredit: event.imageCredit || "",
     imageCreditUrl: event.imageCreditUrl || event.url,
     imageWord: chrome(lang, "image"),
@@ -375,8 +390,8 @@ function dialogHtml(lang, previews) {
   return `<div class="overlay" data-overlay hidden>
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title" tabindex="-1">
       <button type="button" class="close" data-close>${esc(chrome(lang, "close"))}</button>
-      <figure class="frame dialog-frame is-fallback" data-figure>
-        <span class="illus">${categoryIcon("report")}</span>
+      <figure class="frame dialog-frame is-fallback kind-report" data-figure>
+        <span class="illus">${coverSketch("report")}</span>
       </figure>
       <p class="kicker" data-kicker></p>
       <h2 id="preview-title" data-title></h2>
@@ -441,7 +456,7 @@ export function calendarPage(ctx) {
         : formatDate(`${key}-01`, lang).replace(/^\d+\.?\s/, ""))
     return `<section class="month" data-month>
       <h3>${esc(title)}</h3>
-      ${events.map((e) => `<article class="row agenda" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(e.name)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatRange(e.start, e.end, lang))}</i></span><figure class="frame mini${e.imageUrl ? "" : " is-fallback"}">${e.imageUrl ? `<img src="${esc(e.imageUrl)}" alt="" loading="lazy" width="224" height="168" onerror="this.remove();this.parentElement.classList.add('is-fallback')">` : ""}<span class="illus">${categoryIcon(e.kind)}</span></figure><div class="agenda-copy"><strong>${esc(e.name)}</strong><span>${esc(t.kinds[e.kind] || "")}${cityName(e.cityKey, lang) ? " · " + esc(cityName(e.cityKey, lang)) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`).join("")}
+      ${events.map((e) => `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(e.name)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster", name: e.name })}<div class="agenda-copy"><strong>${esc(e.name)}</strong><span>${esc(t.kinds[e.kind] || "")}${cityName(e.cityKey, lang) ? " · " + esc(cityName(e.cityKey, lang)) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`).join("")}
     </section>`
   }).join("")
   const main = `<section class="wrap">

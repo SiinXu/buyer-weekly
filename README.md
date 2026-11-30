@@ -31,7 +31,7 @@ Buyer Weekly is a static folio of independent designer news, trade fairs, and sh
 
 ## Highlights
 
-- **Hourly live feed and calendar.** Latest notes and the trade-show / fashion-week calendar refresh every hour. Pages show when the data was last fetched, and that line updates in the browser.
+- **Hourly live feed and calendar.** Latest notes and the trade-show / fashion-week calendar refresh every hour. Pages show when the data was last updated, and that line updates in the browser.
 - **Weekly issue every Monday.** A dated issue is published on a Monday schedule, with an archive of earlier issues.
 - **Ten languages.** English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Malay, Vietnamese, French, Spanish, and German, each on its own indexable path, with `hreflang` tags and a sitemap.
 - **Image credits.** When a source photograph is used, the card credits the publisher and links back to the original article or official event page.
@@ -41,7 +41,7 @@ Buyer Weekly is a static folio of independent designer news, trade fairs, and sh
 
 ## Data sources and licensing
 
-There is no project license file in this repository. The site does not sell anything and does not claim ownership of the source reporting or official calendars it points to. Every card keeps the source URL and the time it was fetched. Summaries are written for this folio from those facts; they are not copies of the articles. Images come from the source page (`og:image`, `twitter:image`, or the first real article image) when one is available, and are credited and linked to the original publisher. If a picture is missing, the card shows a fallback cover made for this folio.
+There is no project license file in this repository. The site does not sell anything and does not claim ownership of the source reporting or official calendars it points to. Every card keeps the source URL and the time it was last updated. Summaries are written for this folio from those facts; they are not copies of the articles. Images come from the source page (`og:image`, `twitter:image`, or the first real article image) when one is available, and are credited and linked to the original publisher. If a picture is missing, the card shows a fallback cover made for this folio.
 
 The pipeline checks each source `robots.txt` before fetching. If a source fails, the previous snapshot is kept and the page is not emptied.
 

@@ -21,7 +21,7 @@ Ten languages, the same set as [skills.incidental.site](https://skills.incidenta
 
 - Weekly issue: Mondays 06:15 UTC (`.github/workflows/weekly-issue.yml`)
 - Calendar refresh: daily 05:20 UTC (`.github/workflows/daily-calendar.yml`)
-- Pages deploy: push to `leetcode` or `main`, and after either data workflow succeeds (`.github/workflows/pages.yml`)
+- Pages deploy: push to `main` (also `leetcode` if that branch exists), and after either data workflow succeeds (`.github/workflows/pages.yml`)
 
 A push made with the default `GITHUB_TOKEN` does not start another `push` workflow. The Pages workflow also listens to `workflow_run`, so a data commit still rebuilds the site.
 

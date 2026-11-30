@@ -157,9 +157,9 @@
       "id": "wsn-salon-international-de-la-lingerie-interfiliere-paris-2027-01-16",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-sil.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/salon-international-de-la-lingerie",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -197,9 +197,9 @@
       "id": "wsn-who-s-next-bijorhca-2027-01-16",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/whos-next",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -437,9 +437,9 @@
       "id": "wsn-matter-and-shape-2027-03-05",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-WSN.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/matter-and-shape",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -457,9 +457,9 @@
       "id": "wsn-premiere-classe-2027-03-05",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-premiere-classe.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/premiere-classe",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -549,9 +549,9 @@
       "id": "wsn-interfiliere-paris-2027-09-04",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-interfiliere-paris.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/interfiliere-paris",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -589,9 +589,9 @@
       "id": "wsn-who-s-next-bijorhca-2027-09-04",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/whos-next",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     },
     {
@@ -665,9 +665,9 @@
       "id": "wsn-premiere-classe-2027-10-01",
       "fetchedAt": "2026-11-30T03:58:31.532Z",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "imageUrl": "",
-      "imageCredit": "",
-      "imageCreditUrl": "",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-premiere-classe.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/premiere-classe",
       "imageFetchedAt": "2026-11-30T03:58:31.532Z"
     }
   ]

@@ -2,6 +2,41 @@
   function ievt(name, props) {
     if (window.ievt) window.ievt(name, props || {})
   }
+  function watchImage(img) {
+    if (!img || img.dataset.fit) return
+    img.dataset.fit = "1"
+    var box = img.closest("figure, .chip")
+    function fail() {
+      if (!box) return
+      img.remove()
+      box.classList.add("is-fallback")
+      box.classList.remove("is-mark")
+    }
+    function measure() {
+      if (!box || !img.isConnected) return
+      var w = img.naturalWidth || 0
+      var h = img.naturalHeight || 0
+      var logo = /logo|wordmark|\.svg(?:$|\?)/i.test(img.currentSrc || img.src || "")
+      if (!w || !h) {
+        if (logo) {
+          box.classList.add("is-mark")
+          box.classList.remove("is-fallback")
+        }
+        return
+      }
+      var ratio = w / h
+      var poster = box.classList.contains("poster") || box.classList.contains("chip")
+      var wide = poster && (ratio > 1.65 || ratio < 0.62)
+      box.classList.toggle("is-mark", logo || wide)
+      if (logo || wide) box.classList.remove("is-fallback")
+    }
+    img.addEventListener("error", fail)
+    if (img.complete) {
+      if (!img.naturalWidth && !/\.svg(?:$|\?)/i.test(img.src || "")) fail()
+      else measure()
+    } else img.addEventListener("load", measure)
+  }
+  document.querySelectorAll(".frame img, .chip img").forEach(watchImage)
   ievt("pageview")
   var depths = { 25: 0, 50: 0, 75: 0, 100: 0 }
   function markDepth() {
@@ -129,15 +164,21 @@
       var oldCap = fig.querySelector(".img-credit")
       if (oldImg) oldImg.remove()
       if (oldCap) oldCap.remove()
+      var sketch = document.querySelector("#sketch-bank [data-kind='" + (item.kind || "report") + "']")
+      var illus = fig.querySelector(".illus")
+      if (sketch && illus) illus.innerHTML = sketch.innerHTML
+      fig.className = "frame dialog-frame kind-" + (item.kind || "report")
       if (item.imageUrl) {
         fig.classList.remove("is-fallback")
+        var src = String(item.imageUrl).replace(/^http:\/\//, "https://")
+        if (/logo|wordmark|\.svg(?:$|\?)/i.test(src)) fig.classList.add("is-mark")
         var img = document.createElement("img")
         img.alt = ""
         img.loading = "lazy"
         img.width = 1200
         img.height = 800
-        img.src = item.imageUrl
-        img.addEventListener("error", function () { img.remove(); fig.classList.add("is-fallback") })
+        img.src = src
+        watchImage(img)
         fig.insertBefore(img, fig.firstChild)
         if (item.imageCredit) {
           var cap = document.createElement("a")

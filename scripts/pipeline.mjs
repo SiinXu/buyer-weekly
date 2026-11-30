@@ -18,7 +18,7 @@ import {
   parseTranoi,
   parseWsn,
 } from "./lib/parse.mjs"
-import { imageFromMarkup, isoWeek } from "./lib/text.mjs"
+import { imageFromMarkup, isoWeek, normalizeImage } from "./lib/text.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dataDir = path.join(root, "data")
@@ -150,14 +150,15 @@ async function attachImages(items, previous, nowIso) {
   for (const item of items) {
     const old = prevByUrl.get(item.url)
     if (item.imageUrl) {
-      item.imageCredit = item.imageCredit || item.sourceName
-      item.imageCreditUrl = item.imageCreditUrl || item.url
-      continue
+      item.imageUrl = normalizeImage(item.imageUrl) || ""
+      item.imageCredit = item.imageUrl ? (item.imageCredit || item.sourceName) : ""
+      item.imageCreditUrl = item.imageUrl ? (item.imageCreditUrl || item.url) : ""
+      if (item.imageUrl) continue
     }
     if (old?.imageUrl) {
-      item.imageUrl = old.imageUrl
-      item.imageCredit = old.imageCredit || item.sourceName
-      item.imageCreditUrl = old.imageCreditUrl || item.url
+      item.imageUrl = normalizeImage(old.imageUrl) || ""
+      item.imageCredit = item.imageUrl ? (old.imageCredit || item.sourceName) : ""
+      item.imageCreditUrl = item.imageUrl ? (old.imageCreditUrl || item.url) : ""
     }
     const gate = await isAllowed(item.url)
     if (!gate.allowed) {
@@ -166,7 +167,7 @@ async function attachImages(items, previous, nowIso) {
     }
     try {
       const res = await fetchText(item.url, { timeout: 15000 })
-      const found = res.ok ? imageFromMarkup(res.text) : ""
+      const found = res.ok ? imageFromMarkup(res.text, item.url) : ""
       if (found) {
         item.imageUrl = found
         item.imageCredit = item.sourceName

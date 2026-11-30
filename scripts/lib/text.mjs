@@ -158,22 +158,36 @@ export function rssItems(xml) {
   }).filter((it) => it.title && it.link)
 }
 
-export function imageFromMarkup(html) {
+export function normalizeImage(url, pageUrl = "") {
+  let value = String(url || "").trim().replace(/&amp;/g, "&")
+  if (!value) return ""
+  if (value.startsWith("//")) value = `https:${value}`
+  else if (value.startsWith("http://")) value = `https://${value.slice(7)}`
+  else if (value.startsWith("/") && pageUrl) {
+    try { value = new URL(value, pageUrl).href } catch { return "" }
+  }
+  if (!/^https:\/\//i.test(value)) return ""
+  if (/pixel|spacer|1x1|blank\.gif|google-play|app-store|facebook\.com\/tr|doubleclick|\/analytics|badge/i.test(value)) return ""
+  return value
+}
+
+export function imageIsMark(url) {
+  return /logo|wordmark|\.svg(?:$|\?)/i.test(String(url || ""))
+}
+
+export function imageFromMarkup(html, pageUrl = "") {
   const text = String(html || "")
   const meta = (name) => {
     const a = new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]+content=["']([^"']+)["']`, "i")
     const b = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${name}["']`, "i")
     return (text.match(a) || text.match(b) || [])[1] || ""
   }
-  let url = meta("og:image") || meta("twitter:image") || meta("twitter:image:src")
+  let url = meta("og:image:secure_url") || meta("og:image") || meta("twitter:image") || meta("twitter:image:src")
   if (!url) {
     const img = text.match(/<img[^>]+src=["'](https?:\/\/[^"']+)["']/i)
     url = img ? img[1] : ""
   }
-  if (url.startsWith("//")) url = `https:${url}`
-  if (!/^https?:\/\//i.test(url)) return ""
-  if (/pixel|spacer|1x1|blank\.gif|google-play|app-store|facebook\.com\/tr|doubleclick|analytics|logo-|\/logo[./]|badge/i.test(url)) return ""
-  return url
+  return normalizeImage(url, pageUrl)
 }
 
 export function atomEntries(xml) {

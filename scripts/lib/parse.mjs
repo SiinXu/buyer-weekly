@@ -1,4 +1,4 @@
-import { atomEntries, isoDate, onOrAfter, parseRange, rssItems, slug, stripTags, toIsoFromRfc, withinDays } from "./text.mjs"
+import { atomEntries, isoDate, normalizeImage, onOrAfter, parseRange, rssItems, slug, stripTags, toIsoFromRfc, withinDays } from "./text.mjs"
 
 const DROP = /\b(red carpet|parade|streaming online|movie|celebrity|gown to|boots to|christmas tour|thanksgiving)\b/i
 const KEEP = /\b(collection|collaborat|runway|lookbook|debut|fashion week|trade show|tradeshow|showroom|buyer|buying appointment|fair\b|presentation|pre-fall|couture)\b/i
@@ -340,9 +340,9 @@ export function storiesFromFeed(items, { sourceId, sourceName, sourceUrl, fetche
       publishedAt,
       fetchedAt,
       author: item.author || "",
-      imageUrl: /^https?:\/\//i.test(item.image || "") ? item.image : "",
-      imageCredit: /^https?:\/\//i.test(item.image || "") ? sourceName : "",
-      imageCreditUrl: /^https?:\/\//i.test(item.image || "") ? url : "",
+      imageUrl: normalizeImage(item.image),
+      imageCredit: normalizeImage(item.image) ? sourceName : "",
+      imageCreditUrl: normalizeImage(item.image) ? url : "",
       ...classified,
     })
   }

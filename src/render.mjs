@@ -1,4 +1,4 @@
-import { AGO, LANGS, LANG_LABELS, STATS, chrome, cityName, creditLine, eventSummary, formatDate, formatRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
+import { AGO, LANGS, LANG_LABELS, STATS, chrome, cityName, creditLine, displayEventName, displayVenue, eventSummary, formatDate, formatShortRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
 import { categoryIcon, coverSketch, COVER_KINDS, heroDrawing, marginRule, vignette } from "./drawings.mjs"
 
 export function esc(s) {
@@ -315,27 +315,29 @@ function briefCard(lang, story) {
 
 function ticket(lang, event) {
   const t = ui(lang)
-  const place = [event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(" · ")
+  const label = displayEventName(event.name, lang)
+  const place = [displayVenue(event.venue, lang), cityName(event.cityKey, lang)].filter(Boolean).join(" · ")
   const word = chrome(lang, "image")
   const credit = event.imageUrl && event.imageCredit
     ? `<a class="img-credit" href="${esc(event.imageCreditUrl || event.url)}" rel="noopener noreferrer">${esc(word)}: ${esc(event.imageCredit)}</a>`
     : ""
   return `<article class="ticket">
-    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(event.name)}"></a>
-    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: event.name })}
-    <span class="when">${esc(formatRange(event.start, event.end, lang))}</span>
-    <strong>${esc(event.name)}</strong>
+    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster" })}
+    <span class="when">${esc(formatShortRange(event.start, event.end, lang))}</span>
+    <strong>${esc(label)}</strong>
     <em>${esc(t.kinds[event.kind] || "")}${place ? ` · ${esc(place)}` : ""}</em>
     ${credit}
   </article>`
 }
 
 function tile(lang, event) {
+  const label = displayEventName(event.name, lang)
   return `<article class="tile kind-${esc(event.kind || "fair")}">
-    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(event.name)}"></a>
+    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
     ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster" })}
-    <strong>${esc(event.name)}</strong>
-    <span>${esc(formatRange(event.start, event.end, lang))}</span>
+    <strong>${esc(label)}</strong>
+    <span>${esc(formatShortRange(event.start, event.end, lang))}</span>
   </article>`
 }
 
@@ -362,11 +364,11 @@ function storyPreview(lang, story, fullUrl) {
 
 function eventPreview(lang, event, fullUrl) {
   const t = ui(lang)
-  const place = [event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(", ")
+  const place = [displayVenue(event.venue, lang), cityName(event.cityKey, lang)].filter(Boolean).join(", ")
   return {
     id: event.id,
     kicker: t.kinds[event.kind] || t.kinds.fair,
-    title: event.name,
+    title: displayEventName(event.name, lang),
     summary: eventSummary(lang, event),
     credit: place ? `${event.sourceName} · ${place}` : event.sourceName,
     fetched: `${t.fetched} ${formatDate((event.fetchedAt || "").slice(0, 10), lang)}`,
@@ -456,7 +458,11 @@ export function calendarPage(ctx) {
         : formatDate(`${key}-01`, lang).replace(/^\d+\.?\s/, ""))
     return `<section class="month" data-month>
       <h3>${esc(title)}</h3>
-      ${events.map((e) => `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(e.name)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster", name: e.name })}<div class="agenda-copy"><strong>${esc(e.name)}</strong><span>${esc(t.kinds[e.kind] || "")}${cityName(e.cityKey, lang) ? " · " + esc(cityName(e.cityKey, lang)) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`).join("")}
+      ${events.map((e) => {
+        const label = displayEventName(e.name, lang)
+        const where = [displayVenue(e.venue, lang), cityName(e.cityKey, lang)].filter(Boolean).join(" · ")
+        return `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(label)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatShortRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster" })}<div class="agenda-copy"><strong>${esc(label)}</strong><span>${esc(t.kinds[e.kind] || "")}${where ? " · " + esc(where) : ""}</span>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`
+      }).join("")}
     </section>`
   }).join("")
   const main = `<section class="wrap">

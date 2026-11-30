@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { LANGS } from "../src/i18n.mjs"
+import { LANGS, displayEventName, formatShortRange } from "../src/i18n.mjs"
 import { eventSummary, storySummary } from "../src/i18n.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPathSafe()), "..")
@@ -48,6 +48,21 @@ if (!latestFeed.fetched_at || !latestFeed.stories?.length) fail("latest.json nee
 const calendar = JSON.parse(fs.readFileSync(path.join(root, "data/calendar.json"), "utf8"))
 if (!calendar.fetched_at) fail("calendar.json needs fetched_at")
 if (!calendar.events?.length) fail("calendar has no events")
+const englishEvent = /\b(Men's|Women's|Menswear|Womenswear|Autumn\/Winter|Fall\/Winter|Spring\/Summer|schedule applications|Fashion Week|Haute Couture|Official NYFW)\b/
+for (const event of calendar.events) {
+  for (const lang of ["zh-CN", "zh-TW"]) {
+    const shown = displayEventName(event.name, lang)
+    if (englishEvent.test(shown)) fail(`zh event name still descriptive English ${lang} ${event.name} -> ${shown}`)
+    if (!/\p{Script=Han}/u.test(shown) && englishEvent.test(event.name)) fail(`zh event name was not translated ${lang} ${event.name}`)
+  }
+  for (const lang of LANGS) {
+    if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja") continue
+    const shown = displayEventName(event.name, lang)
+    if (han.test(shown)) fail(`Han in event display name ${lang} ${shown}`)
+  }
+  const short = formatShortRange(event.start, event.end, "zh-CN")
+  if (short.includes("年")) fail(`short date still includes the year ${event.name} ${short}`)
+}
 for (const event of calendar.events) {
   if (!/^https?:\/\//.test(event.url)) fail(`event missing url ${event.id}`)
   if (!event.fetchedAt) fail(`event missing fetchedAt ${event.id}`)
@@ -102,6 +117,10 @@ for (const file of walk(dist)) {
     fail(`${rel} contains Han outside the language switcher: ${hit?.[0]}`)
   }
   if (pageLang === "zh-CN" && !html.includes("买手周报")) fail("zh-CN missing masthead")
+  if ((pageLang === "zh-CN" || pageLang === "zh-TW") && /\b(Men's|Women's|Menswear|Womenswear|Autumn\/Winter|Fall\/Winter|Spring\/Summer|schedule applications|Fashion Week|Haute Couture|Official NYFW)\b/.test(html)) {
+    const hit = html.match(/\b(Men's|Women's|Menswear|Womenswear|Autumn\/Winter|Fall\/Winter|Spring\/Summer|schedule applications|Fashion Week|Haute Couture|Official NYFW)\b/)
+    fail(`${rel} still has an English descriptive event name: ${hit?.[0]}`)
+  }
 }
 
 const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8")

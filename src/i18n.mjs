@@ -47,6 +47,149 @@ export function formatRange(start, end, lang) {
   return `${formatDate(start, lang)} – ${formatDate(end, lang)}`
 }
 
+function dateParts(iso, lang) {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number)
+  const when = new Date(Date.UTC(y, m - 1, d))
+  const bits = new Intl.DateTimeFormat(lang, { month: "short", day: "numeric", timeZone: "UTC" }).formatToParts(when)
+  const month = bits.find((part) => part.type === "month")?.value || ""
+  const day = bits.find((part) => part.type === "day")?.value || String(d)
+  return { y, m, d, month, day, formatted: new Intl.DateTimeFormat(lang, { month: "short", day: "numeric", timeZone: "UTC" }).format(when) }
+}
+
+export function formatShortRange(start, end, lang) {
+  if (!start) return ""
+  const a = dateParts(start, lang)
+  if (!end || start.slice(0, 10) === end.slice(0, 10)) {
+    if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja") return `${a.month}月${a.day}日`
+    if (lang === "ko") return `${a.month} ${a.day}일`
+    return a.formatted
+  }
+  const b = dateParts(end, lang)
+  if (a.y === b.y && a.m === b.m) {
+    if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja") return `${a.month}月${a.day}–${b.day}日`
+    if (lang === "ko") return `${a.month} ${a.day}–${b.day}일`
+    if (lang === "en" || lang === "ms") return `${a.month} ${a.day}–${b.day}`
+    return `${a.day}–${b.day} ${a.month}`
+  }
+  if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja") return `${a.month}月${a.day}日–${b.month}月${b.day}日`
+  if (lang === "ko") return `${a.month} ${a.day}일–${b.month} ${b.day}일`
+  return `${a.formatted}–${b.formatted}`
+}
+
+const SEASON_WORD = {
+  "autumn/winter": { "zh-CN": "秋冬", "zh-TW": "秋冬", ja: "あきふゆ", ko: "가을/겨울", ms: "luruh/sejuk", vi: "thu/đông", fr: "automne/hiver", es: "otoño/invierno", de: "Herbst/Winter" },
+  "fall/winter": { "zh-CN": "秋冬", "zh-TW": "秋冬", ja: "あきふゆ", ko: "가을/겨울", ms: "luruh/sejuk", vi: "thu/đông", fr: "automne/hiver", es: "otoño/invierno", de: "Herbst/Winter" },
+  "spring/summer": { "zh-CN": "春夏", "zh-TW": "春夏", ja: "はるなつ", ko: "봄/여름", ms: "bunga/panas", vi: "xuân/hè", fr: "printemps/été", es: "primavera/verano", de: "Frühling/Sommer" },
+}
+const GENDER_WORD = {
+  men: { "zh-CN": "男装", "zh-TW": "男裝", ja: "メンズ", ko: "남성", ms: "lelaki", vi: "nam", fr: "homme", es: "hombre", de: "Herren" },
+  women: { "zh-CN": "女装", "zh-TW": "女裝", ja: "ウィメンズ", ko: "여성", ms: "wanita", vi: "nữ", fr: "femme", es: "mujer", de: "Damen" },
+}
+const FW_CITY = {
+  milan: { "zh-CN": "米兰", "zh-TW": "米蘭", ja: "ミラノ", ko: "밀라노", ms: "Milan", vi: "Milan", fr: "Milan", es: "Milán", de: "Mailand" },
+  paris: { "zh-CN": "巴黎", "zh-TW": "巴黎", ja: "パリ", ko: "파리", ms: "Paris", vi: "Paris", fr: "Paris", es: "París", de: "Paris" },
+}
+const MONTH_INDEX = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 }
+const CITY_TAIL = { london: "london", "new york": "new-york", paris: "paris", tokyo: "tokyo", florence: "florence", milan: "milan" }
+
+function seasonKey(text) {
+  const value = String(text || "").toLowerCase().replace(/\s+/g, "")
+  if (value.startsWith("autumn")) return "autumn/winter"
+  if (value.startsWith("fall")) return "fall/winter"
+  if (value.startsWith("spring")) return "spring/summer"
+  return ""
+}
+
+function genderKey(text) {
+  const value = String(text || "").toLowerCase()
+  if (value.startsWith("men")) return "men"
+  if (value.startsWith("women")) return "women"
+  return "women"
+}
+
+function yearSpan(y1, y2) {
+  return y2 ? `${y1}/${y2}` : String(y1)
+}
+
+function fashionWeekName(lang, cityKey, gender, key, y1, y2) {
+  const years = yearSpan(y1, y2)
+  const season = SEASON_WORD[key][lang]
+  const who = GENDER_WORD[gender][lang]
+  const city = FW_CITY[cityKey][lang]
+  if (lang === "zh-CN") return `${city}${who}周 ${years} ${season}`
+  if (lang === "zh-TW") return `${city}${who}週 ${years} ${season}`
+  if (lang === "ja" || lang === "ko") return `${city} ${who} ${years} ${season}`
+  if (lang === "fr") return `Semaine de la mode ${who} de ${city}, ${season} ${years}`
+  if (lang === "es") return `Semana de la moda ${who} de ${city}, ${season} ${years}`
+  if (lang === "de") return `${city} ${who}mode ${season} ${years}`
+  if (lang === "ms") return `Minggu fesyen ${who} ${city}, ${season} ${years}`
+  if (lang === "vi") return `Tuần thời trang ${who} ${city}, ${season} ${years}`
+  return ""
+}
+
+function coutureName(lang, key, y1, y2) {
+  const years = yearSpan(y1, y2)
+  const season = SEASON_WORD[key][lang]
+  const label = { "zh-CN": "高级定制", "zh-TW": "高級訂製", ja: "オートクチュール", ko: "오트 쿠튀르", ms: "Haute couture", vi: "Haute couture", fr: "Haute couture", es: "Alta costura", de: "Haute Couture" }[lang]
+  if (!label) return ""
+  if (lang === "zh-CN" || lang === "zh-TW" || lang === "ja" || lang === "ko") return `${label} ${years} ${season}`
+  return `${label} ${season} ${years}`
+}
+
+function nyfwName(lang, monthName, year) {
+  const n = MONTH_INDEX[String(monthName || "").toLowerCase()]
+  if (!n) return ""
+  if (lang === "zh-CN") return `纽约时装周 ${year}年${n}月官方日程申请截止`
+  if (lang === "zh-TW") return `紐約時裝週 ${year}年${n}月官方日程申請截止`
+  if (lang === "ja") return `NYFW ${year}ねん ${n}がつ こうしきスケジュールのしめきり`
+  if (lang === "ko") return `NYFW ${year}년 ${n}월 공식 일정 신청 마감`
+  const month = (MONTHS[lang] || MONTHS.en)[n - 1]
+  if (lang === "fr") return `Candidatures officielles au calendrier NYFW, ${month} ${year}`
+  if (lang === "es") return `Solicitudes oficiales del calendario NYFW, ${month} ${year}`
+  if (lang === "de") return `Offizielle NYFW-Kalenderbewerbungen, ${month} ${year}`
+  if (lang === "ms") return `Permohonan jadual rasmi NYFW, ${month} ${year}`
+  if (lang === "vi") return `Hạn nộp lịch chính thức NYFW, tháng ${n} ${year}`
+  return ""
+}
+
+export function displayEventName(name, lang) {
+  const raw = String(name || "").replace(/\s+/g, " ").trim()
+  if (!raw || !lang || lang === "en") return raw
+  const deadline = raw.match(/^Official NYFW schedule applications(?:,\s+([A-Za-z]+)\s+(\d{4}))?$/i)
+  if (deadline) return nyfwName(lang, deadline[1], deadline[2]) || raw
+  const couture = raw.match(/^Haute Couture (Spring\/Summer|Fall\/Winter|Autumn\/Winter) (\d{4})(?:[/-](\d{4}))?$/i)
+  if (couture) return coutureName(lang, seasonKey(couture[1]), couture[2], couture[3]) || raw
+  const week = raw.match(/^(Milan|Paris) Fashion Week(?: (Men's|Women's|Menswear|Womenswear))? (Autumn\/Winter|Fall\/Winter|Spring\/Summer) (\d{4})(?:[/-](\d{4}))?$/i)
+  if (week) return fashionWeekName(lang, week[1].toLowerCase(), genderKey(week[2]), seasonKey(week[3]), week[4], week[5]) || raw
+  const tail = raw.match(/^(.*\S)\s+(London|New York|Paris|Tokyo|Florence|Milan)$/i)
+  if (tail && CITY_TAIL[tail[2].toLowerCase()]) {
+    const city = cityName(CITY_TAIL[tail[2].toLowerCase()], lang)
+    if (city) return `${tail[1]} ${city}`
+  }
+  return raw
+}
+
+export function displayVenue(venue, lang) {
+  const raw = String(venue || "").replace(/\s+/g, " ").trim()
+  if (!raw) return ""
+  const halls = raw.match(/^Halls?\s+(\d+)\s*(?:&|and)\s*(\d+)$/i)
+  if (!halls) return raw
+  const a = halls[1]
+  const b = halls[2]
+  return {
+    en: `Halls ${a} & ${b}`,
+    "zh-CN": `${a}号及${b}号馆`,
+    "zh-TW": `${a}號及${b}號館`,
+    ja: `ホール ${a} と ${b}`,
+    ko: `${a}·${b}홀`,
+    ms: `Dewan ${a} & ${b}`,
+    vi: `Sảnh ${a} và ${b}`,
+    fr: `Halls ${a} et ${b}`,
+    es: `Pabellones ${a} y ${b}`,
+    de: `Hallen ${a} und ${b}`,
+  }[lang] || raw
+}
+
 export const CITIES = {
   florence: { en: "Florence", "zh-CN": "佛罗伦萨", "zh-TW": "佛羅倫斯", ja: "Florence", ko: "피렌체", ms: "Florence", vi: "Florence", fr: "Florence", es: "Florencia", de: "Florenz" },
   paris: { en: "Paris", "zh-CN": "巴黎", "zh-TW": "巴黎", ja: "Paris", ko: "파리", ms: "Paris", vi: "Paris", fr: "Paris", es: "París", de: "Paris" },
@@ -301,8 +444,8 @@ export function storySummary(lang, story) {
 export function eventSummary(lang, event) {
   const range = formatRange(event.start, event.end, lang)
   const place = cityName(event.cityKey, lang)
-  const where = [event.venue, place].filter(Boolean).join(", ")
-  const name = event.name
+  const where = [displayVenue(event.venue, lang), place].filter(Boolean).join(", ")
+  const name = displayEventName(event.name, lang)
   const source = event.sourceName
   if (event.kind === "deadline") {
     return {
@@ -918,7 +1061,7 @@ export const CHROME = {
   fullIssue: { en: "Full issue", "zh-CN": "完整一期", "zh-TW": "完整一期", ja: "このイシュー", ko: "이번 호 전체", ms: "Isu penuh", vi: "Trọn số", fr: "Le numéro", es: "El número", de: "Ganze Ausgabe" },
   fullCalendar: { en: "Full calendar", "zh-CN": "完整日历", "zh-TW": "完整日曆", ja: "カレンダーぜんたい", ko: "캘린더 전체", ms: "Kalendar penuh", vi: "Trọn lịch", fr: "Le calendrier", es: "El calendario", de: "Ganzer Kalender" },
   more: { en: "More", "zh-CN": "更多", "zh-TW": "更多", ja: "つづき", ko: "더 보기", ms: "Lagi", vi: "Xem thêm", fr: "Suite", es: "Más", de: "Weiter" },
-  image: { en: "Image", "zh-CN": "图片", "zh-TW": "圖片", ja: "Image", ko: "이미지", ms: "Imej", vi: "Anh", fr: "Image", es: "Imagen", de: "Bild" },
+  image: { en: "Image", "zh-CN": "图片", "zh-TW": "圖片", ja: "がぞう", ko: "이미지", ms: "Imej", vi: "Ảnh", fr: "Image", es: "Imagen", de: "Bild" },
 }
 
 export const STATS = {

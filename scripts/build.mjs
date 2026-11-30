@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { LANGS, chrome, cityName, creditLine, eventSummary, storySummary, storyTitle, ui } from "../src/i18n.mjs"
+import { LANGS, chrome, cityName, creditLine, displayEventName, displayVenue, eventSummary, storySummary, storyTitle, ui } from "../src/i18n.mjs"
 import {
   FAVICON,
   OG_SVG,
@@ -76,9 +76,9 @@ for (const lang of LANGS) {
   const dates = (calendar.events || []).map((event) => ({
     id: event.id,
     kicker: t.kinds[event.kind] || t.kinds.fair,
-    title: event.name,
+    title: displayEventName(event.name, lang),
     summary: eventSummary(lang, event),
-    credit: [event.sourceName, event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(" · "),
+    credit: [event.sourceName, displayVenue(event.venue, lang), cityName(event.cityKey, lang)].filter(Boolean).join(" · "),
     fetched: event.fetched_at || event.fetchedAt || calendar.fetched_at,
     sourceUrl: event.url,
     sourceLabel: chrome(lang, "original"),

@@ -1,34 +1,95 @@
 # Buyer Weekly
 
-买手周报。A static folio of independent designer labels, trade fairs, and showroom dates, published by Incidental AI.
+<p align="center">
+  <img src="docs/readme/banner.png" alt="Buyer Weekly — independent labels, trade fairs, and showroom dates" width="1600">
+</p>
 
-The site is [https://buyer.incidental.site/](https://buyer.incidental.site/). The build uses an empty base path and writes `CNAME` into the Pages artifact.
+<p align="center">
+  <a href="https://buyer.incidental.site/"><img src="https://img.shields.io/badge/site-buyer.incidental.site-E6FF00?labelColor=111111&style=flat" alt="Live site"></a>
+  <a href="#automation"><img src="https://img.shields.io/badge/updates-hourly-E6FF00?labelColor=111111&style=flat" alt="Hourly updates"></a>
+  <a href="#automation"><img src="https://img.shields.io/badge/issue-every%20Monday-E6FF00?labelColor=111111&style=flat" alt="Weekly issue every Monday"></a>
+  <a href="#data-sources-and-licensing"><img src="https://img.shields.io/badge/data-source--credited-E6FF00?labelColor=111111&style=flat" alt="Data is source-credited"></a>
+  <a href="#highlights"><img src="https://img.shields.io/badge/languages-10-E6FF00?labelColor=111111&style=flat" alt="Ten languages"></a>
+</p>
 
-## Pages
+Buyer Weekly is a static folio of independent designer news, trade fairs, and showroom dates, published at [buyer.incidental.site](https://buyer.incidental.site/).
 
-Ten languages, the same set as [skills.incidental.site](https://skills.incidental.site/): `en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `ms`, `vi`, `fr`, `es`, `de`. Each language has its own indexable path, with `hreflang` in the pages and in `sitemap.xml`.
+<table>
+  <tr>
+    <td align="center" valign="top" width="72%">
+      <img src="docs/readme/desktop.png" alt="Buyer Weekly on a desktop browser" width="720">
+      <br>
+      <sub>Desktop</sub>
+    </td>
+    <td align="center" valign="top" width="28%">
+      <img src="docs/readme/mobile.png" alt="Buyer Weekly on a phone" width="220">
+      <br>
+      <sub>Mobile</sub>
+    </td>
+  </tr>
+</table>
 
-- `/{lang}/` current issue
-- `/{lang}/calendar/` dated fairs, fashion weeks, showrooms, and deadlines
-- `/{lang}/archive/` earlier issues
-- `/{lang}/issues/{id}/` one issue
-- `/{lang}/colophon/` how the folio is made
-- `/llms.txt`, `/feed.xml`, `/data/calendar.json`
+## Highlights
 
-## Data
+- **Hourly live feed and calendar.** Latest notes and the trade-show / fashion-week calendar refresh every hour. Pages show when the data was last fetched, and that line updates in the browser.
+- **Weekly issue every Monday.** A dated issue is published on a Monday schedule, with an archive of earlier issues.
+- **Ten languages.** English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Malay, Vietnamese, French, Spanish, and German, each on its own indexable path, with `hreflang` tags and a sitemap.
+- **Image credits.** When a source photograph is used, the card credits the publisher and links back to the original article or official event page.
+- **Preview modal.** Cards open a centered preview at `?preview=`. The dialog includes a link to the full page, and the address is shareable.
+- **Light and dark.** The folio follows the system color scheme.
+- **Anti-scraping.** `robots.txt` blocks common AI crawlers (including GPTBot, CCBot, ClaudeBot, Bytespider, PerplexityBot, and Amazonbot), allows Google and Bing to index pages, and disallows `/data/`. Feed and calendar JSON are published as 50-item pages rather than as one downloadable dump.
 
-`npm run pipeline` updates from public pages, checks `robots.txt` first, and writes JSON under `data/`. It is plain RSS and HTML parsing. It does not call a language model or any AI API, and it does not need an AI key. Every card keeps the source URL and the time it was fetched. Summaries are generated for this folio from those facts. They are not copies of the articles. If a source fails, and an older snapshot exists, that snapshot is kept, the error is logged, and the page is not emptied.
+## Data sources and licensing
 
-`data/latest.json` and `data/calendar.json` each carry `fetched_at`. The pages turn that into “updated N minutes ago” in the browser, and refresh the phrase every minute.
+There is no project license file in this repository. The site does not sell anything and does not claim ownership of the source reporting or official calendars it points to. Every card keeps the source URL and the time it was fetched. Summaries are written for this folio from those facts; they are not copies of the articles. Images come from the source page (`og:image`, `twitter:image`, or the first real article image) when one is available, and are credited and linked to the original publisher. If a picture is missing, the card shows a fallback cover made for this folio.
 
-- Latest notes and calendar: every hour at minute 17 (`.github/workflows/hourly-refresh.yml`, `17 * * * *`). This job also rebuilds and redeploys Pages. Its concurrency group is `buyer-weekly-hourly`.
-- Weekly issue: Mondays 06:15 UTC (`.github/workflows/weekly-issue.yml`, `15 6 * * 1`). Its concurrency group is `buyer-weekly-weekly`, so it does not queue behind the hourly job.
-- Keepalive: 09:00 UTC on the 1st of each month (`.github/workflows/keepalive.yml`, `0 9 1 * *`). It writes a timestamp commit with `contents: write`, so GitHub does not disable the crons after 60 quiet days.
-- Pages deploy on push to `main`: `.github/workflows/pages.yml`
+The pipeline checks each source `robots.txt` before fetching. If a source fails, the previous snapshot is kept and the page is not emptied.
 
-A push made with the default `GITHUB_TOKEN` does not start another `push` workflow. The hourly job deploys Pages itself.
+**Notes** are parsed from public RSS, Atom, and sitemap feeds:
 
-## Build
+- [WWD](https://wwd.com/fashion-news/feed/)
+- [Wallpaper](https://www.wallpaper.com/feeds/rss) (fashion stories)
+- [FashionUnited](https://fashionunited.com/sitemap.xml)
+- [ssstein](https://ssstein.com/blogs/news.atom)
+- [The Industry](https://www.theindustry.fashion/feed/)
+- [FHCM](https://www.fhcm.paris/en/rss.xml) (Fédération de la Haute Couture et de la Mode)
+
+**Calendar dates** come from official public pages:
+
+- [Pitti Immagine](https://www.pittimmagine.com/en)
+- [Première Vision Paris](https://paris.premierevision.com/en/)
+- [FHCM](https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions)
+- [Camera Nazionale della Moda Italiana](https://www.cameramoda.it/en/)
+- [Tranoï](https://www.tranoi.com/en/)
+- [Lineapelle](https://www.lineapelle-fair.it/en/)
+- [WSN](https://wsn-events.com/en/)
+- [CFDA](https://cfda.com/home/nyfw/) (New York Fashion Week)
+
+## Tech stack
+
+- Node.js 22 and plain ESM scripts (`scripts/pipeline.mjs`, `scripts/build.mjs`). There is no runtime application framework.
+- The build writes a static site into `dist/` (HTML, CSS, and JS).
+- Hosted on GitHub Pages with the custom domain `buyer.incidental.site`.
+- Cloudflare proxies that domain.
+
+Readers can also subscribe from the site. The form posts to `https://stats.incidental.site/api/subscribe` with `site: "buyer"`.
+
+## Automation
+
+Scheduled jobs are plain RSS and HTML parsers. They do not call a language model or any AI API, and they do not use AI credits at runtime. The weekly issue follows its Monday schedule; the homepage feed and calendar keep updating on the hour.
+
+| Workflow | Schedule (UTC) | What it does |
+| --- | --- | --- |
+| `.github/workflows/hourly-refresh.yml` | `17 * * * *` | Refresh latest notes and the calendar, commit the snapshot if it changed, rebuild, and deploy Pages. Failures keep the previous data. |
+| `.github/workflows/weekly-issue.yml` | `15 6 * * 1` | Publish the Monday issue. |
+| `.github/workflows/keepalive.yml` | `0 9 1 * *` | Monthly timestamp commit so GitHub does not disable scheduled workflows after 60 quiet days. |
+| `.github/workflows/pages.yml` | push to `main` | Build, test, and deploy. |
+
+The hourly and weekly jobs use separate concurrency groups so one does not block the other.
+
+## Local development
+
+Requires Node.js 22 or later.
 
 ```bash
 npm ci
@@ -39,21 +100,13 @@ npm test
 
 `BASE_PATH` defaults to empty. `SITE_ORIGIN` defaults to `https://buyer.incidental.site`. `SUBSCRIBE_SITE` defaults to `buyer`.
 
-## Subscribe
+Other scripts: `npm run pipeline:hourly`, `npm run pipeline:calendar`, and `npm run pipeline:issue`.
 
-```http
-POST https://stats.incidental.site/api/subscribe
-Content-Type: application/json
-Origin: https://buyer.incidental.site
+## Links
 
-{
-  "email": "reader@example.com",
-  "site": "buyer",
-  "lang": "zh-CN",
-  "source": "/zh-CN/",
-  "t": 1764470000000,
-  "hp": ""
-}
-```
-
-`t` is `Date.now()` from when the form was drawn. The browser waits until at least 1700ms after `t` before sending. `hp` stays empty. A new address returns `{ "ok": true }`. An address already on the list returns `{ "ok": true, "status": "already" }`. A bad address returns `{ "ok": false, "err": "email" }`. Too many tries return `rate_limited` or `too_fast`. The page shows those states. It does not say the address was left unsaved.
+- Site: <https://buyer.incidental.site/>
+- English edition: <https://buyer.incidental.site/en/>
+- [`llms.txt`](https://buyer.incidental.site/llms.txt)
+- [RSS](https://buyer.incidental.site/feed.xml)
+- [Sitemap](https://buyer.incidental.site/sitemap.xml)
+- [Scout](https://scout.incidental.site), the buying tool mentioned on the colophon

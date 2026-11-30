@@ -1,6 +1,7 @@
 name: Hourly refresh
 
 # Plain RSS/HTML parsing only. No LLM, no AI API, no model credits.
+# cron re-registered 2026-11-30 06:45 America/New_York (no schedule run at 11:17 UTC)
 on:
   schedule:
     - cron: "17 * * * *"

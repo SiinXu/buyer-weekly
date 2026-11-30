@@ -25,10 +25,20 @@ export function proxied(src, w) {
   return `https://wsrv.nl/?url=${encodeURIComponent(src)}&w=${w}&output=webp&q=72&we`
 }
 
-export function responsiveImage(src, { sizes = "(max-width: 700px) 92vw, 34vw", widths = PROXY_WIDTHS, eager = false, width = 1200, height = 800, fallback = "" } = {}) {
+// Never ask for (or list) a width the original does not have.
+export function capWidths(widths, natural) {
+  const n = Number(natural) || 0
+  if (!n) return widths
+  const out = widths.filter((w) => w < n)
+  if (n <= Math.max(...widths)) out.push(n)
+  return out.length ? out : [n]
+}
+
+export function responsiveImage(src, { sizes = "(max-width: 700px) 92vw, 34vw", widths = PROXY_WIDTHS, eager = false, width = 1200, height = 800, fallback = "", natural = 0, cls = "" } = {}) {
   const raw = httpsImage(src)
   if (!raw) return null
   const mark = imageIsMark(raw)
+  widths = capWidths(widths, natural)
   const base = widths[Math.min(1, widths.length - 1)]
   const set = mark ? "" : widths.map((w) => `${proxied(raw, w)} ${w}w`).join(", ")
   const load = eager ? ` fetchpriority="high" decoding="async"` : ` loading="lazy" decoding="async"`
@@ -36,7 +46,7 @@ export function responsiveImage(src, { sizes = "(max-width: 700px) 92vw, 34vw", 
   const attrs = mark
     ? `src="${esc(raw)}"`
     : `src="${esc(proxied(raw, base))}" srcset="${esc(set)}" sizes="${esc(sizes)}" data-orig="${esc(raw)}"`
-  return { raw, mark, set, sizes, href: mark ? raw : proxied(raw, base), html: `<img ${attrs} alt=""${load} width="${width}" height="${height}" onerror="${retry}${fallback}">` }
+  return { raw, mark, set, sizes, href: mark ? raw : proxied(raw, base), html: `<img${cls ? ` class="${cls}"` : ""} ${attrs} alt=""${load} width="${width}" height="${height}" onerror="${retry}${fallback}">` }
 }
 
 // Source excerpts stay in the source's language. Non-Chinese pages never show Han text.
@@ -47,14 +57,23 @@ export function excerptFor(lang, item, max = 5, chars = 760) {
   return trimSentences(text, max, chars)
 }
 
-function frameHtml({ url, kind, ratio = "thumb", name = "", meta = "", eager = false, sizes }) {
+// A cover is a photo, a logo on a light tile, or (no image) a typographic cover
+// that carries the name. Callers drop the body title when the cover has the name.
+function frameHtml({ url, kind, ratio = "thumb", name = "", meta = "", label = "", eager = false, sizes, natural = 0, natH = 0 }) {
   const src = httpsImage(url)
   const mark = src && imageIsMark(src)
-  const type = `<b>${esc(name || "")}</b>${meta ? `<span>${esc(meta)}</span>` : ""}`
+  const type = `${label ? `<i class="cover-kind">${esc(label)}</i>` : ""}<b>${esc(name || "")}</b>${meta ? `<span>${esc(meta)}</span>` : ""}`
   if (!src) return `<figure class="frame type-cover ${ratio} kind-${kind || "report"}">${type}</figure>`
-  const classes = ["frame", ratio, `kind-${kind || "report"}`, mark ? "is-mark" : ""].filter(Boolean)
-  const img = responsiveImage(src, { eager, sizes, fallback: "this.parentElement.classList.add('type-cover');this.parentElement.classList.remove('is-mark');this.remove()" })
-  return `<figure class="${classes.join(" ")}">${img.html}${type}</figure>`
+  const wideMark = !mark && natural && natH && natural / natH > 2 && /poster/.test(ratio)
+  const low = !mark && !wideMark && natural && natural < 640
+  const classes = ["frame", ratio, `kind-${kind || "report"}`, mark || wideMark ? "is-mark" : "", low ? "lowres" : ""].filter(Boolean)
+  const img = responsiveImage(src, { eager, sizes, natural, fallback: "this.parentElement.classList.add('type-cover');this.parentElement.classList.remove('is-mark');this.remove()" })
+  const style = low ? ` style="--nat:${Math.round(natural * 1.25)}px"` : ""
+  return `<figure class="${classes.join(" ")}"${style}>${img.html}${type}</figure>`
+}
+
+function hasCover(url) {
+  return Boolean(httpsImage(url))
 }
 
 // Latin display + text faces: one Bodoni weight, two Inter weights.
@@ -233,8 +252,10 @@ export function homePage(ctx) {
   const feedAll = latest?.stories?.length ? latest.stories : (issue?.stories || [])
   const feed = feedAll.slice(0, 50)
   const label = issue ? issueLabel(lang, issue) : t.latest
-  const lead = feed[0]
-  const rest = feed.slice(1)
+  // The cover goes to the newest story whose original is big enough for a full-bleed photo.
+  const sharp = feed.slice(0, 6).find((s) => s.imageUrl && !imageIsMark(s.imageUrl) && (s.imageW || 0) >= 1400)
+  const lead = sharp || feed[0]
+  const rest = feed.filter((s) => s !== lead)
   const diary = calendar.events.slice(0, 4)
   const later = calendar.events.slice(4, 16)
   const fetchedAt = latest?.fetched_at || latest?.updatedAt || issue?.fetched_at || issue?.updatedAt || calendar.fetched_at || calendar.updatedAt
@@ -244,15 +265,15 @@ export function homePage(ctx) {
   const medium = rest.slice(0, 2)
   const briefs = rest.slice(2, 8)
   const stat = (key) => STATS[key][lang] || STATS[key].en
+  const heroImg = lead?.imageUrl ? heroImage(lead) : null
   const main = `<section class="hero-bleed">
-      <div class="hero-photo">
-        ${lead ? storyCard(lang, lead, true, true) : ""}
-      </div>
+      ${lead ? heroStory(lang, lead, heroImg) : ""}
       <div class="hero-copy">
         <p class="kicker">${esc(t.latest)} · ${esc(formatDate(issue?.titleDate || calendar.updatedAt.slice(0, 10), lang))}</p>
         <h1><em>${esc(label)}</em></h1>
         <p class="dek">${esc(t.dek)}</p>
         <p class="ago-line">${agoTime(lang, fetchedAt)}</p>
+        ${coverLines(lang, rest.slice(0, 3))}
       </div>
     </section>
     ${banner(issue, calendar, lang)}
@@ -288,7 +309,6 @@ export function homePage(ctx) {
   }
   const issueHref = issue ? `${ctx.base}/${lang}/issues/${issue.id}/` : ""
   const calendarHref = `${ctx.base}/${lang}/calendar/`
-  const heroImg = lead?.imageUrl ? responsiveImage(lead.imageUrl, { eager: true, sizes: "(max-width: 900px) 100vw, 62vw" }) : null
   return page({
     ...ctx,
     preload: heroImg,
@@ -301,6 +321,52 @@ export function homePage(ctx) {
       ...shownEvents.map((event) => eventPreview(lang, event, calendarHref)),
     ],
   })
+}
+
+const HERO_SIZES = "(max-width: 860px) 100vw, 60vw"
+
+function heroImage(story) {
+  return responsiveImage(story.imageUrl, {
+    eager: true,
+    sizes: HERO_SIZES,
+    widths: [640, 960, 1280, 1600, 2000],
+    natural: story.imageW,
+    width: story.imageW || 1600,
+    height: story.imageH || 1000,
+    fallback: "this.closest('figure').classList.add('type-cover');this.remove()",
+  })
+}
+
+// Full-bleed cover photo with the headline set on it. A small original is shown at
+// up to 1.25x its own width on a blurred copy of itself, never stretched.
+function heroStory(lang, story, img) {
+  const t = ui(lang)
+  const title = storyTitle(lang, story)
+  const natural = story.imageW || 0
+  const low = img && !img.mark && natural && natural < 1100
+  const backdrop = low ? `<img class="hero-backdrop" src="${esc(proxied(img.raw, 64))}" alt="" aria-hidden="true" decoding="async">` : ""
+  const credit = story.imageUrl && story.imageCredit
+    ? `<a class="img-credit" href="${esc(story.imageCreditUrl || story.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(story.imageCredit)}</a>`
+    : ""
+  const fig = img
+    ? `<figure class="hero-frame${low ? " lowres" : ""}${img.mark ? " is-mark" : ""}"${low ? ` style="--nat:${Math.round(natural * 1.25)}px"` : ""}>${backdrop}${img.html}</figure>`
+    : `<figure class="hero-frame type-cover"></figure>`
+  return `<article class="hero-story">
+      <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(title)}"></a>
+      ${fig}
+      <div class="hero-cap">
+        <p class="tag">${esc(t.kinds[story.kind] || t.kinds.report)} · ${esc(creditLine(lang, story.author, story.sourceName))}</p>
+        <h2>${esc(title)}</h2>
+        <p class="summary clamp">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
+      </div>
+      ${credit}
+    </article>`
+}
+
+function coverLines(lang, stories) {
+  if (!stories.length) return ""
+  const t = ui(lang)
+  return `<div class="cover-lines"><p class="kicker">${esc(chrome(lang, "inside"))}</p><ol>${stories.map((s, i) => `<li><a data-preview="${esc(s.id)}" href="${previewHref(s.id)}"><b>${String(i + 1).padStart(2, "0")}</b><span><strong>${esc(storyTitle(lang, s))}</strong><small>${esc(t.kinds[s.kind] || t.kinds.report)} · ${esc(s.sourceName)}</small></span></a></li>`).join("")}</ol></div>`
 }
 
 function banner(issue, calendar, lang) {
@@ -353,7 +419,7 @@ function storyCard(lang, story, lead, hero = false) {
     : ""
   return `<article class="story ${lead ? "lead" : "side-story"}">
       <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb", name: storyTitle(lang, story), eager: hero, sizes: hero ? "(max-width: 900px) 100vw, 62vw" : undefined })}
+      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb", name: storyTitle(lang, story), eager: hero, sizes: hero ? "(max-width: 900px) 100vw, 62vw" : "(max-width: 860px) 92vw, 640px", natural: story.imageW, natH: story.imageH })}
       <p class="kicker k">${categoryIcon(story.kind)} ${esc(tag)} · ${esc(who)}</p>
       <h3>${esc(storyTitle(lang, story))}</h3>
       <p class="summary clamp${lead ? " drop" : ""}">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
@@ -361,49 +427,58 @@ function storyCard(lang, story, lead, hero = false) {
     </article>`
 }
 
+// Thumb, tag, title and summary live in one card; the whole card opens the preview.
 function briefCard(lang, story) {
   const t = ui(lang)
   const src = httpsImage(story.imageUrl)
+  const mark = src && imageIsMark(src)
   const photo = src
-    ? responsiveImage(src, { widths: [240, 480], sizes: "120px", width: 160, height: 200, fallback: "this.parentElement.classList.add('is-fallback');this.parentElement.classList.remove('is-mark');this.remove()" }).html
+    ? responsiveImage(src, { widths: [240, 480], sizes: "120px", natural: story.imageW, width: 240, height: 300, fallback: "this.parentElement.classList.add('type-cover');this.parentElement.classList.remove('is-mark');this.remove()" }).html
     : ""
   return `<article class="brief">
     <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-    <span class="chip kind-${esc(story.kind || "report")}${src ? "" : " type-cover"}${src && imageIsMark(src) ? " is-mark" : ""}">${photo}</span>
-    <h3>${esc(storyTitle(lang, story))}</h3>
-    <p>${esc(t.kinds[story.kind] || t.kinds.report)}</p>
-    <p class="summary clamp">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
+    <span class="chip kind-${esc(story.kind || "report")}${src ? "" : " type-cover"}${mark ? " is-mark" : ""}">${photo}${src ? "" : categoryIcon(story.kind)}</span>
+    <div class="brief-copy">
+      <p class="tag">${esc(t.kinds[story.kind] || t.kinds.report)} · ${esc(story.sourceName)}</p>
+      <h3>${esc(storyTitle(lang, story))}</h3>
+      <p class="summary clamp">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
+    </div>
+  </article>`
+}
+
+// Event card for the home diary (ticket) and the dark "all dates" grid (tile).
+// When there is no image the cover is typographic and already shows the name,
+// so the body shows only the date, kind, place and summary.
+function eventCard(lang, event, cls) {
+  const t = ui(lang)
+  const label = displayEventName(event.name, lang)
+  const range = formatShortRange(event.start, event.end, lang)
+  const city = cityName(event.cityKey, lang)
+  const place = [displayVenue(event.venue, lang), city].filter(Boolean).join(" · ")
+  const kind = t.kinds[event.kind] || ""
+  const covered = hasCover(event.imageUrl)
+  const credit = covered && event.imageCredit
+    ? `<a class="img-credit" href="${esc(event.imageCreditUrl || event.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(event.imageCredit)}</a>`
+    : ""
+  return `<article class="${cls} ecard kind-${esc(event.kind || "fair")}">
+    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
+    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: label, label: kind, meta: [city, range].filter(Boolean).join(" · "), sizes: "(max-width: 860px) 92vw, 300px", natural: event.imageW, natH: event.imageH })}
+    <div class="ecard-body">
+      <p class="when">${esc(range)}</p>
+      ${covered ? `<h3 class="card-title">${esc(label)}</h3>` : ""}
+      <p class="where">${esc(kind)}${place ? ` · ${esc(place)}` : ""}</p>
+      <p class="summary clamp">${esc(eventSummary(lang, event))}</p>
+      ${credit}
+    </div>
   </article>`
 }
 
 function ticket(lang, event) {
-  const t = ui(lang)
-  const label = displayEventName(event.name, lang)
-  const place = [displayVenue(event.venue, lang), cityName(event.cityKey, lang)].filter(Boolean).join(" · ")
-  const word = chrome(lang, "image")
-  const credit = event.imageUrl && event.imageCredit
-    ? `<a class="img-credit" href="${esc(event.imageCreditUrl || event.url)}" rel="noopener noreferrer">${esc(word)}: ${esc(event.imageCredit)}</a>`
-    : ""
-  return `<article class="ticket">
-    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
-    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: label, meta: formatShortRange(event.start, event.end, lang) })}
-    <span class="when">${esc(formatShortRange(event.start, event.end, lang))}</span>
-    <strong>${esc(label)}</strong>
-    <em>${esc(t.kinds[event.kind] || "")}${place ? ` · ${esc(place)}` : ""}</em>
-    <p class="summary clamp">${esc(eventSummary(lang, event))}</p>
-    ${credit}
-  </article>`
+  return eventCard(lang, event, "ticket")
 }
 
 function tile(lang, event) {
-  const label = displayEventName(event.name, lang)
-  return `<article class="tile kind-${esc(event.kind || "fair")}">
-    <a class="stretch" data-preview="${esc(event.id)}" href="${previewHref(event.id)}" aria-label="${esc(label)}"></a>
-    ${frameHtml({ url: event.imageUrl, kind: event.kind, ratio: "poster", name: label, meta: formatShortRange(event.start, event.end, lang) })}
-    <strong>${esc(label)}</strong>
-    <span>${esc(formatShortRange(event.start, event.end, lang))}</span>
-    <p class="summary clamp">${esc(eventSummary(lang, event))}</p>
-  </article>`
+  return eventCard(lang, event, "tile")
 }
 
 function storyPreview(lang, story, fullUrl) {
@@ -413,10 +488,13 @@ function storyPreview(lang, story, fullUrl) {
     kicker: t.kinds[story.kind] || t.kinds.report,
     title: storyTitle(lang, story),
     summary: storySummary(lang, story),
-    excerpt: excerptFor(lang, story),
+    excerpt: excerptFor(lang, story, 3, 620),
     excerptLabel: chrome(lang, "excerpt"),
+    excerptNote: chrome(lang, "excerptNote"),
+    imageW: story.imageW || 0,
     readLabel: chrome(lang, "readOriginal"),
     credit: creditLine(lang, story.author, story.sourceName),
+    sourceName: story.sourceName,
     fetched: `${t.fetched} ${formatDate((story.fetchedAt || story.publishedAt || "").slice(0, 10), lang)}`,
     sourceUrl: story.url,
     sourceLabel: chrome(lang, "original"),
@@ -438,14 +516,18 @@ function eventPreview(lang, event, fullUrl) {
     kicker: t.kinds[event.kind] || t.kinds.fair,
     title: displayEventName(event.name, lang),
     summary: eventSummary(lang, event),
-    excerpt: excerptFor(lang, event),
+    excerpt: excerptFor(lang, event, 3, 620),
     excerptLabel: chrome(lang, "excerpt"),
+    excerptNote: chrome(lang, "excerptNote"),
+    imageW: event.imageW || 0,
+    imageH: event.imageH || 0,
     readLabel: chrome(lang, "readOriginal"),
     start: event.start,
     end: event.end,
     range: formatShortRange(event.start, event.end, lang),
     place,
     credit: place ? `${event.sourceName} · ${place}` : event.sourceName,
+    sourceName: event.sourceName,
     fetched: `${t.fetched} ${formatDate((event.fetchedAt || "").slice(0, 10), lang)}`,
     sourceUrl: event.url,
     sourceLabel: chrome(lang, "original"),
@@ -473,7 +555,7 @@ function dialogHtml(lang, previews) {
       <p class="kicker" data-kicker></p>
       <h2 id="preview-title" data-title></h2>
       <p class="summary" data-body></p>
-      <div class="excerpt" data-excerpt-box hidden><p class="excerpt-label" data-excerpt-label></p><p class="excerpt-text" data-excerpt></p></div>
+      <blockquote class="excerpt" data-excerpt-box hidden><p class="excerpt-label" data-excerpt-label></p><p class="excerpt-text" data-excerpt></p><footer class="excerpt-src"><cite data-excerpt-cite></cite><span data-excerpt-note></span></footer></blockquote>
       <p class="credit" data-credit></p>
       <p class="meta" data-fetched></p>
       <p class="dialog-links">
@@ -537,7 +619,7 @@ export function calendarPage(ctx) {
       ${events.map((e) => {
         const label = displayEventName(e.name, lang)
         const where = [displayVenue(e.venue, lang), cityName(e.cityKey, lang)].filter(Boolean).join(" · ")
-        return `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(label)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatShortRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster", name: label, meta: [cityName(e.cityKey, lang), formatShortRange(e.start, e.end, lang)].filter(Boolean).join(" · ") })}<div class="agenda-copy"><strong>${esc(label)}</strong><span>${esc(t.kinds[e.kind] || "")}${where ? " · " + esc(where) : ""}</span><p class="summary clamp">${esc(eventSummary(lang, e))}</p>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`
+        return `<article class="row agenda kind-${esc(e.kind || "fair")}" data-event="${esc(e.kind)}"><a class="stretch" data-preview="${esc(e.id)}" href="${previewHref(e.id)}" aria-label="${esc(label)}"></a><span class="dateblock"><b>${esc(e.start.slice(8))}</b><i>${esc(formatShortRange(e.start, e.end, lang))}</i></span>${frameHtml({ url: e.imageUrl, kind: e.kind, ratio: "mini poster", name: cityName(e.cityKey, lang) || (t.kinds[e.kind] || ""), label: t.kinds[e.kind] || "", meta: formatShortRange(e.start, e.end, lang), sizes: "200px", natural: e.imageW, natH: e.imageH })}<div class="agenda-copy"><strong>${esc(label)}</strong><span>${esc(t.kinds[e.kind] || "")}${where ? " · " + esc(where) : ""}</span><p class="summary clamp">${esc(eventSummary(lang, e))}</p>${e.imageCredit ? `<a class="img-credit" href="${esc(e.imageCreditUrl || e.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(e.imageCredit)}</a>` : ""}</div></article>`
       }).join("")}
     </section>`
   }).join("")
@@ -668,13 +750,13 @@ export function feedXml({ origin, base, issue }) {
 
 export const OG_SVG = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f3ecdf"/>
-  <rect x="48" y="48" width="1104" height="534" fill="none" stroke="#1c1612" stroke-width="2"/>
-  <text x="88" y="160" fill="#7a2e2a" font-family="Georgia, serif" font-size="28" letter-spacing="6">INCIDENTAL AI</text>
-  <text x="84" y="330" fill="#1c1612" font-family="Georgia, serif" font-size="92">Buyer Weekly</text>
-  <text x="88" y="400" fill="#1c1612" font-family="Georgia, serif" font-size="32">Independent labels, fairs, showrooms.</text>
-  <path d="M860 160c40 10 70 48 62 92-18 8-40 8-52-8 8 36-10 70-46 78 8 40-20 78-64 84" fill="none" stroke="#1c1612" stroke-width="3"/>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0" y="0" width="420" height="630" fill="#111111"/>
+  <circle cx="420" cy="120" r="150" fill="#e6ff00"/>
+  <text x="64" y="560" fill="#e6ff00" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="6">INCIDENTAL AI</text>
+  <text x="500" y="340" fill="#111111" font-family="Bodoni Moda, Didot, Georgia, serif" font-size="104" font-weight="700">Buyer Weekly</text>
+  <text x="504" y="410" fill="#111111" font-family="Inter, Arial, sans-serif" font-size="32">Independent labels, fairs, showrooms.</text>
 </svg>
 `
 
-export const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#f3ecdf"/><rect x="2" y="2" width="28" height="28" fill="none" stroke="#1c1612"/><path d="M8 22c4-8 7-12 8-14 1 2 4 6 8 14" fill="none" stroke="#7a2e2a" stroke-width="1.4"/></svg>`
+export const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#111111"/><circle cx="25" cy="7" r="6" fill="#e6ff00"/><text x="6" y="26" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#ffffff">B</text></svg>`

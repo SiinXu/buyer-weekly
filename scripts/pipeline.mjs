@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { fetchText } from "./lib/http.mjs"
+import { sizeImage } from "./lib/image.mjs"
 import { isAllowed } from "./lib/robots.mjs"
 import {
   limitHorizon,
@@ -179,22 +180,26 @@ async function attachImages(items, previous, nowIso) {
       item.imageCredit = item.imageUrl ? (old.imageCredit || item.sourceName) : ""
       item.imageCreditUrl = item.imageUrl ? (old.imageCreditUrl || item.url) : ""
     }
-    if (!item.excerpt && old?.excerpt) item.excerpt = old.excerpt
+    // Keep last hour's longer page excerpt instead of the one-line feed description.
+    if (old?.excerpt && (!item.excerpt || old.excerpt.length > item.excerpt.length)) item.excerpt = old.excerpt
+    if (old?.excerptCheckedAt) item.excerptCheckedAt = old.excerptCheckedAt
     // Feed descriptions are often one line; the page adds the first paragraphs.
     const thin = !item.excerpt || item.excerpt.length < 160
-    if (item.imageUrl && !thin) continue
-    if (old?.excerptCheckedAt && item.imageUrl && item.excerpt) continue
-    const pageData = await loadPage(item.url)
-    item.excerptCheckedAt = nowIso
-    if (!pageData) continue
-    if (!item.imageUrl && pageData.image) {
-      item.imageUrl = pageData.image
-      item.imageCredit = item.sourceName
-      item.imageCreditUrl = item.url
-      item.imageFetchedAt = nowIso
+    const skipPage = (item.imageUrl && !thin) || (old?.excerptCheckedAt && item.imageUrl && item.excerpt)
+    const pageData = skipPage ? null : await loadPage(item.url)
+    if (!skipPage) item.excerptCheckedAt = nowIso
+    if (pageData) {
+      if (!item.imageUrl && pageData.image) {
+        item.imageUrl = pageData.image
+        item.imageCredit = item.sourceName
+        item.imageCreditUrl = item.url
+        item.imageFetchedAt = nowIso
+      }
+      if (pageData.excerpt && (!item.excerpt || pageData.excerpt.length > item.excerpt.length)) item.excerpt = pageData.excerpt
     }
-    if (pageData.excerpt && (!item.excerpt || pageData.excerpt.length > item.excerpt.length)) item.excerpt = pageData.excerpt
     if (!item.imageUrl) console.error(`[update] no image on ${item.url}`)
+    // Large original + pixel size, so pages never stretch a 150px or 1000px rendition.
+    await sizeImage(item, old)
   }
 }
 
@@ -486,7 +491,21 @@ const doCalendar = hourly || args.has("--calendar") || !named
 const doLatest = hourly || args.has("--latest") || !named
 const doIssue = !hourly && (args.has("--issue") || !named)
 
-if (doCalendar || doIssue || doLatest) {
+// `--images` only upgrades and sizes the images already in the data files.
+if (args.has("--images")) {
+  const files = [path.join(dataDir, "latest.json"), path.join(dataDir, "calendar.json")]
+  const index = readJson(path.join(issuesDir, "index.json"))
+  if (index?.issues?.[0]?.id) files.push(path.join(issuesDir, `${index.issues[0].id}.json`))
+  for (const file of files) {
+    const data = readJson(file)
+    if (!data) continue
+    for (const item of [...(data.stories || []), ...(data.events || []), ...(data.diary || [])]) await sizeImage(item, null)
+    writeJson(file, data)
+    console.log(`[update] sized images in ${path.relative(root, file)}`)
+  }
+}
+
+if (!args.has("--images") && (doCalendar || doIssue || doLatest)) {
   const calendar = doCalendar ? await refreshCalendar(nowIso) : readJson(path.join(dataDir, "calendar.json"))
   if (doIssue) await refreshIssue(nowIso, calendar || { events: [], partial: true })
   const latest = doLatest ? await refreshLatest(nowIso) : readJson(path.join(dataDir, "latest.json"))

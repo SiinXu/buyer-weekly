@@ -76,14 +76,17 @@
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Tom Bottomley",
       "excerpt": "Home, gift and fashion trade show Spring Fair, set to take place at the NEC Birmingham from 7-10 February 2027, is adding over 200 new exhibitors to its roster, with stand bookings currently up 16%",
-      "imageUrl": "https://www.theindustry.fashion/wp-content/uploads/2026/11/Title-1920-x-1080-px-4-1-150x150.png",
+      "imageUrl": "https://www.theindustry.fashion/wp-content/uploads/2026/11/Title-1920-x-1080-px-4-1.png",
       "imageCredit": "The Industry",
       "imageCreditUrl": "https://www.theindustry.fashion/spring-fair-2027-adds-200-new-brands-and-unveils-style-studio-fashion-programme/",
       "who": "Spring Fair 2027",
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://www.theindustry.fashion/wp-content/uploads/2026/11/Title-1920-x-1080-px-4-1-150x150.png",
+      "imageW": 1920,
+      "imageH": 1080
     },
     {
       "id": "wwd-ner-luxury-blumarine-david-koma-creative-directo",
@@ -94,15 +97,19 @@
       "publishedAt": "2026-11-28",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Sandra Salibian",
-      "excerpt": "The Georgian-born designer wraps up his two-year creative tenure with the pre-fall 2027 and fall 2027 collections to be presented jointly in January.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px%2C275px%2C1600px%2C897px&resize=1000%2C563",
+      "excerpt": "Italian fashion brand Blumarine, creative director David Koma are to part ways, with the designer presenting his last collections for pre-fall 2027, fall 2027 together. MILAN — David Koma is exiting Blumarine after a two-year tenure as its creative director, WWD has learned. To be presented jointly in January, the pre-fall 2027 and fall 2027 collections will be the Georgian-born designer’s last at the brand. This will imply that Blumarine won’t stage a runway show during Milan Fashion Week in February.",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px,275px,1600px,897px",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/fashion-news/designer-luxury/blumarine-david-koma-creative-director-designer-exit-brand-1239395298/",
       "who": "Blumarine",
       "partner": "David Koma",
       "topicKey": "collaboration-ended",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px%2C275px%2C1600px%2C897px&resize=1000%2C563",
+      "imageW": 1600,
+      "imageH": 897,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     },
     {
       "id": "wwd-ay-pre-fall-2027-london-alexander-mcqueen-review",
@@ -113,15 +120,19 @@
       "publishedAt": "2026-11-27",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Samantha Conti",
-      "excerpt": "McQueen's studio designed a collection full of sharp tailoring, shocking blasts of color and floral embellishment.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px%2C84px%2C2732px%2C1528px&resize=1000%2C563",
+      "excerpt": "McQueen Pre-Fall 2027 ready-to-wear runway, fashion show & collection review. McQueen's studio designed a collection full of sharp tailoring, shocking blasts of color and floral embellishment. McQueen’s new creative director is set to be revealed early next month, but in the meantime the show goes on. Following the departure of designer Seán McGirr in October, the McQueen studio created this latest collection around the house codes of sharp tailoring, dark glamour and pops of embellishment. Calla lilies blossomed across the lineup, as gold embroideries on long, dark coats for men and women, or as slim, sparkling brooches on the lapels of lime green or powder blue jackets with pin-sharp lapels.",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px,84px,2732px,1528px",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/alexander-mcqueen/review/",
       "who": "Alexander McQueen",
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px%2C84px%2C2732px%2C1528px&resize=1000%2C563",
+      "imageW": 2732,
+      "imageH": 1528,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     },
     {
       "id": "wwd-way-pre-fall-2027-london-victoria-beckham-review",
@@ -132,15 +143,19 @@
       "publishedAt": "2026-11-27",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Samantha Conti",
-      "excerpt": "Victoria Beckham worked a rich palette of earth tones, including mustard, olive and cinnamon, into a collection that was all about everyday elegance.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px%2C0px%2C1364px%2C764px&resize=1000%2C563",
+      "excerpt": "Victoria Beckham pre-fall 2027 ready-to-wear runway, fashion show & collection review. Victoria Beckham worked a rich palette of earth tones, including mustard, olive and cinnamon, into a collection that was all about everyday elegance. Victoria Beckham has been learning a lot from her U. S. customers following the opening of a New York flagship on Mercer Street earlier this year. In an interview, she said it has made her job easier, and given her the confidence to expand the collections. “Now, we’re really seeing who our customer is because we have our own retail.",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px,0px,1364px,764px",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/victoria-beckham/review/",
       "who": "Victoria Beckham",
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px%2C0px%2C1364px%2C764px&resize=1000%2C563",
+      "imageW": 1364,
+      "imageH": 764,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     },
     {
       "id": "wwd-on-scoops-simone-rocha-collaborates-red-20th-ann",
@@ -151,15 +166,19 @@
       "publishedAt": "2026-11-27",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Lisa Lockwood",
-      "excerpt": "The London-based designer reimagines signature styles in festive red, with 100 percent of proceeds supporting life-saving programs for women and girls.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px%2C828px%2C3295px%2C1845px&resize=1000%2C563",
+      "excerpt": "The collection supports The Fund for the Global Fund to fight AIDS. London-based fashion house Simone Rocha and (RED), the organization cofounded by Bono and Bobby Shriver to fight AIDS, have teamed up on a holiday collection celebrating the organization’s 20th anniversary. The Simone Rocha x (RED) collection reimagines four Rocha styles in the designer’s signature red: merino silk ankle socks with embellishment ($285), a cashmere bonnet with turbo embellishment ($530), a cashmere bonnet with embellishment ($325), a long-sleeve graphic T-shirt with rose print motif ($285), and a short-sleeve graphic T-shirt with rose print motif ($250). blogherads. adq.",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px,828px,3295px,1845px",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/simone-rocha-collaborates-red-20th-anniversary-aids-fight-1239465945/",
       "who": "Simone Rocha",
       "partner": "(RED)",
       "topicKey": "holiday-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px%2C828px%2C3295px%2C1845px&resize=1000%2C563",
+      "imageW": 3295,
+      "imageH": 1845,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     },
     {
       "id": "wwd-on-scoops-rh-skiwear-collection-thermore-padding",
@@ -170,15 +189,19 @@
       "publishedAt": "2026-11-26",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Martino Carrera",
-      "excerpt": "Crafted from unexpected materials such as velvet and loden, the collection of ski suits features Thermore’s Classic and Ecodown Fibers padding.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg?w=1000&h=563&crop=1",
+      "excerpt": "Crafted in unexpected materials such as velvet and loden, the Rh+ 2026 collection of ski suits features Thermore’s Classic and Ecodown Fibers padding. WARM SLOPES: Italian premium skiwear and bikewear brand Rh+ has linked with Thermore to refresh its seasonal performance gear aimed at the mountains with extra warmth and insulation. The collection comprises ski suits that could easily transition toward urban environments, crafted from unusual materials such as stretch corduroy, performance velvet and technical loden, engineered to allow movement and withstand low temperatures. These are flanked by more decidedly activewear styles, such as the men’s Bimateric Velvet Jacket and women’s Highline W Jacket. blogherads.",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/rh-skiwear-collection-thermore-padding-1239466890/",
       "who": "Rh+",
       "partner": "Thermore",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg?w=1000&h=563&crop=1",
+      "imageW": 1920,
+      "imageH": 1080,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     },
     {
       "id": "ssstein-https-ssstein-com-blogs-news-fritzhansen-ssstein",
@@ -197,7 +220,10 @@
       "partner": "Fritz Hansen",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://ssstein.com/cdn/shop/articles/FRITZHANSEN-ssstein_01.webp?v=1795615595",
+      "imageW": 1600,
+      "imageH": 2133
     },
     {
       "id": "wallpaper-beauty-saman-amel-mytheresa-alpine-winter-collab",
@@ -208,7 +234,7 @@
       "publishedAt": "2026-11-24",
       "fetchedAt": "2026-11-30T09:57:39.291Z",
       "author": "Jack Moss",
-      "excerpt": "In their second collaboration with Mytheresa, Saman Amel and Dag Granath bring their impeccable eye to avant- and aprés-skiwear for the ultimate wintertime wardrobe",
+      "excerpt": "A new collaboration with Mytheresa sees the Swedish label bring its impeccable eye to avant- and aprés-skiwear. In their second collaboration with Mytheresa, Saman Amel and Dag Granath bring their impeccable eye to avant- and aprés-skiwear for the ultimate wintertime wardrobe. Last week, at a dinner at London’s Cadogan Gallery, the eponymous designer behind menswear label Saman Amel – founded with his childhood friend Dag Granath in Sweden in 2015 – asserted that its collections are built on a simple premise. ‘It’s really just what me and Dag want to wear,’ he said to the assembled guests, who had come to celebrate the launch of a new collaboration with German e-retailer Mytheresa.",
       "imageUrl": "https://cdn.mos.cms.futurecdn.net/sktvUp8jvjBxEdVGKQbstE-1920-80.jpg",
       "imageCredit": "Wallpaper",
       "imageCreditUrl": "https://www.wallpaper.com/fashion-beauty/saman-amel-mytheresa-alpine-winter-collaboration-collection",
@@ -216,7 +242,11 @@
       "partner": "",
       "topicKey": "alpine-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T09:57:39.291Z"
+      "fetched_at": "2026-11-30T09:57:39.291Z",
+      "imageSrcUrl": "https://cdn.mos.cms.futurecdn.net/sktvUp8jvjBxEdVGKQbstE-1920-80.jpg",
+      "imageW": 1920,
+      "imageH": 1440,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z"
     }
   ]
 }

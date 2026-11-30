@@ -206,6 +206,29 @@ const twCal = fs.readFileSync(path.join(dist, "zh-TW/calendar/index.html"), "utf
 if (twCal.includes("Official NYFW")) fail("zh-TW calendar still shows Official NYFW")
 if (!twCal.includes("紐約時裝週")) fail("zh-TW calendar missing the translated NYFW name")
 
+// Event cards never print the name twice: a typographic cover already carries it,
+// so the card body drops its title; photo/logo covers keep the body title.
+for (const rel of ["zh-CN/index.html", "en/index.html", "zh-CN/calendar/index.html", "en/calendar/index.html"]) {
+  const html = fs.readFileSync(path.join(dist, rel), "utf8")
+  let cards = 0
+  for (const m of html.matchAll(/<article class="(?:ticket|tile) ecard[^"]*">([\s\S]*?)<\/article>/g)) {
+    cards++
+    const body = m[1]
+    const typeCover = /<figure class="frame type-cover/.test(body)
+    const titled = /class="card-title"/.test(body)
+    if (typeCover && titled) fail(`${rel}: event card shows its name on the cover and again as the title`)
+    if (!typeCover && !titled) fail(`${rel}: event card with a picture has no title`)
+  }
+  for (const m of html.matchAll(/<article class="row agenda[^"]*"[^>]*>([\s\S]*?)<\/article>/g)) {
+    const cover = (m[1].match(/<figure class="frame type-cover[^"]*">[\s\S]*?<b>([\s\S]*?)<\/b>/) || [])[1]
+    const title = (m[1].match(/<strong>([\s\S]*?)<\/strong>/) || [])[1]
+    if (cover && title && cover === title) fail(`${rel}: list row repeats ${title} on its cover`)
+  }
+  if (rel.endsWith("/index.html") && !rel.includes("calendar") && cards < 4) fail(`${rel}: home has too few event cards (${cards})`)
+}
+const zhHome = fs.readFileSync(path.join(dist, "zh-CN/index.html"), "utf8")
+if (/resize=1000|-150x150\./.test(zhHome.match(/<section class="hero-bleed">[\s\S]*?<\/section>/)?.[0] || "")) fail("hero still uses a small rendition")
+
 if (failures.length) {
   console.error(failures.join("\n"))
   process.exit(1)

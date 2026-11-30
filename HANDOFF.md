@@ -37,6 +37,8 @@ Before this pass the live folio was a text list: one small line drawing, hairlin
 
 Each fetch stores `imageUrl` from the source page `og:image`, `twitter:image`, or the first real article image, plus `imageCredit` (the source name) and `imageCreditUrl` (the article or official event page). The hourly job runs the same image step. Tracking pixels, store badges and logos are dropped. If a picture is missing or fails to load, the card shows the category line drawing. The credit line is `Image: WWD` (translated) and links to the original page. No stock photo and no generated photo is used as a stand-in for a real event.
 
+Image size (2026-11-30): `scripts/lib/image.mjs` swaps WordPress / Photon renditions (`-150x150.png`, `?resize=1000,563`, `?w=1000&h=563&crop=1`) for the large original, keeping a pixel `crop=` region, then reads the real pixel size from the first bytes and stores `imageW` / `imageH`. The hourly job reuses last hour's size when the URL did not change. `node scripts/pipeline.mjs --images` re-sizes the images already in the data files. Pages never list a wsrv.nl width above the original (`capWidths`), the home cover goes to the newest story with an original of 1400px or more, and an image under 640px (1100px for the cover) is shown at no more than 1.25x its width on a blurred copy of itself. Event cards without an image get a typographic cover that carries the name, so the card body drops its title (`npm test` checks this).
+
 ## How to verify
 
 ```bash

@@ -30,8 +30,9 @@
         return
       }
       var ratio = w / h
-      var poster = box.classList.contains("poster") || box.classList.contains("chip")
-      var wide = poster && (ratio > 1.65 || ratio < 0.62)
+      // Only real wordmarks / banners go on the light logo tile; photos always fill.
+      var poster = box.classList.contains("poster")
+      var wide = poster && ratio > 2
       box.classList.toggle("is-mark", logo || wide)
       if (logo || wide) box.classList.remove("is-fallback")
     }
@@ -180,14 +181,25 @@
         if (/logo|wordmark|\.svg(?:$|\?)/i.test(src)) fig.classList.add("is-mark")
         var img = document.createElement("img")
         img.alt = ""
-        img.loading = "lazy"
-        img.width = 1200
-        img.height = 800
+        img.loading = "eager"
+        var nat = Number(item.imageW) || 0
+        img.width = nat || 1200
+        img.height = Number(item.imageH) || 800
+        if (nat && nat < 640 && !fig.classList.contains("is-mark")) {
+          fig.classList.add("lowres")
+          fig.style.setProperty("--nat", Math.round(nat * 1.25) + "px")
+        } else fig.style.removeProperty("--nat")
         if (!fig.classList.contains("is-mark")) {
-          img.src = "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=1200&output=webp&q=72&we"
+          var ws = [480, 768, 1200, 1600].filter(function (w) { return !nat || w < nat })
+          if (nat && nat <= 1600) ws.push(nat)
+          if (!ws.length) ws = [nat || 1200]
+          img.srcset = ws.map(function (w) { return "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=" + w + "&output=webp&q=74&we " + w + "w" }).join(", ")
+          img.sizes = "(max-width: 700px) 100vw, 716px"
+          img.src = "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=" + ws[Math.min(2, ws.length - 1)] + "&output=webp&q=74&we"
           img.addEventListener("error", function retry() {
             img.removeEventListener("error", retry)
             img.dataset.retrying = "2"
+            img.removeAttribute("srcset")
             img.src = src
           })
         } else img.src = src
@@ -211,6 +223,10 @@
       exBox.hidden = !item.excerpt
       overlay.querySelector("[data-excerpt-label]").textContent = item.excerptLabel || ""
       overlay.querySelector("[data-excerpt]").textContent = item.excerpt || ""
+      var cite = overlay.querySelector("[data-excerpt-cite]")
+      if (cite) cite.textContent = item.sourceName ? "— " + item.sourceName : ""
+      var note = overlay.querySelector("[data-excerpt-note]")
+      if (note) note.textContent = item.excerptNote || ""
     }
     overlay.querySelector("[data-credit]").textContent = item.credit || ""
     overlay.querySelector("[data-fetched]").textContent = item.fetched || ""
@@ -390,7 +406,9 @@
           })
           fig.appendChild(img)
         } else fig.classList.add("type")
-        fig.appendChild(el("b", "", (e.title || "").split(/\s+/).slice(0, 2).join(" ")))
+        // The fallback tile shows the day, not the name (the name is right beside it).
+        var day = String(e.start || "").slice(8, 10)
+        fig.appendChild(el("b", "", day ? String(Number(day)) : ""))
         b.appendChild(fig)
         var copy = el("span", "up-copy")
         copy.appendChild(el("small", "", [e.kicker, e.range].filter(Boolean).join(" · ")))

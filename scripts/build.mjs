@@ -37,9 +37,16 @@ const index = read(path.join(root, "data/issues/index.json"))
 const issues = index.issues.map((item) => read(path.join(root, "data/issues", `${item.id}.json`)))
 const latestByUrl = new Map((latest.stories || []).map((s) => [s.url, s]))
 const eventById = new Map((calendar.events || []).map((e) => [e.id, e]))
+// Issues are written once a week; their cards borrow the hourly image and excerpt.
+const MEDIA = ["imageUrl", "imageSrcUrl", "imageCredit", "imageCreditUrl", "imageW", "imageH"]
+function borrow(item, from) {
+  if (!from) return
+  if (from.imageUrl && (!item.imageUrl || (from.imageW || 0) > (item.imageW || 0))) for (const k of MEDIA) if (from[k] !== undefined) item[k] = from[k]
+  if ((from.excerpt || "").length > (item.excerpt || "").length) item.excerpt = from.excerpt
+}
 for (const issue of issues) {
-  for (const story of issue.stories || []) if (!story.excerpt && latestByUrl.get(story.url)?.excerpt) story.excerpt = latestByUrl.get(story.url).excerpt
-  for (const e of issue.diary || []) if (!e.excerpt && eventById.get(e.id)?.excerpt) e.excerpt = eventById.get(e.id).excerpt
+  for (const story of issue.stories || []) borrow(story, latestByUrl.get(story.url))
+  for (const e of issue.diary || []) borrow(e, eventById.get(e.id))
 }
 const current = issues[0]
 if (!current) throw new Error("No issue JSON. Run npm run pipeline first.")

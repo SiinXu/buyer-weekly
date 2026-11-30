@@ -80,7 +80,15 @@
       "who": "CFDA",
       "partner": "",
       "topicKey": "nyfw-applications",
-      "kind": "deadline"
+      "kind": "deadline",
+      "excerptCheckedAt": "2026-11-30T10:39:13.138Z",
+      "imageUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
+      "imageCredit": "CFDA",
+      "imageCreditUrl": "https://cfda.com/home/nyfw/",
+      "imageFetchedAt": "2026-11-30T10:39:13.138Z",
+      "imageSrcUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
+      "imageW": 2400,
+      "imageH": 1256
     },
     {
       "id": "wwd-ner-luxury-blumarine-david-koma-creative-directo",
@@ -94,7 +102,15 @@
       "who": "Blumarine",
       "partner": "David Koma",
       "topicKey": "collaboration-ended",
-      "kind": "collaboration"
+      "kind": "collaboration",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px,275px,1600px,897px",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px%2C275px%2C1600px%2C897px&resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/designer-luxury/blumarine-david-koma-creative-director-designer-exit-brand-1239395298/",
+      "imageW": 1600,
+      "imageH": 897,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "Italian fashion brand Blumarine, creative director David Koma are to part ways, with the designer presenting his last collections for pre-fall 2027, fall 2027 together. MILAN — David Koma is exiting Blumarine after a two-year tenure as its creative director, WWD has learned. To be presented jointly in January, the pre-fall 2027 and fall 2027 collections will be the Georgian-born designer’s last at the brand. This will imply that Blumarine won’t stage a runway show during Milan Fashion Week in February."
     },
     {
       "id": "fashionunited-hion-pre-fall-27-prediction-open-knitwear-is-a-t",
@@ -108,7 +124,16 @@
       "who": "FashionUnited",
       "partner": "",
       "topicKey": "knit-pre-fall",
-      "kind": "report"
+      "kind": "report",
+      "excerptCheckedAt": "2026-11-30T10:39:13.138Z",
+      "imageUrl": "https://r.fashionunited.com/_Iuv139c7OMb_heYG4owxplSN5Q0nO0D20Q2ZuFbSlY/resize:fit:1200:630:0/gravity:ce/aHR0cHM6Ly9mYXNoaW9udW5pdGVkLmNvbS9pbWcvdXBsb2FkLzIwMjYvMTEvMjEvb3BlbndlYXZlLWNvcHktazB0dXV6eXEtMjAyNi0xMS0yMS5qeGw.jpeg",
+      "imageCredit": "FashionUnited",
+      "imageCreditUrl": "https://fashionunited.com/news/fashion/pre-fall-27-prediction-open-knitwear-is-a-transitional-wardrobe-essential/2026112875901",
+      "imageFetchedAt": "2026-11-30T10:39:13.138Z",
+      "excerpt": "An analysis of open-knitwear as a transitional trend for Pre-Fall 27, examining lightweight yarns, layering versatility, and designer runway examples. Pre-Fall collections arrive in stores in late spring and early summer, requiring knitwear that feels lightweight enough for warm-weather dressing yet offers the texture and layering potential of the season ahead. Open-knit styles answer this need, bridging summer and fall with a balance of breathability, texture and versatility. Unlike heavy winter cable-knits that feel too warm for late summer, or ultra-sheer summer tops that lack structure, open-knit delivers visual weight without excessive insulation. The loose construction allows airflow, while the texture lends a cozy, fall-ready appeal.",
+      "imageSrcUrl": "https://r.fashionunited.com/_Iuv139c7OMb_heYG4owxplSN5Q0nO0D20Q2ZuFbSlY/resize:fit:1200:630:0/gravity:ce/aHR0cHM6Ly9mYXNoaW9udW5pdGVkLmNvbS9pbWcvdXBsb2FkLzIwMjYvMTEvMjEvb3BlbndlYXZlLWNvcHktazB0dXV6eXEtMjAyNi0xMS0yMS5qeGw.jpeg",
+      "imageW": 945,
+      "imageH": 630
     },
     {
       "id": "wwd-ay-pre-fall-2027-london-alexander-mcqueen-review",
@@ -122,7 +147,15 @@
       "who": "Alexander McQueen",
       "partner": "",
       "topicKey": "new-collection",
-      "kind": "collection"
+      "kind": "collection",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px,84px,2732px,1528px",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px%2C84px%2C2732px%2C1528px&resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/alexander-mcqueen/review/",
+      "imageW": 2732,
+      "imageH": 1528,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "McQueen Pre-Fall 2027 ready-to-wear runway, fashion show & collection review. McQueen's studio designed a collection full of sharp tailoring, shocking blasts of color and floral embellishment. McQueen’s new creative director is set to be revealed early next month, but in the meantime the show goes on. Following the departure of designer Seán McGirr in October, the McQueen studio created this latest collection around the house codes of sharp tailoring, dark glamour and pops of embellishment. Calla lilies blossomed across the lineup, as gold embroideries on long, dark coats for men and women, or as slim, sparkling brooches on the lapels of lime green or powder blue jackets with pin-sharp lapels."
     },
     {
       "id": "wwd-way-pre-fall-2027-london-victoria-beckham-review",
@@ -136,7 +169,15 @@
       "who": "Victoria Beckham",
       "partner": "",
       "topicKey": "new-collection",
-      "kind": "collection"
+      "kind": "collection",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px,0px,1364px,764px",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px%2C0px%2C1364px%2C764px&resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/runway/pre-fall-2027/london/victoria-beckham/review/",
+      "imageW": 1364,
+      "imageH": 764,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "Victoria Beckham pre-fall 2027 ready-to-wear runway, fashion show & collection review. Victoria Beckham worked a rich palette of earth tones, including mustard, olive and cinnamon, into a collection that was all about everyday elegance. Victoria Beckham has been learning a lot from her U. S. customers following the opening of a New York flagship on Mercer Street earlier this year. In an interview, she said it has made her job easier, and given her the confidence to expand the collections. “Now, we’re really seeing who our customer is because we have our own retail."
     },
     {
       "id": "wwd-on-scoops-simone-rocha-collaborates-red-20th-ann",
@@ -150,7 +191,15 @@
       "who": "Simone Rocha",
       "partner": "(RED)",
       "topicKey": "holiday-collection",
-      "kind": "collection"
+      "kind": "collection",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px,828px,3295px,1845px",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px%2C828px%2C3295px%2C1845px&resize=1000%2C563",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/simone-rocha-collaborates-red-20th-anniversary-aids-fight-1239465945/",
+      "imageW": 3295,
+      "imageH": 1845,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "The collection supports The Fund for the Global Fund to fight AIDS. London-based fashion house Simone Rocha and (RED), the organization cofounded by Bono and Bobby Shriver to fight AIDS, have teamed up on a holiday collection celebrating the organization’s 20th anniversary. The Simone Rocha x (RED) collection reimagines four Rocha styles in the designer’s signature red: merino silk ankle socks with embellishment ($285), a cashmere bonnet with turbo embellishment ($530), a cashmere bonnet with embellishment ($325), a long-sleeve graphic T-shirt with rose print motif ($285), and a short-sleeve graphic T-shirt with rose print motif ($250). blogherads. adq."
     },
     {
       "id": "wwd-on-scoops-rh-skiwear-collection-thermore-padding",
@@ -164,7 +213,15 @@
       "who": "Rh+",
       "partner": "Thermore",
       "topicKey": "collaboration",
-      "kind": "collaboration"
+      "kind": "collaboration",
+      "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg",
+      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg?w=1000&h=563&crop=1",
+      "imageCredit": "WWD",
+      "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/rh-skiwear-collection-thermore-padding-1239466890/",
+      "imageW": 1920,
+      "imageH": 1080,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "Crafted in unexpected materials such as velvet and loden, the Rh+ 2026 collection of ski suits features Thermore’s Classic and Ecodown Fibers padding. WARM SLOPES: Italian premium skiwear and bikewear brand Rh+ has linked with Thermore to refresh its seasonal performance gear aimed at the mountains with extra warmth and insulation. The collection comprises ski suits that could easily transition toward urban environments, crafted from unusual materials such as stretch corduroy, performance velvet and technical loden, engineered to allow movement and withstand low temperatures. These are flanked by more decidedly activewear styles, such as the men’s Bimateric Velvet Jacket and women’s Highline W Jacket. blogherads."
     },
     {
       "id": "ssstein-https-ssstein-com-blogs-news-fritzhansen-ssstein",
@@ -178,7 +235,15 @@
       "who": "ssstein",
       "partner": "Fritz Hansen",
       "topicKey": "collaboration",
-      "kind": "collaboration"
+      "kind": "collaboration",
+      "imageUrl": "https://ssstein.com/cdn/shop/articles/FRITZHANSEN-ssstein_01.webp?v=1795615595",
+      "imageSrcUrl": "https://ssstein.com/cdn/shop/articles/FRITZHANSEN-ssstein_01.webp?v=1795615595",
+      "imageCredit": "ssstein",
+      "imageCreditUrl": "https://ssstein.com/blogs/news/fritzhansen-ssstein",
+      "imageW": 1600,
+      "imageH": 2133,
+      "excerptCheckedAt": "2026-11-30T10:39:13.138Z",
+      "excerpt": "ssstein official website｜stillness and motion, minimal and maximal, mode and tradition. Designer: Kiichiro Asakawa [浅川 喜一朗]."
     },
     {
       "id": "wallpaper-beauty-saman-amel-mytheresa-alpine-winter-collab",
@@ -192,7 +257,15 @@
       "who": "Saman Amel",
       "partner": "",
       "topicKey": "alpine-collection",
-      "kind": "collection"
+      "kind": "collection",
+      "imageUrl": "https://cdn.mos.cms.futurecdn.net/sktvUp8jvjBxEdVGKQbstE-1920-80.jpg",
+      "imageSrcUrl": "https://cdn.mos.cms.futurecdn.net/sktvUp8jvjBxEdVGKQbstE-1920-80.jpg",
+      "imageCredit": "Wallpaper",
+      "imageCreditUrl": "https://www.wallpaper.com/fashion-beauty/saman-amel-mytheresa-alpine-winter-collaboration-collection",
+      "imageW": 1920,
+      "imageH": 1440,
+      "excerptCheckedAt": "2026-11-30T09:55:45.672Z",
+      "excerpt": "A new collaboration with Mytheresa sees the Swedish label bring its impeccable eye to avant- and aprés-skiwear. In their second collaboration with Mytheresa, Saman Amel and Dag Granath bring their impeccable eye to avant- and aprés-skiwear for the ultimate wintertime wardrobe. Last week, at a dinner at London’s Cadogan Gallery, the eponymous designer behind menswear label Saman Amel – founded with his childhood friend Dag Granath in Sweden in 2015 – asserted that its collections are built on a simple premise. ‘It’s really just what me and Dag want to wear,’ he said to the assembled guests, who had come to celebrate the launch of a new collaboration with German e-retailer Mytheresa."
     }
   ],
   "diary": [
@@ -207,7 +280,13 @@
       "url": "https://cfda.com/home/nyfw/",
       "sourceName": "CFDA",
       "sourceUrl": "https://cfda.com/home/nyfw/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "imageUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
+      "imageSrcUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
+      "imageCredit": "CFDA",
+      "imageCreditUrl": "https://cfda.com/home/nyfw/",
+      "imageW": 2400,
+      "imageH": 1256
     },
     {
       "id": "pitti-pitti-uomo-111-2027-01-12",
@@ -220,7 +299,8 @@
       "url": "https://uomo.pittimmagine.com/en",
       "sourceName": "Pitti Immagine",
       "sourceUrl": "https://www.pittimmagine.com/en",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "excerpt": "The world’s most important platform for men’s clothing and accessory collections. Held in Florence twice a year, to discover all the latest news on the global scene. Register to visit our fairs, obtain your tickets and organize your visit."
     },
     {
       "id": "camera-moda-milan-fashion-week-men-s-autumn-winter-2027-2028-2027-01-15",
@@ -233,7 +313,8 @@
       "url": "https://www.cameramoda.it/en/milano-moda-uomo/",
       "sourceName": "Camera Nazionale della Moda Italiana",
       "sourceUrl": "https://www.cameramoda.it/en/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "excerpt": "Official Website. Live Streaming delle sfilate Uomo collezioni SS 2027, calendario, foto in real-time e looks, social stream e news, outfit, catwalk."
     },
     {
       "id": "wsn-salon-international-de-la-lingerie-interfiliere-paris-2027-01-16",
@@ -246,7 +327,14 @@
       "url": "https://wsn-events.com/en/events/salon-international-de-la-lingerie",
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-sil.svg",
+      "imageSrcUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-sil.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/salon-international-de-la-lingerie",
+      "imageW": 244,
+      "imageH": 36,
+      "excerpt": "The Salon International de la Lingerie in Paris is the place to be for lingerie fashion and the latest trends. The Salon International de la Lingerie is the world leader and the benchmark event for lingerie, loungewear, legwear, swimwear and wellness. Created in 1963, this must-attend event brings together brands and designers for women and men around creativity, excellence and innovation. Among them, the biggest lingerie groups such as Chantelle, Simone Pérèle and Aubade are among the loyal exhibitors at the show. It offers an inspirational journey of discovery through the collections, as well as a rich and inspiring programme of fashion shows, conferences and exhibitions."
     },
     {
       "id": "wsn-shoppe-object-paris-2027-01-16",
@@ -259,7 +347,14 @@
       "url": "https://wsn-events.com/en/events/shoppe-object-paris",
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/whosnext/SHOPPEOBJECT_logo_final_black.png",
+      "imageSrcUrl": "https://wsn-events.com/storage/app/media/default/whosnext/SHOPPEOBJECT_logo_final_black.png",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/shoppe-object-paris",
+      "imageW": 4293,
+      "imageH": 551,
+      "excerpt": "Launched in New York in 2018, Shoppe Object has quickly become a leading destination for design-driven home and gift. 2026 marks the first-ever edition of Shoppe Object in Paris. Launching in 2026 alongside Who’s Next, SHOPPE OBJECT PARIS marks the beginning of a visionary collaboration between Shoppe Object and WSN. Founded in New York in 2018, Shoppe Object has quickly become a leading destination in the Design & Lifestyle world, bringing together forward-thinking brands, inspiring creators, and key tastemakers. For the first time in Paris, Shoppe Object will present an immersive shop-in-shop experience where tableware, furniture, accessories, and décor come together within a bold, contemporary scenography."
     },
     {
       "id": "wsn-who-s-next-bijorhca-2027-01-16",
@@ -272,7 +367,14 @@
       "url": "https://wsn-events.com/en/events/whos-next",
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
+      "imageSrcUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
+      "imageCredit": "WSN",
+      "imageCreditUrl": "https://wsn-events.com/en/events/whos-next",
+      "imageW": 190,
+      "imageH": 28,
+      "excerpt": "More than 25 years after its creation, Who's Next is the international trade show leader for women's fashion in Europe. In September and January the event brings around 50,000 visitors to the Parc des Expositions at the Porte de Versailles in Paris, to visit 1,200 French and international ready-to-wear brands. Who's Next is the leading event for fashion and lifestyle professionals in Europe. Since 1994, the trade show has brought together the latest women's ready-to-wear collections, accessories, jewellery, beauty and lifestyle products."
     },
     {
       "id": "lineapelle-lineapelle-london-2027-01-19",
@@ -285,7 +387,8 @@
       "url": "https://www.lineapelle-fair.it/en/agenda/view/lineapelle-london-january-2027",
       "sourceName": "Lineapelle",
       "sourceUrl": "https://www.lineapelle-fair.it/en/",
-      "fetchedAt": "2026-11-30T03:27:19.266Z"
+      "fetchedAt": "2026-11-30T03:27:19.266Z",
+      "excerpt": "Leather. Lineapelle, the most important leather fair in Italy: accessories, components, synthetics and models for footwear, leather goods, garments and furniture. LINEAPELLE LONDON is held twice a year, in January and July. The trends of the Trend Selection Fashion Committee are presented to an audience of British designers and stylists."
     },
     {
       "id": "fhcm-paris-fashion-week-menswear-fall-winter-2027-2028-2027-01-19",

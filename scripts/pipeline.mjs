@@ -427,6 +427,34 @@ export async function refreshIssue(nowIso, calendar) {
   return issue
 }
 
+// Hourly: give the current weekly issue the same large images and page excerpts
+// as the live feed, so its cards are never image-less when the source has a photo.
+export async function refreshIssueMedia(nowIso, latest, calendar) {
+  const index = readJson(path.join(issuesDir, "index.json"))
+  const id = index?.issues?.[0]?.id
+  if (!id) return
+  const file = path.join(issuesDir, `${id}.json`)
+  const issue = readJson(file)
+  if (!issue?.stories?.length) return
+  const byUrl = new Map((latest?.stories || []).map((s) => [s.url, s]))
+  const before = issue.stories.map((s) => ({ ...s }))
+  for (const story of issue.stories) {
+    const live = byUrl.get(story.url)
+    if (!live) continue
+    for (const k of ["imageUrl", "imageSrcUrl", "imageCredit", "imageCreditUrl", "imageW", "imageH", "excerptCheckedAt"]) if (live[k] !== undefined && !story[k]) story[k] = live[k]
+    if ((live.excerpt || "").length > (story.excerpt || "").length) story.excerpt = live.excerpt
+  }
+  await attachImages(issue.stories, before, nowIso)
+  const byId = new Map((calendar?.events || []).map((e) => [e.id, e]))
+  for (const e of issue.diary || []) {
+    const live = byId.get(e.id)
+    if (!live) continue
+    for (const k of ["imageUrl", "imageSrcUrl", "imageCredit", "imageCreditUrl", "imageW", "imageH"]) if (live[k] !== undefined) e[k] = live[k]
+    if ((live.excerpt || "").length > (e.excerpt || "").length) e.excerpt = live.excerpt
+  }
+  writeJson(file, issue)
+}
+
 export async function refreshLatest(nowIso, calendar) {
   const today = nowIso.slice(0, 10)
   const prev = readJson(path.join(dataDir, "latest.json"))
@@ -505,11 +533,19 @@ if (args.has("--images")) {
   }
 }
 
-if (!args.has("--images") && (doCalendar || doIssue || doLatest)) {
+if (args.has("--issue-media")) {
+  await refreshIssueMedia(nowIso, readJson(path.join(dataDir, "latest.json")), readJson(path.join(dataDir, "calendar.json")))
+  console.log("[update] issue media refreshed")
+}
+
+if (!args.has("--images") && !args.has("--issue-media") && (doCalendar || doIssue || doLatest)) {
   const calendar = doCalendar ? await refreshCalendar(nowIso) : readJson(path.join(dataDir, "calendar.json"))
   if (doIssue) await refreshIssue(nowIso, calendar || { events: [], partial: true })
   const latest = doLatest ? await refreshLatest(nowIso) : readJson(path.join(dataDir, "latest.json"))
   const cal = readJson(path.join(dataDir, "calendar.json"))
+  if (doLatest && latest?.stories?.length) {
+    try { await refreshIssueMedia(nowIso, latest, cal) } catch (err) { console.error(`[update] issue media skipped: ${err.message}`) }
+  }
   const index = readJson(path.join(issuesDir, "index.json"))
   const sourceErrors = [...(cal?.sources || []), ...(latest?.sources || [])].filter((s) => s && !s.ok).map((s) => ({ id: s.id, error: s.error }))
   for (const item of sourceErrors) console.error(`[fetch] kept previous data for ${item.id}: ${item.error}`)

@@ -262,8 +262,6 @@ export function homePage(ctx) {
   const shows = calendar.events.filter((e) => e.kind === "fair" || e.kind === "fashion_week" || e.kind === "showroom").length
   const deadlines = calendar.events.filter((e) => e.kind === "deadline").length
   const collections = feedAll.filter((s) => s.kind === "collection" || s.kind === "collaboration").length
-  const medium = rest.slice(0, 2)
-  const briefs = rest.slice(2, 8)
   const stat = (key) => STATS[key][lang] || STATS[key].en
   const heroImg = lead?.imageUrl ? heroImage(lead) : null
   const main = `<section class="hero-bleed">
@@ -284,10 +282,7 @@ export function homePage(ctx) {
     </section>
     <section class="wrap">
       <div class="section-h">${vignette("news")}<h2>${esc(t.stories)}</h2><a href="${esc(ctx.base)}/${lang}/issues/${issue?.id || ""}/">${esc(t.back)}</a></div>
-      <div class="bento">
-        <div class="features">${medium.map((story) => storyCard(lang, story, false)).join("")}</div>
-        <div class="briefs">${briefs.map((story) => briefCard(lang, story)).join("")}</div>
-      </div>
+      ${newsGrid(lang, rest.slice(0, 11))}
       ${moreControl(ctx.base, lang, "feed", feedAll.length)}
     </section>
     <section class="wrap">
@@ -357,7 +352,7 @@ function heroStory(lang, story, img) {
       <div class="hero-cap">
         <p class="tag">${esc(t.kinds[story.kind] || t.kinds.report)} · ${esc(creditLine(lang, story.author, story.sourceName))}</p>
         <h2>${esc(title)}</h2>
-        <p class="summary clamp">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
+        <p class="summary clamp">${esc(readText(lang, story, storySummary(lang, story)))}</p>
       </div>
       ${credit}
     </article>`
@@ -375,13 +370,6 @@ function banner(issue, calendar, lang) {
   if (!partial) return ""
   const stamp = formatDate((issue?.updatedAt || calendar.updatedAt || "").slice(0, 10), lang)
   return `<p class="notice wrap">${esc(t.stale)} · ${esc(t.updated)} ${esc(stamp)}</p>`
-}
-
-function storyGrid(lang, lead, rest) {
-  return `<div class="stories">
-    ${storyCard(lang, lead, true)}
-    <div class="side">${rest.map((s) => storyCard(lang, s, false)).join("") || ""}</div>
-  </div>`
 }
 
 function moreControl(base, lang, kind, total) {
@@ -408,23 +396,67 @@ function cardSummary(lang, item, fallback) {
   return (lang === "en" && excerptFor(lang, item, 2, 240)) || fallback
 }
 
-function storyCard(lang, story, lead, hero = false) {
+// Text a card shows: the source's own words when we have them, else the template line.
+function readText(lang, item, fallback) {
+  return excerptFor(lang, item, 3, 620) || fallback
+}
+
+// News card for the home grid and issue pages. The source excerpt is readable in
+// place (Read more expands it); the whole card still opens the preview, and
+// Read original goes to the publisher. No photo -> a compact ink strip, no title on it.
+function newsCard(lang, story, size = "small", eager = false) {
   if (!story) return ""
   const t = ui(lang)
-  const tag = t.kinds[story.kind] || t.kinds.report
+  const title = storyTitle(lang, story)
+  const kind = t.kinds[story.kind] || t.kinds.report
   const who = creditLine(lang, story.author, story.sourceName)
-  const word = chrome(lang, "image")
-  const credit = story.imageUrl && story.imageCredit
-    ? `<a class="img-credit" href="${esc(story.imageCreditUrl || story.url)}" rel="noopener noreferrer">${esc(word)}: ${esc(story.imageCredit)}</a>`
+  const excerpt = excerptFor(lang, story, 3, 620)
+  const text = excerpt || storySummary(lang, story)
+  const photo = hasCover(story.imageUrl)
+  const sizes = size === "big" ? "(max-width: 860px) 92vw, 580px" : size === "wide" ? "(max-width: 860px) 92vw, 700px" : "(max-width: 860px) 92vw, 380px"
+  const cover = photo
+    ? frameHtml({ url: story.imageUrl, kind: story.kind, ratio: "thumb", name: "", eager, sizes, natural: story.imageW, natH: story.imageH })
+    : `<div class="type-strip">${categoryIcon(story.kind)}<span>${esc(kind)}</span><b>${esc(story.sourceName)}</b></div>`
+  const credit = photo && story.imageCredit
+    ? `<a class="img-credit" href="${esc(story.imageCreditUrl || story.url)}" rel="noopener noreferrer">${esc(chrome(lang, "image"))}: ${esc(story.imageCredit)}</a>`
     : ""
-  return `<article class="story ${lead ? "lead" : "side-story"}">
-      <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(storyTitle(lang, story))}"></a>
-      ${frameHtml({ url: story.imageUrl, kind: story.kind, ratio: lead ? "lead-ratio" : "thumb", name: storyTitle(lang, story), eager: hero, sizes: hero ? "(max-width: 900px) 100vw, 62vw" : "(max-width: 860px) 92vw, 640px", natural: story.imageW, natH: story.imageH })}
-      <p class="kicker k">${categoryIcon(story.kind)} ${esc(tag)} · ${esc(who)}</p>
-      <h3>${esc(storyTitle(lang, story))}</h3>
-      <p class="summary clamp${lead ? " drop" : ""}">${esc(cardSummary(lang, story, storySummary(lang, story)))}</p>
-      ${credit}
+  const long = excerpt.length > 150
+  const source = excerpt
+    ? `<p class="excerpt-src"><cite>— ${esc(story.sourceName)}</cite><span>${esc(chrome(lang, "excerptNote"))}</span></p>`
+    : ""
+  const more = long
+    ? `<details class="more"><summary><span class="o">${esc(chrome(lang, "readMore"))}</span><span class="c">${esc(chrome(lang, "readLess"))}</span></summary></details>`
+    : ""
+  return `<article class="story ncard size-${size}${photo ? "" : " no-photo"}">
+      <a class="stretch" data-preview="${esc(story.id)}" href="${previewHref(story.id)}" aria-label="${esc(title)}"></a>
+      ${cover}
+      <div class="ncard-body">
+        <p class="tag">${esc(kind)} · ${esc(who)}</p>
+        <h3>${esc(title)}</h3>
+        <p class="summary excerpt-lead${long ? " clamp" : ""}">${esc(text)}</p>
+        ${source}
+        <div class="card-links">${more}<a class="read-original" href="${esc(story.url)}" target="_blank" rel="noopener noreferrer">${esc(chrome(lang, "readOriginal"))} ↗</a>${credit}</div>
+      </div>
     </article>`
+}
+
+// Rows alternate two big cards and three small ones on a 6-column grid; a last
+// single card spans the row, so neither side is left with a gap.
+function newsGrid(lang, stories, { lead = null } = {}) {
+  const cards = []
+  if (lead) cards.push(newsCard(lang, lead, "wide", true))
+  let i = 0
+  let row = 0
+  while (i < stories.length) {
+    const left = stories.length - i
+    const want = row % 2 === 0 ? 2 : 3
+    const take = left <= 3 ? left : left === 4 ? 2 : want
+    const size = take === 1 ? "wide" : take === 2 ? "big" : "small"
+    for (const s of stories.slice(i, i + take)) cards.push(newsCard(lang, s, size))
+    i += take
+    row++
+  }
+  return `<div class="newsgrid">${cards.join("")}</div>`
 }
 
 // Thumb, tag, title and summary live in one card; the whole card opens the preview.
@@ -576,7 +608,7 @@ export function issuePage(ctx) {
     <h1 style="font-size:clamp(3.2rem,8vw,6.4rem);line-height:.86;letter-spacing:-.04em;font-weight:560;margin:8px 0 12px">${esc(t.mast)}</h1>
     <p class="dek">${esc(t.dek)}</p>
     ${banner(issue, { partial: false }, lang)}
-    <div class="stories" style="margin-top:28px">${issue.stories.map((s, i) => i === 0 ? storyCard(lang, s, true) : "").join("")}<div class="side">${issue.stories.slice(1).map((s) => storyCard(lang, s, false)).join("")}</div></div>
+    <div style="margin-top:28px">${newsGrid(lang, issue.stories.slice(1), { lead: issue.stories[0] })}</div>
     <div class="section-h"><h2>${esc(t.diary)}</h2></div>
     <div class="tickets">${(issue.diary || []).map((e) => ticket(lang, e)).join("")}</div>
     <div class="section-h"><h2>${esc(t.sourcesUsed)}</h2></div>

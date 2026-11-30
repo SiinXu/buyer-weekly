@@ -17,8 +17,8 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const dist = path.join(root, "dist")
-const base = (process.env.BASE_PATH ?? "/buyer-weekly").replace(/\/$/, "")
-const origin = (process.env.SITE_ORIGIN || "https://siinxu.github.io").replace(/\/$/, "")
+const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "")
+const origin = (process.env.SITE_ORIGIN || "https://buyer.incidental.site").replace(/\/$/, "")
 const subscribe = {
   endpoint: process.env.SUBSCRIBE_ENDPOINT || "https://stats.incidental.site/api/subscribe",
   site: process.env.SUBSCRIBE_SITE || "buyer-weekly",

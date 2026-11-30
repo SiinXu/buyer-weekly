@@ -1070,6 +1070,7 @@ export const CHROME = {
   prevMonth: { en: "Previous month", "zh-CN": "上个月", "zh-TW": "上個月", ja: "前の月", ko: "이전 달", ms: "Bulan sebelumnya", vi: "Tháng trước", fr: "Mois précédent", es: "Mes anterior", de: "Voriger Monat" },
   nextMonth: { en: "Next month", "zh-CN": "下个月", "zh-TW": "下個月", ja: "次の月", ko: "다음 달", ms: "Bulan berikutnya", vi: "Tháng sau", fr: "Mois suivant", es: "Mes siguiente", de: "Nächster Monat" },
   today: { en: "Today", "zh-CN": "今天", "zh-TW": "今天", ja: "今日", ko: "오늘", ms: "Hari ini", vi: "Hôm nay", fr: "Aujourd'hui", es: "Hoy", de: "Heute" },
+  upNext: { en: "Up next", "zh-CN": "接下来", "zh-TW": "接下來", ja: "次の予定", ko: "다음 일정", ms: "Seterusnya", vi: "Sắp tới", fr: "À venir", es: "Próximamente", de: "Als Nächstes" },
   legend: { en: "Key", "zh-CN": "图例", "zh-TW": "圖例", ja: "凡例", ko: "범례", ms: "Petunjuk", vi: "Chú giải", fr: "Légende", es: "Leyenda", de: "Legende" },
   noDay: { en: "No dates on this day.", "zh-CN": "这一天没有档期。", "zh-TW": "這一天沒有檔期。", ja: "この日の予定はありません。", ko: "이날은 일정이 없습니다.", ms: "Tiada tarikh pada hari ini.", vi: "Không có lịch vào ngày này.", fr: "Aucune date ce jour-là.", es: "No hay fechas este día.", de: "An diesem Tag keine Termine." },
   dayCount: { en: "{n} dates", "zh-CN": "{n} 个档期", "zh-TW": "{n} 個檔期", ja: "{n}件", ko: "{n}건", ms: "{n} tarikh", vi: "{n} sự kiện", fr: "{n} dates", es: "{n} fechas", de: "{n} Termine" },

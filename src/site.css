@@ -765,7 +765,8 @@ a:hover { color: var(--ink); }
 .mv-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; font: 600 0.72rem/1 Inter, system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding: 0 0 6px; }
 .mv-weekdays span { padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mv-grid { display: grid; gap: 4px; }
-.mv-week { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 34px repeat(3, 26px); row-gap: 3px; column-gap: 4px; min-height: 124px; }
+.mv-week { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 44px; row-gap: 3px; column-gap: 4px; }
+.mv-week:not(.empty) { padding-bottom: 6px; }
 .month-view .mv-day-cell { grid-row: 1 / -1; position: relative; display: flex; flex-direction: column; align-items: flex-start; border: 0; padding: 8px; background: var(--paper-2); color: var(--ink); cursor: pointer; text-align: left; min-width: 0; transition: background 0.2s ease; }
 .mv-day-cell b { font: 700 1rem/1 "Bodoni Moda", Georgia, serif; }
 .mv-day-cell.out { opacity: 0.42; }
@@ -777,7 +778,7 @@ a:hover { color: var(--ink); }
 .mv-day-cell .dots { display: none; gap: 3px; margin-top: auto; }
 .mv-day-cell .dots u { display: block; width: 7px; height: 7px; border-radius: 50%; }
 .mv-bar, .mv-item, .mv-day-cell { text-transform: none; letter-spacing: 0.01em; border-radius: 0; }
-.mv-bar { position: relative; z-index: 2; border: 0; min-width: 0; height: 26px; padding: 0 8px; margin: 0; font: 600 0.74rem/26px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: transform 0.18s ease, filter 0.18s ease; }
+.mv-bar { position: relative; z-index: 2; border: 0; min-width: 0; height: 24px; padding: 0 8px; margin: 0; font: 600 0.74rem/24px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: transform 0.18s ease, filter 0.18s ease; }
 .mv-bar span { overflow: hidden; text-overflow: ellipsis; display: block; }
 .mv-bar:hover { transform: translateY(-1px); filter: contrast(1.15); }
 .mv-agenda { margin-top: 18px; background: var(--paper-2); padding: 16px 18px; }
@@ -799,4 +800,41 @@ a:hover { color: var(--ink); }
   .mv-day-cell b { font-size: 0.92rem; }
   .mv-day-cell .dots { display: flex; }
   .mv-day-cell .dots u.k-deadline { box-shadow: inset 0 0 0 1.5px var(--ink); }
+}
+
+/* Month layout with the Up next column */
+.mv-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.month-view .mv-day-cell { padding: 6px 8px; }
+.mv-week:not(.empty) .mv-day-cell { padding-bottom: 6px; }
+.mv-upnext { background: var(--paper-2); padding: 16px; position: sticky; top: 16px; }
+.mv-upnext h3 { margin: 0 0 12px; font-size: 1.5rem; }
+.mv-upnext-list { display: grid; gap: 10px; }
+.month-view .up-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; width: 100%; padding: 8px; border: 0; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; text-transform: none; letter-spacing: 0; font: 400 0.86rem/1.35 Inter, system-ui, sans-serif; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.month-view .up-card:hover { opacity: 1; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+.month-view .up-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.up-fig { position: relative; display: grid; place-items: center; width: 84px; height: 96px; overflow: hidden; background: #111; }
+.up-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.up-fig.is-mark { background: #f3f3f3; }
+.up-fig.is-mark img { object-fit: contain; padding: 10px; }
+.up-fig b { display: none; }
+.up-fig.type b { display: block; padding: 6px; color: #f5f5f5; font: 700 0.86rem/1 "Bodoni Moda", Georgia, serif; text-align: center; }
+.up-fig.type.cover-k-fashion_week { background: var(--accent); }
+.up-fig.type.cover-k-fashion_week b { color: #111; }
+.up-fig.type.cover-k-showroom { background: #a3a3a3; }
+.up-fig.type.cover-k-showroom b { color: #111; }
+.up-fig.type.cover-k-deadline { background: repeating-linear-gradient(135deg, #d4d4d4 0 4px, #f3f3f3 4px 8px); }
+.up-fig.type.cover-k-deadline b { color: #111; }
+.up-copy { display: grid; gap: 3px; min-width: 0; align-content: start; }
+.up-copy small { font-weight: 600; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.up-copy strong { font: 700 1rem/1.15 "Bodoni Moda", "Noto Serif SC", "Noto Serif TC", Georgia, serif; }
+.up-copy em { font-style: normal; font-size: 0.78rem; color: var(--ink-soft); }
+.up-sum { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.78rem; color: var(--ink-soft); }
+.k-fashion_week-edge { box-shadow: inset 3px 0 0 var(--accent); }
+@media (max-width: 1000px) {
+  .mv-layout { grid-template-columns: minmax(0, 1fr); }
+  .mv-upnext { position: static; }
+}
+@media (max-width: 700px) {
+  .month-view .mv-week, .month-view .mv-week:not(.empty) { grid-template-rows: 46px !important; padding-bottom: 0; }
+  .month-view .mv-day-cell { padding: 5px 3px; }
 }

@@ -345,6 +345,63 @@
     var todayKey = key(now)
     var view = new Date(now.getFullYear(), now.getMonth(), 1)
     var selected = todayKey
+    var userNav = false
+    function monthHas(d) {
+      var a = key(new Date(d.getFullYear(), d.getMonth(), 1))
+      var b = key(new Date(d.getFullYear(), d.getMonth() + 1, 0))
+      return visible().some(function (e) { return e.start <= b && (e.end || e.start) >= a })
+    }
+    // An empty current month jumps to the nearest month that has dates, unless the visitor chose a month.
+    function autoMonth() {
+      if (userNav) return
+      var cur = new Date(now.getFullYear(), now.getMonth(), 1)
+      if (monthHas(cur)) { view = cur; selected = todayKey; return }
+      var next = visible().filter(function (e) { return (e.end || e.start) >= todayKey })[0]
+      if (!next) { view = cur; return }
+      var d = fromKey(next.start < todayKey ? todayKey : next.start)
+      view = new Date(d.getFullYear(), d.getMonth(), 1)
+      selected = key(d)
+    }
+    function renderUpNext() {
+      var box = mv.querySelector("[data-mv-upnext]")
+      if (!box) return
+      box.textContent = ""
+      visible().filter(function (e) { return (e.end || e.start) >= todayKey }).slice(0, 5).forEach(function (e) {
+        var b = el("button", "up-card k-" + (e.kind || "fair") + "-edge")
+        b.type = "button"
+        b.setAttribute("data-preview", e.id)
+        b.setAttribute("aria-label", (e.title || "") + (e.range ? " · " + e.range : ""))
+        var fig = el("span", "up-fig cover-k-" + (e.kind || "fair"))
+        var src = String(e.imageUrl || "").replace(/^http:\/\//, "https://")
+        if (src) {
+          var mark = /logo|wordmark|\.svg(?:$|\?)/i.test(src)
+          var img = document.createElement("img")
+          img.alt = ""
+          img.loading = "lazy"
+          img.decoding = "async"
+          img.width = 160
+          img.height = 120
+          if (mark) fig.classList.add("is-mark")
+          img.src = mark ? src : "https://wsrv.nl/?url=" + encodeURIComponent(src) + "&w=320&output=webp&q=70&we"
+          img.addEventListener("error", function once() {
+            img.removeEventListener("error", once)
+            if (img.src !== src) { img.src = src; img.addEventListener("error", function () { img.remove(); fig.classList.add("type") }) }
+            else { img.remove(); fig.classList.add("type") }
+          })
+          fig.appendChild(img)
+        } else fig.classList.add("type")
+        fig.appendChild(el("b", "", (e.title || "").split(/\s+/).slice(0, 2).join(" ")))
+        b.appendChild(fig)
+        var copy = el("span", "up-copy")
+        copy.appendChild(el("small", "", [e.kicker, e.range].filter(Boolean).join(" · ")))
+        copy.appendChild(el("strong", "", e.title || ""))
+        if (e.place) copy.appendChild(el("em", "", e.place))
+        copy.appendChild(el("span", "up-sum", e.summary || ""))
+        b.appendChild(copy)
+        box.appendChild(b)
+      })
+      if (!box.firstChild) box.appendChild(el("p", "mv-none", mv.getAttribute("data-none") || ""))
+    }
     var firstDay = 1
     try {
       var loc = new Intl.Locale(lang)
@@ -446,10 +503,13 @@
           if ((e.end || e.start) > wk6) bar.classList.add("cont-r")
           row.appendChild(bar)
         })
-        row.style.setProperty("--lanes", String(Math.min(3, lanes.length)))
+        var used = Math.min(3, lanes.length)
+        row.classList.toggle("empty", !used)
+        row.style.gridTemplateRows = used ? "30px repeat(" + used + ", 24px)" : ""
         grid.appendChild(row)
       }
       renderAgenda()
+      renderUpNext()
     }
     grid.addEventListener("click", function (ev) {
       if (ev.target.closest("[data-preview]")) return
@@ -463,13 +523,13 @@
       if (hits.length === 1) { lastFocus = cell; openPreview(hits[0].id, false) }
       else if (hits.length > 1) { var first = agenda.querySelector("button"); if (first) first.focus() }
     })
-    function go(delta) { view = new Date(view.getFullYear(), view.getMonth() + delta, 1); render() }
+    function go(delta) { userNav = true; view = new Date(view.getFullYear(), view.getMonth() + delta, 1); render() }
     mv.querySelector("[data-mv-prev]").addEventListener("click", function () { go(-1) })
     mv.querySelector("[data-mv-next]").addEventListener("click", function () { go(1) })
     mv.querySelector("[data-mv-today]").addEventListener("click", function () {
-      view = new Date(now.getFullYear(), now.getMonth(), 1); selected = todayKey; render()
+      userNav = true; view = new Date(now.getFullYear(), now.getMonth(), 1); selected = todayKey; render()
     })
-    document.addEventListener("bw:filter", function (ev) { kindNow = ev.detail || "all"; render() })
+    document.addEventListener("bw:filter", function (ev) { kindNow = ev.detail || "all"; autoMonth(); render() })
     function setView(v) {
       var month = v !== "list"
       mv.hidden = !month
@@ -486,7 +546,8 @@
     var qv = new URL(location.href).searchParams.get("view")
     if (qv === "list" || qv === "month") saved = qv
     var qm = new URL(location.href).searchParams.get("month")
-    if (qm && /^\d{4}-\d{2}$/.test(qm)) { view = new Date(Number(qm.slice(0, 4)), Number(qm.slice(5)) - 1, 1); selected = qm + "-01" }
+    if (qm && /^\d{4}-\d{2}$/.test(qm)) { userNav = true; view = new Date(Number(qm.slice(0, 4)), Number(qm.slice(5)) - 1, 1); selected = qm + "-01" }
+    else autoMonth()
     weekdays()
     render()
     setView(saved)

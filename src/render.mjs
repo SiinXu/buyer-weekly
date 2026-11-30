@@ -562,9 +562,17 @@ export function calendarPage(ctx) {
         <button type="button" class="mv-today" data-mv-today>${esc(chrome(lang, "today"))}</button>
       </div>
       <ul class="mv-legend" aria-label="${esc(chrome(lang, "legend"))}">${["fair", "fashion_week", "showroom", "deadline"].map((k) => `<li><i class="sw k-${k}" aria-hidden="true"></i>${esc(t.kinds[k])}</li>`).join("")}</ul>
-      <div class="mv-weekdays" data-mv-weekdays aria-hidden="true"></div>
-      <div class="mv-grid" data-mv-grid></div>
-      <div class="mv-agenda" data-mv-agenda aria-live="polite"></div>
+      <div class="mv-layout">
+        <div class="mv-main">
+          <div class="mv-weekdays" data-mv-weekdays aria-hidden="true"></div>
+          <div class="mv-grid" data-mv-grid></div>
+          <div class="mv-agenda" data-mv-agenda aria-live="polite"></div>
+        </div>
+        <aside class="mv-upnext" aria-labelledby="mv-upnext-h">
+          <h3 id="mv-upnext-h">${esc(chrome(lang, "upNext"))}</h3>
+          <div class="mv-upnext-list" data-mv-upnext></div>
+        </aside>
+      </div>
     </section>
     <noscript><style>.month-view,.view-toggle{display:none!important}.list-view{display:block!important}</style></noscript>
     <div class="list-view" data-list-view hidden>

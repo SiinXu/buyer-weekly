@@ -1,5 +1,6 @@
 name: Weekly issue
 
+# Plain RSS/HTML parsing only. No LLM, no AI API, no model credits.
 on:
   schedule:
     - cron: "15 6 * * 1"
@@ -9,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: buyer-weekly-data
+  group: buyer-weekly-weekly
   cancel-in-progress: false
 
 jobs:

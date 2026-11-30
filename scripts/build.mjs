@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { LANGS } from "../src/i18n.mjs"
+import { LANGS, chrome, cityName, creditLine, eventSummary, storySummary, storyTitle, ui } from "../src/i18n.mjs"
 import {
   FAVICON,
   OG_SVG,
@@ -21,7 +21,7 @@ const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "")
 const origin = (process.env.SITE_ORIGIN || "https://buyer.incidental.site").replace(/\/$/, "")
 const subscribe = {
   endpoint: process.env.SUBSCRIBE_ENDPOINT || "https://stats.incidental.site/api/subscribe",
-  site: process.env.SUBSCRIBE_SITE || "buyer-weekly",
+  site: process.env.SUBSCRIBE_SITE || "buyer",
 }
 
 function read(file) {
@@ -29,10 +29,12 @@ function read(file) {
 }
 
 const calendar = read(path.join(root, "data/calendar.json"))
+const latest = read(path.join(root, "data/latest.json"))
 const index = read(path.join(root, "data/issues/index.json"))
 const issues = index.issues.map((item) => read(path.join(root, "data/issues", `${item.id}.json`)))
-const latest = issues[0]
-if (!latest) throw new Error("No issue JSON. Run npm run pipeline first.")
+const current = issues[0]
+if (!current) throw new Error("No issue JSON. Run npm run pipeline first.")
+if (!latest?.stories?.length || !calendar?.events?.length) throw new Error("Refusing to build an empty latest feed or calendar.")
 
 fs.rmSync(dist, { recursive: true, force: true })
 fs.mkdirSync(path.join(dist, "assets"), { recursive: true })
@@ -40,11 +42,54 @@ fs.copyFileSync(path.join(root, "src/site.css"), path.join(dist, "assets/site.cs
 fs.copyFileSync(path.join(root, "src/site.js"), path.join(dist, "assets/site.js"))
 fs.writeFileSync(path.join(dist, "assets/og.svg"), OG_SVG)
 fs.writeFileSync(path.join(dist, "favicon.svg"), FAVICON)
-fs.mkdirSync(path.join(dist, "data/issues"), { recursive: true })
-fs.copyFileSync(path.join(root, "data/calendar.json"), path.join(dist, "data/calendar.json"))
-fs.copyFileSync(path.join(root, "data/issues/index.json"), path.join(dist, "data/issues/index.json"))
-for (const issue of issues) {
-  fs.copyFileSync(path.join(root, "data/issues", `${issue.id}.json`), path.join(dist, "data/issues", `${issue.id}.json`))
+const PAGE_SIZE = 50
+function writeJson(rel, value) {
+  const file = path.join(dist, rel)
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, `${JSON.stringify(value)}\n`)
+}
+function chunk(items) {
+  const pages = []
+  for (let i = 0; i < items.length; i += PAGE_SIZE) pages.push(items.slice(i, i + PAGE_SIZE))
+  if (!pages.length) pages.push([])
+  return pages
+}
+for (const lang of LANGS) {
+  const t = ui(lang)
+  const notes = (latest.stories || []).map((story) => ({
+    id: story.id,
+    kicker: t.kinds[story.kind] || t.kinds.report,
+    title: storyTitle(lang, story),
+    summary: storySummary(lang, story),
+    credit: creditLine(lang, story.author, story.sourceName),
+    fetched: story.fetched_at || story.fetchedAt || latest.fetched_at,
+    sourceUrl: story.url,
+    sourceLabel: chrome(lang, "original"),
+    fullUrl: `${base}/${lang}/issues/${current.id}/`,
+    fullLabel: chrome(lang, "fullIssue"),
+    kind: story.kind,
+  }))
+  const dates = (calendar.events || []).map((event) => ({
+    id: event.id,
+    kicker: t.kinds[event.kind] || t.kinds.fair,
+    title: event.name,
+    summary: eventSummary(lang, event),
+    credit: [event.sourceName, event.venue, cityName(event.cityKey, lang)].filter(Boolean).join(" · "),
+    fetched: event.fetched_at || event.fetchedAt || calendar.fetched_at,
+    sourceUrl: event.url,
+    sourceLabel: chrome(lang, "original"),
+    fullUrl: `${base}/${lang}/calendar/`,
+    fullLabel: chrome(lang, "fullCalendar"),
+    kind: event.kind,
+    start: event.start,
+    end: event.end,
+  }))
+  const notePages = chunk(notes)
+  const datePages = chunk(dates)
+  writeJson(`data/feed/${lang}/index.json`, { fetched_at: latest.fetched_at, pageSize: PAGE_SIZE, total: notes.length, pages: notePages.length })
+  notePages.forEach((items, i) => writeJson(`data/feed/${lang}/${i + 1}.json`, { page: i + 1, items }))
+  writeJson(`data/calendar/${lang}/index.json`, { fetched_at: calendar.fetched_at, pageSize: PAGE_SIZE, total: dates.length, pages: datePages.length })
+  datePages.forEach((items, i) => writeJson(`data/calendar/${lang}/${i + 1}.json`, { page: i + 1, items }))
 }
 
 function write(rel, html) {
@@ -53,9 +98,9 @@ function write(rel, html) {
   fs.writeFileSync(file, html)
 }
 
-const ctxBase = { origin, base, subscribe, calendar, index }
+const ctxBase = { origin, base, subscribe, calendar, latest, index }
 for (const lang of LANGS) {
-  const home = homePage({ ...ctxBase, lang, issue: latest })
+  const home = homePage({ ...ctxBase, lang, issue: current })
   write(`${lang}/index.html`, home)
   if (lang === "en") write("index.html", home)
   write(`${lang}/calendar/index.html`, calendarPage({ ...ctxBase, lang }))
@@ -68,6 +113,44 @@ for (const lang of LANGS) {
 
 write("llms.txt", llmsTxt({ origin, base }))
 write("sitemap.xml", sitemapXml({ origin, base, issues: index.issues }))
-write("feed.xml", feedXml({ origin, base, issue: latest }))
-write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}${base}/sitemap.xml\n`)
+write("feed.xml", feedXml({ origin, base, issue: current }))
+write("robots.txt", `User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Googlebot
+Allow: /
+Disallow: /data/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /data/
+
+User-agent: *
+Allow: /
+Disallow: /data/
+
+Sitemap: https://buyer.incidental.site/sitemap.xml
+`)
+write("CNAME", "buyer.incidental.site\n")
 console.log(`built ${dist} base=${base || "/"} issues=${issues.length} events=${calendar.events.length}`)

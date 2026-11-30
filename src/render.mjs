@@ -1,4 +1,4 @@
-import { LANGS, LANG_LABELS, chrome, cityName, creditLine, eventSummary, formatDate, formatRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
+import { AGO, LANGS, LANG_LABELS, chrome, cityName, creditLine, eventSummary, formatDate, formatRange, issueLabel, storySummary, storyTitle, ui } from "./i18n.mjs"
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))
@@ -55,7 +55,7 @@ export function page({ lang, route, title, description, origin, base, main, subs
     url: canonical,
     inLanguage: lang,
     isPartOf: { "@type": "WebSite", name: "Buyer Weekly", url: abs(origin, base, "/en/") },
-    publisher: { "@type": "Organization", name: "Incidental AI", founder: "XU SIYIN" },
+    publisher: { "@type": "Organization", name: "Incidental AI" },
   }
   return `<!doctype html>
 <html lang="${esc(lang)}">
@@ -83,11 +83,7 @@ ${alts}
 <link rel="stylesheet" href="${esc(base)}/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Buyer Weekly" href="${esc(base)}/feed.xml">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<!-- incidental-stats: events.js is intentionally not loaded.
-     buyer-weekly is not on the stats.incidental.site allowlist yet.
-     When it is, restore:
-     <script defer src="https://stats.incidental.site/events.js" data-site="buyer-weekly" data-goal="outbound"></script>
--->
+<script defer src="https://stats.incidental.site/events.js" data-site="buyer" data-auto="off"></script>
 </head>
 <body>
 <a class="skip sheet" href="#main">${esc(t.menu)}</a>
@@ -108,7 +104,7 @@ ${alts}
 ${subscribeBlock({ lang, base, subscribe, route })}
 ${scoutBlock(lang, t)}
 <footer class="foot wrap sheet">
-  <div>XU SIYIN · Incidental AI</div>
+  <div>${esc(t.kicker)}</div>
   <div><a href="${esc(base)}/${lang}/colophon/">${esc(t.navColophon)}</a> · <a href="${esc(base)}/llms.txt">llms.txt</a></div>
 </footer>
 ${dialogHtml(lang, previews)}
@@ -126,7 +122,7 @@ function subscribeBlock({ lang, base, subscribe, route }) {
       <h2>${esc(t.subscribeTitle)}</h2>
       <p class="summary">${esc(t.subscribeDek)}</p>
     </div>
-    <form data-subscribe novalidate data-endpoint="${esc(subscribe.endpoint)}" data-site="${esc(subscribe.site)}" data-sending="${esc(t.sending)}" data-ok="${esc(t.subscribed)}" data-already="${esc(t.already)}" data-err-email="${esc(t.emailErr)}" data-rate="${esc(t.rate)}" data-net="${esc(t.net)}" data-fallback="${esc(t.siteFallback)}">
+    <form data-subscribe novalidate data-endpoint="${esc(subscribe.endpoint)}" data-site="${esc(subscribe.site)}" data-sending="${esc(t.sending)}" data-ok="${esc(t.subscribed)}" data-already="${esc(t.already)}" data-err-email="${esc(t.emailErr)}" data-rate="${esc(t.rate)}" data-net="${esc(t.net)}" data-fail="${esc(t.emailErr)}">
       <div class="fields">
         <label class="sr" for="email-${esc(lang)}" style="position:absolute;left:-9999px">${esc(t.email)}</label>
         <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
@@ -161,13 +157,16 @@ function notice(calendarOrIssue, t) {
 }
 
 export function homePage(ctx) {
-  const { lang, issue, calendar } = ctx
+  const { lang, issue, calendar, latest } = ctx
   const t = ui(lang)
+  const feedAll = latest?.stories?.length ? latest.stories : (issue?.stories || [])
+  const feed = feedAll.slice(0, 50)
   const label = issue ? issueLabel(lang, issue) : t.latest
-  const lead = issue?.stories?.[0]
-  const rest = issue?.stories?.slice(1, 5) || []
-  const diary = (issue?.diary?.length ? issue.diary : calendar.events).slice(0, 4)
+  const lead = feed[0]
+  const rest = feed.slice(1)
+  const diary = calendar.events.slice(0, 4)
   const tiles = calendar.events.slice(0, 6)
+  const fetchedAt = latest?.fetched_at || latest?.updatedAt || issue?.fetched_at || issue?.updatedAt || calendar.fetched_at || calendar.updatedAt
   const main = `<section class="hero wrap rise">
       <div>
         <p class="kicker">${esc(t.latest)} · ${esc(formatDate(issue?.titleDate || calendar.updatedAt.slice(0, 10), lang))}</p>
@@ -176,11 +175,12 @@ export function homePage(ctx) {
       </div>
       <div class="hero-fig">${DRAWINGS.coat}</div>
     </section>
-    <div class="rule wrap ui"><span>${esc(t.updated)} ${esc(formatDate((issue?.updatedAt || calendar.updatedAt).slice(0, 10), lang))}</span><span>${issue?.stories?.length || 0} ${esc(t.stories)}</span></div>
+    <div class="rule wrap ui"><span>${agoTime(lang, fetchedAt)}</span><span>${feed.length} ${esc(t.stories)}</span></div>
     ${banner(issue, calendar, lang)}
     <section class="wrap">
       <div class="section-h"><h2>${esc(t.stories)}</h2><a href="${esc(ctx.base)}/${lang}/issues/${issue?.id || ""}/">${esc(t.back)}</a></div>
-      ${issue?.stories?.length ? storyGrid(lang, lead, rest, ctx.base) : `<p class="summary">${esc(t.noIssue)}</p>`}
+      ${feed.length ? storyGrid(lang, lead, rest, ctx.base) : `<p class="summary">${esc(t.noIssue)}</p>`}
+      ${moreControl(ctx.base, lang, "feed", feedAll.length)}
     </section>
     <section class="wrap">
       <div class="section-h"><div><h2>${esc(t.diary)}</h2><p>${esc(t.diaryDek)}</p></div><a href="${esc(ctx.base)}/${lang}/calendar/">${esc(t.allDates)}</a></div>
@@ -209,7 +209,7 @@ export function homePage(ctx) {
     description: t.dek,
     main,
     previews: [
-      ...(issue?.stories || []).map((story) => storyPreview(lang, story, issueHref)),
+      ...feed.map((story) => storyPreview(lang, story, issueHref)),
       ...shownEvents.map((event) => eventPreview(lang, event, calendarHref)),
     ],
   })
@@ -228,6 +228,20 @@ function storyGrid(lang, lead, rest) {
     ${storyCard(lang, lead, true)}
     <div class="side">${rest.map((s) => storyCard(lang, s, false)).join("") || ""}</div>
   </div>`
+}
+
+function moreControl(base, lang, kind, total) {
+  const pages = Math.ceil(total / 50)
+  if (pages < 2) return ""
+  return `<div data-extra></div><p><button type="button" data-load-more data-src="${esc(base)}/data/${kind}/${lang}/{page}.json" data-next="2" data-last="${pages}">${esc(chrome(lang, "more"))}</button></p>`
+}
+
+function agoTime(lang, iso) {
+  const pack = AGO
+  const just = pack.just[lang] || pack.just.en
+  const one = pack.one[lang] || pack.one.en
+  const many = pack.many[lang] || pack.many.en
+  return `<time class="ago" datetime="${esc(iso)}" data-fetched-at="${esc(iso)}" data-just="${esc(just)}" data-one="${esc(one)}" data-many="${esc(many)}">${esc(just)}</time>`
 }
 
 function previewHref(id) {
@@ -348,7 +362,8 @@ export function calendarPage(ctx) {
   const { lang, calendar, base } = ctx
   const t = ui(lang)
   const groups = new Map()
-  for (const event of calendar.events) {
+  const visibleEvents = calendar.events.slice(0, 50)
+  for (const event of visibleEvents) {
     const key = event.start.slice(0, 7)
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(event)
@@ -371,10 +386,11 @@ export function calendarPage(ctx) {
     <p class="kicker">${esc(t.navCalendar)}</p>
     <h1 style="font-size:clamp(3.4rem,8vw,6rem);line-height:.88;letter-spacing:-.04em;font-weight:560;margin:8px 0">${esc(t.diary)}</h1>
     <p class="dek">${esc(t.diaryDek)}</p>
-    <p class="ui">${esc(t.updated)} ${esc(formatDate(calendar.updatedAt.slice(0, 10), lang))}</p>
+    <p class="ui">${agoTime(lang, calendar.fetched_at || calendar.updatedAt)}</p>
     ${banner({ partial: calendar.partial, updatedAt: calendar.updatedAt, notice: calendar.notice }, calendar, lang)}
     ${filters}
     <div class="months">${months || `<p>${esc(t.empty)}</p>`}</div>
+    ${moreControl(base, lang, "calendar", calendar.events.length)}
     <div class="section-h"><h2>${esc(t.sourcesUsed)}</h2></div>
     <ul class="source-list">${calendar.sources.map((s) => `<li><a href="${esc(s.url)}">${esc(s.name)}</a><span class="${s.ok ? "" : "bad"}">${s.ok ? esc(String(s.eventCount)) : esc(s.error || t.stale)}</span></li>`).join("")}</ul>
   </section>`
@@ -417,7 +433,7 @@ export function llmsTxt({ origin, base }) {
   const lines = [
     "# Buyer Weekly",
     "",
-    "> A weekly folio of independent designer labels, trade fairs, and showroom dates. Published by XU SIYIN for Incidental AI.",
+    "> A weekly folio of independent designer labels, trade fairs, and showroom dates. Published by Incidental AI.",
     "",
     "Buyer Weekly is a static magazine. It does not sell anything. Stories and dates link to the public page they were taken from, with the day they were fetched. Summaries are written for this folio.",
     "",
@@ -432,7 +448,8 @@ export function llmsTxt({ origin, base }) {
     "- /{lang}/issues/{id}/ one weekly issue",
     "- /{lang}/colophon/ how the folio is made",
     "- /feed.xml RSS",
-    "- /data/calendar.json machine-readable dates",
+    "- /data/feed/{lang}/index.json and /data/feed/{lang}/{page}.json paged notes, 50 items a page",
+    "- /data/calendar/{lang}/index.json and /data/calendar/{lang}/{page}.json paged dates",
     "",
     "## Scout",
     "",

@@ -1,4 +1,42 @@
 (function () {
+  function ievt(name, props) {
+    if (window.ievt) window.ievt(name, props || {})
+  }
+  ievt("pageview")
+  var depths = { 25: 0, 50: 0, 75: 0, 100: 0 }
+  function markDepth() {
+    var doc = document.documentElement
+    var max = doc.scrollHeight - window.innerHeight
+    var pct = max <= 0 ? 100 : Math.round((window.scrollY / max) * 100)
+    ;[25, 50, 75, 100].forEach(function (n) {
+      if (!depths[n] && pct >= n) {
+        depths[n] = 1
+        ievt("scroll_depth", { pct: n })
+      }
+    })
+  }
+  markDepth()
+  window.addEventListener("scroll", markDepth, { passive: true })
+  document.querySelectorAll("[data-fetched-at]").forEach(function (node) {
+    function paint() {
+      var then = Date.parse(node.getAttribute("data-fetched-at"))
+      if (!then) return
+      var mins = Math.max(0, Math.floor((Date.now() - then) / 60000))
+      node.textContent = mins < 1 ? node.getAttribute("data-just") : mins === 1 ? node.getAttribute("data-one") : String(node.getAttribute("data-many") || "").replace("{n}", String(mins))
+    }
+    paint()
+    setInterval(paint, 60000)
+  })
+  document.addEventListener("click", function (ev) {
+    var lang = ev.target.closest && ev.target.closest("a[hreflang]")
+    if (lang) ievt("lang_switch", { lang: lang.getAttribute("hreflang") })
+    var link = ev.target.closest && ev.target.closest("a[href]")
+    if (!link) return
+    var url
+    try { url = new URL(link.href, location.href) } catch (e) { return }
+    if (/^https?:$/.test(url.protocol) && url.hostname !== location.hostname) ievt("outbound_click", { host: url.hostname, path: url.pathname.slice(0, 80) })
+  })
+
   var form = document.querySelector("[data-subscribe]")
   if (form) {
     var started = Date.now()
@@ -8,15 +46,19 @@
       if (form._busy) return
       var email = form.email.value.trim()
       var t = form.dataset
-      msg.hidden = false
+      function show(state, text) {
+        msg.hidden = false
+        msg.dataset.state = state
+        msg.textContent = text
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        msg.textContent = t.errEmail
+        show("err", t.errEmail)
         return
       }
       form._busy = 1
       var btn = form.querySelector("button")
       btn.disabled = true
-      msg.textContent = t.sending
+      show("ok", t.sending)
       var wait = Math.max(0, 1700 - (Date.now() - started))
       setTimeout(function () {
         fetch(t.endpoint, {
@@ -35,22 +77,18 @@
             return r.json().catch(function () { return {} }).then(function (j) { return { ok: r.ok, status: r.status, j: j } })
           })
           .then(function (x) {
-            if (x.ok && x.j && x.j.ok && x.j.status !== "ignored") {
-              msg.textContent = x.j.status === "already" ? t.already : t.ok
-              form.querySelector(".fields").hidden = true
-              return
-            }
-            if (x.j && (x.j.err === "site" || x.j.status === "ignored")) {
-              msg.textContent = t.fallback
+            if (x.ok && x.j && x.j.ok) {
+              show("ok", x.j.status === "already" ? t.already : t.ok)
+              if (x.j.status !== "ignored") form.querySelector(".fields").hidden = true
               return
             }
             if (x.j && (x.j.err === "rate_limited" || x.j.err === "too_fast")) {
-              msg.textContent = t.rate
+              show("err", t.rate)
               return
             }
-            msg.textContent = x.status >= 500 ? t.net : t.errEmail
+            show("err", x.status >= 500 ? t.net : t.errEmail)
           })
-          .catch(function () { msg.textContent = t.net })
+          .catch(function () { show("err", t.net) })
           .then(function () { form._busy = 0; btn.disabled = false })
       }, wait)
     })
@@ -62,6 +100,7 @@
       btn.addEventListener("click", function () {
         var kind = btn.getAttribute("data-kind")
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false") })
+        ievt("filter", { kind: kind, label: btn.textContent.trim() })
         document.querySelectorAll("[data-event]").forEach(function (row) {
           var show = kind === "all" || row.getAttribute("data-event") === kind
           row.hidden = !show
@@ -155,6 +194,7 @@
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return
     ev.preventDefault()
     lastFocus = card
+    ievt("card_click", { to: card.getAttribute("href") || "" })
     openPreview(card.getAttribute("data-preview"), false)
   })
 
@@ -200,4 +240,39 @@
 
   var initial = new URL(location.href).searchParams.get("preview")
   if (initial && index[initial]) openPreview(initial, true)
+
+  document.querySelectorAll("[data-load-more]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var n = Number(btn.getAttribute("data-next") || "2")
+      var last = Number(btn.getAttribute("data-last") || "1")
+      var src = btn.getAttribute("data-src").replace("{page}", String(n))
+      btn.disabled = true
+      fetch(src).then(function (r) { return r.json() }).then(function (page) {
+        var extra = btn.parentElement.querySelector("[data-extra]") || btn.parentElement
+        ;(page.items || []).forEach(function (item) {
+          index[item.id] = item
+          var a = document.createElement("a")
+          a.className = "card"
+          a.setAttribute("data-preview", item.id)
+          a.href = "?preview=" + encodeURIComponent(item.id)
+          var k = document.createElement("p")
+          k.className = "kicker k"
+          k.textContent = item.kicker || ""
+          var h = document.createElement("h3")
+          h.textContent = item.title || ""
+          var s = document.createElement("p")
+          s.className = "summary"
+          s.textContent = item.summary || ""
+          a.appendChild(k)
+          a.appendChild(h)
+          a.appendChild(s)
+          extra.appendChild(a)
+        })
+        var next = n + 1
+        btn.setAttribute("data-next", String(next))
+        btn.disabled = false
+        if (next > last) btn.hidden = true
+      }).catch(function () { btn.disabled = false })
+    })
+  })
 })()

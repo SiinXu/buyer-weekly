@@ -76,13 +76,16 @@ button, input, select { font: inherit; color: inherit; accent-color: var(--blood
 .skip {
   position: absolute;
   left: 12px;
-  top: -40px;
+  top: 12px;
+  transform: translateY(-160%);
   background: var(--ink);
   color: var(--paper);
   padding: 8px 12px;
   z-index: 5;
 }
-.skip:focus { top: 12px; }
+.skip:focus {
+  transform: none;
+}
 
 .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
 .ui, .kicker, .nav a, .lang summary, .meta, .ticket .when, button, .filter a, .label, .close {
@@ -139,7 +142,14 @@ html[lang="ko"] .ui, html[lang="ko"] .kicker, html[lang="ko"] .nav a, html[lang=
 .lang li a { display: block; padding: 7px 14px; text-decoration: none; letter-spacing: 0.04em; text-transform: none; font-size: 0.95rem; font-family: Fraunces, "Noto Serif SC", "Noto Serif TC", serif; }
 .lang li a[aria-current="true"] { color: var(--blood); }
 
-.hero { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; align-items: end; padding: 34px 0 10px; }
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding: 18px 0 2px;
+}
 .hero h1 {
   margin: 0;
   font-weight: 560;
@@ -149,12 +159,12 @@ html[lang="ko"] .ui, html[lang="ko"] .kicker, html[lang="ko"] .nav a, html[lang=
 }
 .hero h1 em { font-style: italic; font-weight: 520; color: var(--blood); }
 .dek { max-width: 38rem; font-size: 1.35rem; line-height: 1.35; margin: 18px 0 0; }
-.hero-fig { justify-self: end; color: var(--ink); }
-.hero-fig svg { width: min(280px, 100%); height: auto; display: block; }
-.rule { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; margin: 18px 0 0; }
+.hero-fig { justify-self: start; align-self: center; color: var(--ink); }
+.hero-fig svg { width: clamp(132px, 16vw, 188px); height: auto; display: block; }
+.rule { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; margin-top: 18px; }
 
 .notice {
-  margin: 18px 0 0;
+  margin-top: 18px;
   padding: 12px 14px;
   border: 1px dashed var(--clay);
   background: rgba(162, 75, 50, 0.08);
@@ -233,7 +243,7 @@ html[lang="ko"] .ui, html[lang="ko"] .kicker, html[lang="ko"] .nav a, html[lang=
   gap: 32px;
   align-items: end;
 }
-.letter { margin: 64px 0; padding-top: 28px; border-top: 1px solid var(--ink); }
+.letter { margin-top: 64px; margin-bottom: 64px; padding-top: 28px; border-top: 1px solid var(--ink); }
 .letter h2, .scout h2 { margin: 8px 0; font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 560; letter-spacing: -0.03em; }
 form { display: flex; flex-direction: column; gap: 8px; align-items: stretch; position: relative; }
 input[type="email"] {
@@ -258,7 +268,9 @@ button {
 button:hover { background: #5e221f; }
 button:disabled { opacity: 0.6; }
 .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
-.msg { min-height: 1.4em; margin: 10px 0 0; color: var(--blood); }
+.msg { min-height: 1.4em; margin: 10px 0 0; }
+.msg[data-state="ok"] { color: var(--ink); }
+.msg[data-state="err"] { color: var(--blood); }
 
 .scout { margin: 0; background: var(--olive); color: #f3ecdf; padding: 42px 0; }
 .scout .wrap { display: contents; }
@@ -355,7 +367,7 @@ button:disabled { opacity: 0.6; }
   .top { align-items: flex-start; flex-direction: column; }
   .nav { justify-content: flex-start; width: 100%; flex-wrap: wrap; }
   .hero, .stories, .letter, .scout-inner, .sources { grid-template-columns: 1fr; }
-  .hero-fig { justify-self: start; }
+  .hero-fig svg { width: min(156px, 42vw); }
   .lead { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); }
   .side a { padding-left: 0; }
   .tickets { grid-template-columns: 1fr; }

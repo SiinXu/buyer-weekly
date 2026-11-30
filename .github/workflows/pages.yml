@@ -5,7 +5,7 @@ on:
     branches: [main, leetcode]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Weekly issue", "Daily calendar"]
+    workflows: ["Weekly issue"]
     types: [completed]
 
 permissions:
@@ -32,6 +32,7 @@ jobs:
         env:
           BASE_PATH: ""
           SITE_ORIGIN: https://buyer.incidental.site
+          SUBSCRIBE_SITE: buyer
       - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:

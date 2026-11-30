@@ -1,8 +1,8 @@
 # Buyer Weekly
 
-买手周报。A static folio of independent designer labels, trade fairs, and showroom dates, published by XU SIYIN for Incidental AI.
+买手周报。A static folio of independent designer labels, trade fairs, and showroom dates, published by Incidental AI.
 
-The public preview is [https://siinxu.github.io/buyer-weekly/](https://siinxu.github.io/buyer-weekly/). A future subdomain can serve the same build from the site root. This repository does not bind a custom domain.
+The site is [https://buyer.incidental.site/](https://buyer.incidental.site/). The build uses an empty base path and writes `CNAME` into the Pages artifact.
 
 ## Pages
 
@@ -17,13 +17,16 @@ Ten languages, the same set as [skills.incidental.site](https://skills.incidenta
 
 ## Data
 
-`npm run pipeline` fetches public pages, checks `robots.txt` first, and writes JSON under `data/`. Every card keeps the source URL and the time it was fetched. Summaries are generated for this folio from those facts. They are not copies of the articles. If a source fails, and an older snapshot exists, that snapshot is kept and the page says so.
+`npm run pipeline` fetches public pages, checks `robots.txt` first, and writes JSON under `data/`. It is plain RSS and HTML parsing. It does not call a language model or any AI API, and it does not need an AI key. Every card keeps the source URL and the time it was fetched. Summaries are generated for this folio from those facts. They are not copies of the articles. If a source fails, and an older snapshot exists, that snapshot is kept, the error is logged, and the page is not emptied.
 
-- Weekly issue: Mondays 06:15 UTC (`.github/workflows/weekly-issue.yml`)
-- Calendar refresh: daily 05:20 UTC (`.github/workflows/daily-calendar.yml`)
-- Pages deploy: push to `main` (also `leetcode` if that branch exists), and after either data workflow succeeds (`.github/workflows/pages.yml`)
+`data/latest.json` and `data/calendar.json` each carry `fetched_at`. The pages turn that into “updated N minutes ago” in the browser, and refresh the phrase every minute.
 
-A push made with the default `GITHUB_TOKEN` does not start another `push` workflow. The Pages workflow also listens to `workflow_run`, so a data commit still rebuilds the site.
+- Latest notes and calendar: every hour at minute 17 (`.github/workflows/hourly-refresh.yml`, `17 * * * *`). This job also rebuilds and redeploys Pages. Its concurrency group is `buyer-weekly-hourly`.
+- Weekly issue: Mondays 06:15 UTC (`.github/workflows/weekly-issue.yml`, `15 6 * * 1`). Its concurrency group is `buyer-weekly-weekly`, so it does not queue behind the hourly job.
+- Keepalive: 09:00 UTC on the 1st of each month (`.github/workflows/keepalive.yml`, `0 9 1 * *`). It writes a timestamp commit with `contents: write`, so GitHub does not disable the crons after 60 quiet days.
+- Pages deploy on push to `main`: `.github/workflows/pages.yml`
+
+A push made with the default `GITHUB_TOKEN` does not start another `push` workflow. The hourly job deploys Pages itself.
 
 ## Build
 
@@ -34,8 +37,23 @@ npm run build      # writes dist/
 npm test
 ```
 
-`BASE_PATH` defaults to `/buyer-weekly`. Set `BASE_PATH=` (empty) and `SITE_ORIGIN=https://buyer.example` when the site is served from a subdomain root. `SUBSCRIBE_ENDPOINT` defaults to `https://stats.incidental.site/api/subscribe` and `SUBSCRIBE_SITE` defaults to `buyer-weekly`.
+`BASE_PATH` defaults to empty. `SITE_ORIGIN` defaults to `https://buyer.incidental.site`. `SUBSCRIBE_SITE` defaults to `buyer`.
 
 ## Subscribe
 
-The form posts to the same endpoint documented by `https://stats.incidental.site/subscribe.js`: `POST /api/subscribe` with `email`, `site`, `lang`, `source`, `t`, and `hp`. `mail-api.incidental.site` answers `/api/*` with `Invalid address credential` and is not a public subscribe API. As of the first issue, `site: "buyer-weekly"` is not on the allowlist (`err: "site"`). The form says so and does not pretend the address was stored. `events.js` is left as a comment until this host is allowlisted.
+```http
+POST https://stats.incidental.site/api/subscribe
+Content-Type: application/json
+Origin: https://buyer.incidental.site
+
+{
+  "email": "reader@example.com",
+  "site": "buyer",
+  "lang": "zh-CN",
+  "source": "/zh-CN/",
+  "t": 1764470000000,
+  "hp": ""
+}
+```
+
+`t` is `Date.now()` from when the form was drawn. The browser waits until at least 1700ms after `t` before sending. `hp` stays empty. A new address returns `{ "ok": true }`. An address already on the list returns `{ "ok": true, "status": "already" }`. A bad address returns `{ "ok": false, "err": "email" }`. Too many tries return `rate_limited` or `too_fast`. The page shows those states. It does not say the address was left unsaved.

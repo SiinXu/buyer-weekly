@@ -1,3 +1,4 @@
+// Plain RSS and HTML parsing. No LLM and no AI API.
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -163,7 +164,7 @@ export async function refreshCalendar(nowIso) {
     let error = loaded.error
     if (ok) {
       try {
-        parsed = limitHorizon(source.parse(loaded.text, today, meta), today).map((e) => ({ ...e, fetchedAt }))
+        parsed = limitHorizon(source.parse(loaded.text, today, meta), today).map((e) => ({ ...e, fetchedAt, fetched_at: fetchedAt }))
       } catch {
         ok = false
         error = "parser failed"
@@ -176,6 +177,7 @@ export async function refreshCalendar(nowIso) {
     }
     if (!ok) {
       partial = true
+      console.error(`[fetch] ${source.id}: ${error}`)
       const kept = previousEvents(prev, source.id)
       events.push(...kept)
       sources.push({
@@ -203,7 +205,12 @@ export async function refreshCalendar(nowIso) {
     }
   }
   events.sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name))
+  if (!events.length && prev?.events?.length) {
+    console.error("[fetch] calendar produced no events; keeping the previous snapshot")
+    return prev
+  }
   const calendar = {
+    fetched_at: fetchedAt,
     updatedAt: fetchedAt,
     partial,
     notice: partial ? "One or more sources did not refresh. Those dates are the last good snapshot." : null,
@@ -260,6 +267,7 @@ export async function refreshIssue(nowIso, calendar) {
     }
     if (!ok) {
       partial = true
+      console.error(`[fetch] ${source.id}: ${error}`)
       const kept = (prevIssue?.stories || []).filter((s) => s.sourceId === source.id)
       stories.push(...kept)
       sources.push({
@@ -300,6 +308,7 @@ export async function refreshIssue(nowIso, calendar) {
       sourceUrl: event.sourceUrl,
       publishedAt: event.start,
       fetchedAt: event.fetchedAt,
+      fetched_at: event.fetched_at || event.fetchedAt,
       who: event.sourceName,
       partner: "",
       topicKey: "nyfw-applications",
@@ -320,11 +329,16 @@ export async function refreshIssue(nowIso, calendar) {
     sourceUrl: e.sourceUrl,
     fetchedAt: e.fetchedAt,
   }))
+  if (!unique.length && prevIssue?.stories?.length) {
+    console.error("[fetch] issue produced no stories; keeping the previous issue")
+    return prevIssue
+  }
   const issue = {
     id,
     year,
     week,
     titleDate: today,
+    fetched_at: nowIso,
     updatedAt: nowIso,
     partial: partial || Boolean(calendar?.partial),
     notice: partial ? "One or more news sources did not refresh. Those items are the last good snapshot." : null,
@@ -348,22 +362,88 @@ export async function refreshIssue(nowIso, calendar) {
   return issue
 }
 
+export async function refreshLatest(nowIso, calendar) {
+  const today = nowIso.slice(0, 10)
+  const prev = readJson(path.join(dataDir, "latest.json"))
+  const sources = []
+  const stories = []
+  let partial = false
+  for (const source of storySources) {
+    const loaded = await loadSource(source)
+    const ctx = { sourceId: source.id, sourceName: source.name, sourceUrl: source.url, fetchedAt: nowIso, today }
+    let parsed = []
+    let ok = loaded.ok
+    let error = loaded.error
+    if (ok) {
+      try {
+        parsed = source.parse(loaded.text, ctx).map((story) => ({ ...story, fetched_at: story.fetchedAt }))
+      } catch {
+        ok = false
+        error = "parser failed"
+      }
+    }
+    if (!ok) {
+      partial = true
+      console.error(`[fetch] ${source.id}: ${error}`)
+      const kept = (prev?.stories || []).filter((story) => story.sourceId === source.id)
+      stories.push(...kept)
+      sources.push({
+        id: source.id, name: source.name, url: source.url, ok: false,
+        fetchedAt: kept[0]?.fetchedAt || prev?.fetched_at || null,
+        error, storyCount: kept.length, keptPrevious: kept.length > 0,
+      })
+    } else {
+      stories.push(...parsed)
+      sources.push({
+        id: source.id, name: source.name, url: source.url, ok: true,
+        fetchedAt: nowIso, error: null, storyCount: parsed.length, keptPrevious: false,
+      })
+    }
+  }
+  const unique = dedupeStories(stories).sort((a, b) => (b.publishedAt || "").localeCompare(a.publishedAt || "")).slice(0, 12)
+  if (!unique.length && prev?.stories?.length) {
+    console.error("[fetch] latest feed produced no stories; keeping the previous feed")
+    return prev
+  }
+  const latest = {
+    fetched_at: nowIso,
+    updatedAt: nowIso,
+    partial,
+    notice: partial ? "One or more news sources did not refresh. Those items are the last good snapshot." : null,
+    sources,
+    stories: unique,
+  }
+  writeJson(path.join(dataDir, "latest.json"), latest)
+  return latest
+}
+
 const args = new Set(process.argv.slice(2))
 const nowIso = new Date().toISOString()
-const doCalendar = args.has("--calendar") || args.size === 0 || (!args.has("--issue") && !args.has("--calendar"))
-const doIssue = args.has("--issue") || args.size === 0 || (!args.has("--issue") && !args.has("--calendar"))
+const hourly = args.has("--hourly")
+const named = args.has("--calendar") || args.has("--issue") || args.has("--latest") || hourly
+const doCalendar = hourly || args.has("--calendar") || !named
+const doLatest = hourly || args.has("--latest") || !named
+const doIssue = !hourly && (args.has("--issue") || !named)
 
-if (doCalendar || doIssue) {
+if (doCalendar || doIssue || doLatest) {
   const calendar = doCalendar ? await refreshCalendar(nowIso) : readJson(path.join(dataDir, "calendar.json"))
   if (doIssue) await refreshIssue(nowIso, calendar || { events: [], partial: true })
+  const latest = doLatest ? await refreshLatest(nowIso) : readJson(path.join(dataDir, "latest.json"))
   const cal = readJson(path.join(dataDir, "calendar.json"))
   const index = readJson(path.join(issuesDir, "index.json"))
+  const sourceErrors = [...(cal?.sources || []), ...(latest?.sources || [])].filter((s) => s && !s.ok).map((s) => ({ id: s.id, error: s.error }))
+  for (const item of sourceErrors) console.error(`[fetch] kept previous data for ${item.id}: ${item.error}`)
+  if (!cal?.events?.length || !latest?.stories?.length) {
+    console.error("[fetch] refusing an empty snapshot")
+    process.exitCode = 1
+  }
   console.log(JSON.stringify({
-    updatedAt: nowIso,
+    fetched_at: nowIso,
     events: cal?.events?.length || 0,
+    latest: latest?.stories?.length || 0,
     partialCalendar: Boolean(cal?.partial),
+    partialLatest: Boolean(latest?.partial),
     issue: index?.issues?.[0]?.id || null,
-    stories: index?.issues?.[0]?.storyCount || 0,
-    sourceErrors: (cal?.sources || []).filter((s) => !s.ok).map((s) => ({ id: s.id, error: s.error })),
+    sourceErrors,
   }, null, 2))
 }

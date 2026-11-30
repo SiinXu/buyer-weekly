@@ -350,7 +350,7 @@ const UI = {
   en: {
     mast: "Buyer Weekly",
     dek: "A weekly folio of independent designer labels, trade fairs, and showroom dates.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Issue",
     navCalendar: "Calendar",
     navArchive: "Archive",
@@ -386,10 +386,10 @@ const UI = {
     noIssue: "The first issue is not on the desk yet.",
     colophonTitle: "How this folio is made",
     colophon: [
-      "Buyer Weekly is published by XU SIYIN for Incidental AI. It is a buying diary, not a shop. There is no payment and no affiliate link.",
+      "Buyer Weekly is published by Incidental AI. It is a buying diary, not a shop. There is no payment and no affiliate link.",
       "Dates and stories are fetched from official fair and fashion-week pages, public trade-media feeds, and brand journals. Each card links to the page it came from and shows the day it was fetched.",
       "Summaries are written for this folio. They are not the original articles. If a source does not answer, the last good snapshot stays and the page says so.",
-      "The letter uses the Incidental subscribe endpoint. If this site id is not allowed yet, the form says so and does not pretend the address was saved.",
+      "The letter uses the Incidental subscribe endpoint. A valid address is confirmed on the page. If the request fails, the form says so.",
     ],
     issueWord: "Issue",
     stories: "Notes",
@@ -402,7 +402,7 @@ const UI = {
   "zh-CN": {
     mast: "买手周报",
     dek: "独立设计师品牌、商贸展会与订货档期的一周手记。",
-    kicker: "偶然 AI · 徐思尹",
+    kicker: "偶然 AI",
     navIssue: "本期",
     navCalendar: "日历",
     navArchive: "往期",
@@ -438,10 +438,10 @@ const UI = {
     noIssue: "创刊号还没有放上桌面。",
     colophonTitle: "这份手记如何做成",
     colophon: [
-      "买手周报由徐思尹为偶然 AI 出版。它是买手日记，不是商店。没有付款，也没有联盟链接。",
+      "买手周报由偶然 AI 出版。它是买手日记，不是商店。没有付款，也没有联盟链接。",
       "日期与短讯来自展会和时装周的官方页面、公开的行业媒体源，以及品牌日志。每张卡片都链向原页面，并写明抓取的那一天。",
       "摘要是为本刊写的，不是原文。如果某个来源没有回应，就保留上一次成功的快照，并在页面上说明。",
-      "来信使用偶然的订阅接口。如果这个站点编号还没被允许，表单会直接说明，不会假装地址已经保存。",
+      "来信使用偶然的订阅接口。地址有效时，页面会确认。如果请求失败，表单会直接说明。",
     ],
     issueWord: "第",
     stories: "短讯",
@@ -454,7 +454,7 @@ const UI = {
   "zh-TW": {
     mast: "買手週報",
     dek: "獨立設計師品牌、商貿展會與訂貨檔期的一週手記。",
-    kicker: "偶然 AI · 徐思尹",
+    kicker: "偶然 AI",
     navIssue: "本期",
     navCalendar: "日曆",
     navArchive: "往期",
@@ -490,10 +490,10 @@ const UI = {
     noIssue: "創刊號還沒有放上桌面。",
     colophonTitle: "這份手記如何做成",
     colophon: [
-      "買手週報由徐思尹為偶然 AI 出版。它是買手日記，不是商店。沒有付款，也沒有聯盟連結。",
+      "買手週報由偶然 AI 出版。它是買手日記，不是商店。沒有付款，也沒有聯盟連結。",
       "日期與短訊來自展會和時裝週的官方頁面、公開的行業媒體源，以及品牌日誌。每張卡片都連向原頁面，並寫明抓取的那一天。",
       "摘要是為本刊寫的，不是原文。如果某個來源沒有回應，就保留上一次成功的快照，並在頁面上說明。",
-      "來信使用偶然的訂閱接口。如果這個站點編號還沒被允許，表單會直接說明，不會假裝地址已經保存。",
+      "來信使用偶然的訂閱接口。地址有效時，頁面會確認。如果請求失敗，表單會直接說明。",
     ],
     issueWord: "第",
     stories: "短訊",
@@ -506,7 +506,7 @@ const UI = {
   ja: {
     mast: "Buyer Weekly",
     dek: "どくりつしたデザイナーズレーベルと、てんじかい、ショールームのひづけを、いっしゅうかんごとにまとめるフォリオ。",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "イシュー",
     navCalendar: "カレンダー",
     navArchive: "アーカイブ",
@@ -542,10 +542,10 @@ const UI = {
     noIssue: "さいしょのイシューはまだつくえのうえにない。",
     colophonTitle: "このフォリオのつくりかた",
     colophon: [
-      "Buyer Weekly は XU SIYIN が Incidental AI のためにつくる。かうためのにっきで、みせではない。しはらいもなく、アフィリエイトリンクもない。",
+      "Buyer Weekly は Incidental AI がつくる。かうためのにっきで、みせではない。しはらいもなく、アフィリエイトリンクもない。",
       "ひづけとノートは、こうしきのフェアとファッションウィークのページ、こうかいのトレードメディア、ブランドのジャーナルからとる。どのカードも、もとのページへリンクし、しゅとくしたひをしめす。",
       "ようやくはこのフォリオのためにかいたもので、げんぶんではない。ソースがこたえないときは、まえのよいスナップショットをのこし、ページにそのむねをかく。",
-      "てがみは Incidental のとうろくエンドポイントをつかう。このサイト ID がまだゆるされていないときは、フォームがそうつげ、アドレスがほぞんされたふりはしない。",
+      "てがみは Incidental のとうろくエンドポイントをつかう。アドレスがただしければページがかくにんする。しっぱいしたときはフォームがそうつげる。",
     ],
     issueWord: "Issue",
     stories: "ノート",
@@ -558,7 +558,7 @@ const UI = {
   ko: {
     mast: "Buyer Weekly",
     dek: "독립 디자이너 레이블, 트레이드 페어, 쇼룸 날짜를 한 주 단위로 모은 폴리오.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "이번 호",
     navCalendar: "캘린더",
     navArchive: "아카이브",
@@ -594,10 +594,10 @@ const UI = {
     noIssue: "첫 호가 아직 책상 위에 없다.",
     colophonTitle: "이 폴리오를 만드는 방식",
     colophon: [
-      "Buyer Weekly 는 XU SIYIN 이 Incidental AI 를 위해 낸다. 바이어의 일기지 상점이 아니다. 결제와 제휴 링크는 없다.",
+      "Buyer Weekly 는 Incidental AI 가 낸다. 바이어의 일기지 상점이 아니다. 결제와 제휴 링크는 없다.",
       "날짜와 노트는 공식 페어와 패션 위크 페이지, 공개된 업계 매체, 브랜드 저널에서 가져온다. 카드마다 원문 링크와 가져온 날이 있다.",
       "요약은 이 폴리오를 위해 쓴 것이다. 원문이 아니다. 출처가 응답하지 않으면 마지막 성공 스냅샷을 남기고 페이지에 알린다.",
-      "편지는 Incidental 구독 엔드포인트를 쓴다. 이 사이트 아이디가 아직 허용되지 않으면 양식이 그대로 말하고, 주소가 저장된 척하지 않는다.",
+      "편지는 Incidental 구독 엔드포인트를 쓴다. 주소가 맞으면 페이지가 확인해 준다. 요청이 실패하면 양식이 알려 준다.",
     ],
     issueWord: "호",
     stories: "노트",
@@ -610,7 +610,7 @@ const UI = {
   ms: {
     mast: "Buyer Weekly",
     dek: "Folio mingguan untuk label pereka bebas, pameran dagang, dan tarikh bilik pameran.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Isu",
     navCalendar: "Kalendar",
     navArchive: "Arkib",
@@ -646,10 +646,10 @@ const UI = {
     noIssue: "Isu pertama belum di atas meja.",
     colophonTitle: "Cara folio ini dibuat",
     colophon: [
-      "Buyer Weekly diterbitkan oleh XU SIYIN untuk Incidental AI. Ia diari pembelian, bukan kedai. Tiada bayaran dan tiada pautan afiliasi.",
+      "Buyer Weekly diterbitkan oleh Incidental AI. Ia diari pembelian, bukan kedai. Tiada bayaran dan tiada pautan afiliasi.",
       "Tarikh dan nota diambil dari halaman rasmi pameran dan minggu fesyen, suapan media perdagangan awam, dan jurnal jenama. Setiap kad memaut ke halaman asal dan menunjukkan hari ia diambil.",
       "Ringkasan ditulis untuk folio ini. Ia bukan artikel asal. Jika sumber tidak menjawab, gambar terakhir yang baik kekal dan halaman menyatakannya.",
-      "Surat menggunakan titik langganan Incidental. Jika id tapak ini belum dibenarkan, borang menyatakannya dan tidak berpura-pura alamat sudah disimpan.",
+      "Surat menggunakan titik langganan Incidental. Alamat yang sah disahkan pada halaman. Jika permintaan gagal, borang menyatakannya.",
     ],
     issueWord: "Isu",
     stories: "Nota",
@@ -662,7 +662,7 @@ const UI = {
   vi: {
     mast: "Buyer Weekly",
     dek: "Tập san tuần về thương hiệu thiết kế độc lập, hội chợ và lịch showroom.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Số này",
     navCalendar: "Lịch",
     navArchive: "Lưu trữ",
@@ -698,10 +698,10 @@ const UI = {
     noIssue: "Số đầu chưa được đặt lên bàn.",
     colophonTitle: "Tập san này được làm thế nào",
     colophon: [
-      "Buyer Weekly do XU SIYIN xuất bản cho Incidental AI. Đây là nhật ký mua hàng, không phải cửa hàng. Không thanh toán, không liên kết tiếp thị.",
+      "Buyer Weekly do Incidental AI xuất bản. Đây là nhật ký mua hàng, không phải cửa hàng. Không thanh toán, không liên kết tiếp thị.",
       "Ngày và ghi chép lấy từ trang chính thức của hội chợ và tuần lễ thời trang, nguồn truyền thông ngành công khai, và nhật ký thương hiệu. Mỗi thẻ nối tới trang gốc và ghi ngày lấy.",
       "Tóm tắt được viết cho tập san này, không phải bài gốc. Nếu một nguồn không trả lời, ảnh chụp tốt gần nhất được giữ và trang nói rõ.",
-      "Thư dùng điểm đăng ký của Incidental. Nếu mã trang này chưa được phép, biểu mẫu nói thẳng và không giả vờ địa chỉ đã được lưu.",
+      "Thư dùng điểm đăng ký của Incidental. Địa chỉ hợp lệ được xác nhận trên trang. Nếu yêu cầu thất bại, biểu mẫu nói rõ.",
     ],
     issueWord: "Số",
     stories: "Ghi chép",
@@ -714,7 +714,7 @@ const UI = {
   fr: {
     mast: "Buyer Weekly",
     dek: "Un folio hebdomadaire : labels de créateurs indépendants, salons et dates de showroom.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Numéro",
     navCalendar: "Calendrier",
     navArchive: "Archives",
@@ -750,10 +750,10 @@ const UI = {
     noIssue: "Le premier numéro n'est pas encore sur la table.",
     colophonTitle: "Comment ce folio est fait",
     colophon: [
-      "Buyer Weekly est publié par XU SIYIN pour Incidental AI. C'est un journal d'achat, pas une boutique. Aucun paiement, aucun lien d'affiliation.",
+      "Buyer Weekly est publié par Incidental AI. C'est un journal d'achat, pas une boutique. Aucun paiement, aucun lien d'affiliation.",
       "Les dates et les notes viennent des pages officielles des salons et des semaines de la mode, de flux publics de la presse professionnelle, et des journaux de marques. Chaque carte lie la page d'origine et indique le jour du relevé.",
       "Les résumés sont écrits pour ce folio. Ce ne sont pas les articles d'origine. Si une source ne répond pas, le dernier instantané valide reste et la page le dit.",
-      "La lettre utilise le point d'inscription d'Incidental. Si cet identifiant de site n'est pas encore autorisé, le formulaire le dit et ne fait pas semblant d'avoir enregistré l'adresse.",
+      "La lettre utilise le point d'inscription d'Incidental. Une adresse valide est confirmée sur la page. Si la demande échoue, le formulaire le dit.",
     ],
     issueWord: "Numéro",
     stories: "Notes",
@@ -766,7 +766,7 @@ const UI = {
   es: {
     mast: "Buyer Weekly",
     dek: "Un folio semanal de marcas de diseñadores independientes, ferias y fechas de showroom.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Número",
     navCalendar: "Calendario",
     navArchive: "Archivo",
@@ -802,10 +802,10 @@ const UI = {
     noIssue: "El primer número aún no está sobre la mesa.",
     colophonTitle: "Cómo se hace este folio",
     colophon: [
-      "Buyer Weekly lo publica XU SIYIN para Incidental AI. Es un diario de compra, no una tienda. No hay pago ni enlace de afiliación.",
+      "Buyer Weekly lo publica Incidental AI. Es un diario de compra, no una tienda. No hay pago ni enlace de afiliación.",
       "Las fechas y las notas salen de páginas oficiales de ferias y semanas de la moda, de fuentes públicas de prensa profesional y de diarios de marcas. Cada ficha enlaza la página de origen y muestra el día en que se obtuvo.",
       "Los resúmenes están escritos para este folio. No son los artículos originales. Si una fuente no responde, queda la última copia buena y la página lo dice.",
-      "La carta usa el punto de suscripción de Incidental. Si este id de sitio aún no está permitido, el formulario lo dice y no finge que la dirección quedó guardada.",
+      "La carta usa el punto de suscripción de Incidental. Una dirección válida se confirma en la página. Si la petición falla, el formulario lo dice.",
     ],
     issueWord: "Número",
     stories: "Notas",
@@ -818,7 +818,7 @@ const UI = {
   de: {
     mast: "Buyer Weekly",
     dek: "Ein wöchentliches Folio zu unabhängigen Designerlabels, Messen und Showroom-Terminen.",
-    kicker: "Incidental AI · XU SIYIN",
+    kicker: "Incidental AI",
     navIssue: "Ausgabe",
     navCalendar: "Kalender",
     navArchive: "Archiv",
@@ -854,10 +854,10 @@ const UI = {
     noIssue: "Die erste Ausgabe liegt noch nicht auf dem Tisch.",
     colophonTitle: "Wie dieses Folio entsteht",
     colophon: [
-      "Buyer Weekly gibt XU SIYIN für Incidental AI heraus. Es ist ein Einkaufstagebuch, kein Laden. Keine Zahlung, kein Affiliate-Link.",
+      "Buyer Weekly gibt Incidental AI heraus. Es ist ein Einkaufstagebuch, kein Laden. Keine Zahlung, kein Affiliate-Link.",
       "Termine und Notizen kommen von offiziellen Messe- und Modewochen-Seiten, öffentlichen Fachmedien und Markenjournalen. Jede Karte verlinkt die Ursprungsseite und nennt den Tag des Abrufs.",
       "Die Zusammenfassungen sind für dieses Folio geschrieben. Sie sind nicht die Originaltexte. Antwortet eine Quelle nicht, bleibt die letzte gute Aufnahme und die Seite sagt es.",
-      "Der Brief nutzt den Anmeldepunkt von Incidental. Ist diese Site-Kennung noch nicht erlaubt, sagt das Formular das und tut nicht so, als wäre die Adresse gespeichert.",
+      "Der Brief nutzt den Anmeldepunkt von Incidental. Eine gültige Adresse wird auf der Seite bestätigt. Schlägt die Anfrage fehl, sagt das Formular das.",
     ],
     issueWord: "Ausgabe",
     stories: "Notizen",
@@ -873,11 +873,51 @@ export function ui(lang) {
   return UI[lang] || UI.en
 }
 
+export const AGO = {
+  just: {
+    en: "Updated just now",
+    "zh-CN": "刚刚更新",
+    "zh-TW": "剛剛更新",
+    ja: "たったいまこうしん",
+    ko: "방금 갱신",
+    ms: "Baru dikemas kini",
+    vi: "Vừa cập nhật",
+    fr: "Mis à jour à l'instant",
+    es: "Actualizado ahora",
+    de: "Gerade aktualisiert",
+  },
+  one: {
+    en: "Updated 1 minute ago",
+    "zh-CN": "更新于 1 分钟前",
+    "zh-TW": "更新於 1 分鐘前",
+    ja: "1ぷんまえにこうしん",
+    ko: "1분 전 갱신",
+    ms: "Dikemas kini 1 minit lalu",
+    vi: "Cập nhật 1 phút trước",
+    fr: "Mis à jour il y a 1 minute",
+    es: "Actualizado hace 1 minuto",
+    de: "Vor 1 Minute aktualisiert",
+  },
+  many: {
+    en: "Updated {n} minutes ago",
+    "zh-CN": "更新于 {n} 分钟前",
+    "zh-TW": "更新於 {n} 分鐘前",
+    ja: "{n}ぷんまえにこうしん",
+    ko: "{n}분 전 갱신",
+    ms: "Dikemas kini {n} minit lalu",
+    vi: "Cập nhật {n} phút trước",
+    fr: "Mis à jour il y a {n} minutes",
+    es: "Actualizado hace {n} minutos",
+    de: "Vor {n} Minuten aktualisiert",
+  },
+}
+
 export const CHROME = {
   close: { en: "Close", "zh-CN": "关闭", "zh-TW": "關閉", ja: "とじる", ko: "닫기", ms: "Tutup", vi: "Đóng", fr: "Fermer", es: "Cerrar", de: "Schliessen" },
   original: { en: "Original", "zh-CN": "原始出处", "zh-TW": "原始出處", ja: "オリジナル", ko: "원문", ms: "Sumber asal", vi: "Nguồn gốc", fr: "Source d'origine", es: "Fuente original", de: "Originalquelle" },
   fullIssue: { en: "Full issue", "zh-CN": "完整一期", "zh-TW": "完整一期", ja: "このイシュー", ko: "이번 호 전체", ms: "Isu penuh", vi: "Trọn số", fr: "Le numéro", es: "El número", de: "Ganze Ausgabe" },
   fullCalendar: { en: "Full calendar", "zh-CN": "完整日历", "zh-TW": "完整日曆", ja: "カレンダーぜんたい", ko: "캘린더 전체", ms: "Kalendar penuh", vi: "Trọn lịch", fr: "Le calendrier", es: "El calendario", de: "Ganzer Kalender" },
+  more: { en: "More", "zh-CN": "更多", "zh-TW": "更多", ja: "つづき", ko: "더 보기", ms: "Lagi", vi: "Xem thêm", fr: "Suite", es: "Más", de: "Weiter" },
 }
 
 export function chrome(lang, key) {

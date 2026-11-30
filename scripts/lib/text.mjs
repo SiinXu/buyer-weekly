@@ -1,7 +1,7 @@
 export function decode(s) {
   return String(s || "")
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/&ndash;|&#8211;/g, "-")
     .replace(/&mdash;|&#8212;/g, "-")
@@ -227,7 +227,7 @@ function metaContent(text, name) {
   return decode((text.match(a) || text.match(b) || [])[1] || "")
 }
 
-const BOILER = /cookie|subscribe|newsletter|sign up|log in|javascript|all rights reserved|privacy policy|terms of use|click here|advertis|copyright|©/i
+const BOILER = /affiliate|commission|cookie|subscribe|newsletter|sign up|log in|javascript|all rights reserved|privacy policy|terms of use|click here|advertis|copyright|©/i
 
 export function splitSentences(text) {
   const clean = String(text || "").replace(/\s+/g, " ").replace(/\s*\[(?:…|\.\.\.)\]\s*$/, "").trim()
@@ -267,7 +267,7 @@ export function excerptFromMarkup(html) {
   const metaText = metaContent(text, "og:description") || metaContent(text, "description") || metaContent(text, "twitter:description")
   const scope = (text.match(/<article\b[\s\S]*?<\/article>/i) || text.match(/<main\b[\s\S]*?<\/main>/i) || [text])[0]
   const paras = []
-  for (const m of scope.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+  for (const m of scope.matchAll(/<p\b(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/p>/gi)) {
     const p = decode(m[1])
     if (p.length < 60 || BOILER.test(p)) continue
     paras.push(p)
@@ -280,7 +280,7 @@ export function excerptFromMarkup(html) {
     if (!piece || BOILER.test(piece) && piece.length < 120 || seen.has(key)) continue
     if (pieces.some((p) => p.includes(piece.slice(0, 60)) || piece.includes(p.slice(0, 60)))) continue
     seen.add(key)
-    pieces.push(piece)
+    pieces.push(/[.!?。！？…"”’)]$/.test(piece) ? piece : `${piece}.`)
   }
   return trimSentences(pieces.join(" "), 5, 760)
 }

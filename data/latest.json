@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-11-30T07:27:19.535Z",
-  "updatedAt": "2026-11-30T07:27:19.535Z",
+  "fetched_at": "2026-11-30T07:41:57.536Z",
+  "updatedAt": "2026-11-30T07:41:57.536Z",
   "partial": true,
   "notice": "One or more news sources did not refresh. Those items are the last good snapshot.",
   "sources": [
@@ -9,7 +9,7 @@
       "name": "WWD",
       "url": "https://wwd.com/fashion-news/feed/",
       "ok": true,
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "error": null,
       "storyCount": 5,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FashionUnited",
       "url": "https://fashionunited.com/sitemap.xml",
       "ok": true,
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "ssstein",
       "url": "https://ssstein.com/blogs/news.atom",
       "ok": true,
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "The Industry",
       "url": "https://www.theindustry.fashion/feed/",
       "ok": true,
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/rss.xml",
       "ok": true,
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -73,9 +73,9 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-28",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "Sandra Salibian",
-      "excerpt": "Italian fashion brand Blumarine, creative director David Koma are to part ways, with the designer presenting his last collections for pre-fall 2027, fall 2027 together. MILAN — David Koma is exiting Blumarine after a two-year tenure as its creative director, WWD has learned. To be presented jointly in January, the pre-fall 2027 and fall 2027 collections will be the Georgian-born designer ’s last at the brand. This will imply that Blumarine won’t stage a runway show during Milan Fashion Week in February.",
+      "excerpt": "Italian fashion brand Blumarine, creative director David Koma are to part ways, with the designer presenting his last collections for pre-fall 2027, fall 2027 together. MILAN — David Koma is exiting Blumarine after a two-year tenure as its creative director, WWD has learned. To be presented jointly in January, the pre-fall 2027 and fall 2027 collections will be the Georgian-born designer’s last at the brand. This will imply that Blumarine won’t stage a runway show during Milan Fashion Week in February.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2025/01/blumarine-fall-2025-preview-FM-014.jpg?crop=0px%2C275px%2C1600px%2C897px&resize=1000%2C563",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/fashion-news/designer-luxury/blumarine-david-koma-creative-director-designer-exit-brand-1239395298/",
@@ -83,8 +83,8 @@
       "partner": "David Koma",
       "topicKey": "collaboration-ended",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "wwd-ay-pre-fall-2027-london-alexander-mcqueen-review",
@@ -93,7 +93,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "Samantha Conti",
       "excerpt": "McQueen Pre-Fall 2027 ready-to-wear runway, fashion show & collection review. McQueen's studio designed a collection full of sharp tailoring, shocking blasts of color and floral embellishment. McQueen’s new creative director is set to be revealed early next month, but in the meantime the show goes on. Following the departure of designer Seán McGirr in October, the McQueen studio created this latest collection around the house codes of sharp tailoring, dark glamour and pops of embellishment. Calla lilies blossomed across the lineup, as gold embroideries on long, dark coats for men and women, or as slim, sparkling brooches on the lapels of lime green or powder blue jackets with pin-sharp lapels.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/ALEXANDER-McQUEEN-AW27-PRE-COLLECTION-HERO-LOOKBOOK-2X3_1.jpg?crop=0px%2C84px%2C2732px%2C1528px&resize=1000%2C563",
@@ -103,8 +103,8 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "wwd-way-pre-fall-2027-london-victoria-beckham-review",
@@ -113,7 +113,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "Samantha Conti",
       "excerpt": "Victoria Beckham pre-fall 2027 ready-to-wear runway, fashion show & collection review. Victoria Beckham worked a rich palette of earth tones, including mustard, olive and cinnamon, into a collection that was all about everyday elegance. Victoria Beckham has been learning a lot from her U. S. customers following the opening of a New York flagship on Mercer Street earlier this year. In an interview, she said it has made her job easier, and given her the confidence to expand the collections. “Now, we’re really seeing who our customer is because we have our own retail.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/victoria-beckham-prefall-2027-rtw-ctsy-002.jpg?crop=0px%2C0px%2C1364px%2C764px&resize=1000%2C563",
@@ -123,8 +123,8 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "wwd-on-scoops-simone-rocha-collaborates-red-20th-ann",
@@ -133,7 +133,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "Lisa Lockwood",
       "excerpt": "The collection supports The Fund for the Global Fund to fight AIDS. London-based fashion house Simone Rocha and (RED), the organization cofounded by Bono and Bobby Shriver to fight AIDS, have teamed up on a holiday collection celebrating the organization’s 20th anniversary. The Simone Rocha x (RED) collection reimagines four Rocha styles in the designer’s signature red: merino silk ankle socks with embellishment ($285), a cashmere bonnet with turbo embellishment ($530), a cashmere bonnet with embellishment ($325), a long-sleeve graphic T-shirt with rose print motif ($285), and a short-sleeve graphic T-shirt with rose print motif ($250). blogherads. adq.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/5194P40569RED_01.jpg?crop=0px%2C828px%2C3295px%2C1845px&resize=1000%2C563",
@@ -143,8 +143,8 @@
       "partner": "(RED)",
       "topicKey": "holiday-collection",
       "kind": "collection",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "wwd-on-scoops-rh-skiwear-collection-thermore-padding",
@@ -153,9 +153,9 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "Martino Carrera",
-      "excerpt": "Crafted in unexpected materials such as velvet and loden, the Rh+ 2026 collection of ski suits features Thermore’s Classic and Ecodown Fibers padding. WARM SLOPES: Italian premium skiwear and bikewear brand Rh+ has linked with Thermore to refresh its seasonal performance gear aimed at the mountains with extra warmth and insulation . The collection comprises ski suits that could easily transition toward urban environments, crafted from unusual materials such as stretch corduroy, performance velvet and technical loden, engineered to allow movement and withstand low temperatures. These are flanked by more decidedly activewear styles, such as the men’s Bimateric Velvet Jacket and women’s Highline W Jacket. blogherads.",
+      "excerpt": "Crafted in unexpected materials such as velvet and loden, the Rh+ 2026 collection of ski suits features Thermore’s Classic and Ecodown Fibers padding. WARM SLOPES: Italian premium skiwear and bikewear brand Rh+ has linked with Thermore to refresh its seasonal performance gear aimed at the mountains with extra warmth and insulation. The collection comprises ski suits that could easily transition toward urban environments, crafted from unusual materials such as stretch corduroy, performance velvet and technical loden, engineered to allow movement and withstand low temperatures. These are flanked by more decidedly activewear styles, such as the men’s Bimateric Velvet Jacket and women’s Highline W Jacket. blogherads.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/11/The-Rh-2026-skiwear-collection-featuring-Thermores-paddings.-.jpg?w=1000&h=563&crop=1",
       "imageCredit": "WWD",
       "imageCreditUrl": "https://wwd.com/fashion-news/fashion-scoops/rh-skiwear-collection-thermore-padding-1239466890/",
@@ -163,8 +163,8 @@
       "partner": "Thermore",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "ssstein-https-ssstein-com-blogs-news-fritzhansen-ssstein",
@@ -173,9 +173,9 @@
       "sourceName": "ssstein",
       "sourceUrl": "https://ssstein.com/blogs/news.atom",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T07:27:19.535Z",
+      "fetchedAt": "2026-11-30T07:41:57.536Z",
       "author": "SHIRAISHIMUST",
-      "excerpt": "ssstein official website｜stillness and motion, minimal and maximal, mode and tradition. Designer: Kiichiro Asakawa [浅川 喜一朗]",
+      "excerpt": "ssstein official website｜stillness and motion, minimal and maximal, mode and tradition. Designer: Kiichiro Asakawa [浅川 喜一朗].",
       "imageUrl": "https://ssstein.com/cdn/shop/articles/FRITZHANSEN-ssstein_01.webp?v=1795615595",
       "imageCredit": "ssstein",
       "imageCreditUrl": "https://ssstein.com/blogs/news/fritzhansen-ssstein",
@@ -183,8 +183,8 @@
       "partner": "Fritz Hansen",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-11-30T07:27:19.535Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z"
+      "fetched_at": "2026-11-30T07:41:57.536Z",
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z"
     },
     {
       "id": "wallpaper-beauty-saman-amel-mytheresa-alpine-winter-collab",
@@ -203,8 +203,8 @@
       "topicKey": "alpine-collection",
       "kind": "collection",
       "fetched_at": "2026-11-30T03:58:31.532Z",
-      "excerptCheckedAt": "2026-11-30T07:27:19.535Z",
-      "excerpt": "A new collaboration with Mytheresa sees the Swedish label bring its impeccable eye to avant- and aprés-skiwear In their second collaboration with Mytheresa, Saman Amel and Dag Granath bring their impeccable eye to avant- and aprés-skiwear for the ultimate wintertime wardrobe a]:text-inherit [&>a]:underline\"> When you purchase through links on our site, we may earn an affiliate commission. Here’s how it works . Last week, at a dinner at London ’s Cadogan Gallery, the eponymous designer behind menswear label Saman Amel – founded with his childhood friend Dag Granath in Sweden in 2015 – asserted that its collections are built on a simple premise."
+      "excerptCheckedAt": "2026-11-30T07:41:57.536Z",
+      "excerpt": "A new collaboration with Mytheresa sees the Swedish label bring its impeccable eye to avant- and aprés-skiwear. In their second collaboration with Mytheresa, Saman Amel and Dag Granath bring their impeccable eye to avant- and aprés-skiwear for the ultimate wintertime wardrobe. Last week, at a dinner at London’s Cadogan Gallery, the eponymous designer behind menswear label Saman Amel – founded with his childhood friend Dag Granath in Sweden in 2015 – asserted that its collections are built on a simple premise. ‘It’s really just what me and Dag want to wear,’ he said to the assembled guests, who had come to celebrate the launch of a new collaboration with German e-retailer Mytheresa."
     }
   ]
 }

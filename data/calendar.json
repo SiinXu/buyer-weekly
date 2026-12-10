@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-09T16:58:12.547Z",
-  "updatedAt": "2026-12-09T16:58:12.547Z",
+  "fetched_at": "2026-12-10T06:57:04.757Z",
+  "updatedAt": "2026-12-10T06:57:04.757Z",
   "partial": true,
   "notice": "One or more sources did not refresh. Those dates are the last good snapshot.",
   "sources": [
@@ -9,7 +9,7 @@
       "name": "Pitti Immagine",
       "url": "https://www.pittimmagine.com/en",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 3,
       "keptPrevious": false
@@ -19,7 +19,7 @@
       "name": "Première Vision Paris",
       "url": "https://paris.premierevision.com/en/",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 1,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 6,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "Camera Nazionale della Moda Italiana",
       "url": "https://www.cameramoda.it/en/",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 4,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "Tranoï",
       "url": "https://www.tranoi.com/en/",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 5,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "Lineapelle",
       "url": "https://www.lineapelle-fair.it/en/",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 3,
       "keptPrevious": false
@@ -69,7 +69,7 @@
       "name": "WSN",
       "url": "https://wsn-events.com/en/",
       "ok": true,
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
       "error": null,
       "eventCount": 9,
       "keptPrevious": false
@@ -104,7 +104,7 @@
       "imageUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
       "imageCredit": "CFDA",
       "imageCreditUrl": "https://cfda.com/home/nyfw/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://cfda.com/wp-content/uploads/2025/06/CFDA_OGImage_NYFashionWeek.jpg",
       "imageW": 2400,
       "imageH": 1256
@@ -122,10 +122,10 @@
       "sourceName": "Pitti Immagine",
       "sourceUrl": "https://www.pittimmagine.com/en",
       "id": "pitti-pitti-uomo-111-2027-01-12",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "The world’s most important platform for men’s clothing and accessory collections. Held in Florence twice a year, to discover all the latest news on the global scene. Register to visit our fairs, obtain your tickets and organize your visit.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Autumn/Winter 2027/2028",
@@ -140,10 +140,10 @@
       "sourceName": "Camera Nazionale della Moda Italiana",
       "sourceUrl": "https://www.cameramoda.it/en/",
       "id": "camera-moda-milan-fashion-week-men-s-autumn-winter-2027-2028-2027-01-15",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Official Website. Live Streaming delle sfilate Uomo collezioni SS 2027, calendario, foto in real-time e looks, social stream e news, outfit, catwalk.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "",
@@ -158,8 +158,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-salon-international-de-la-lingerie-interfiliere-paris-2027-01-16",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-sil.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/salon-international-de-la-lingerie",
@@ -181,8 +181,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-shoppe-object-paris-2027-01-16",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/whosnext/SHOPPEOBJECT_logo_final_black.png",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/shoppe-object-paris",
@@ -204,8 +204,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-who-s-next-bijorhca-2027-01-16",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/whos-next",
@@ -227,10 +227,10 @@
       "sourceName": "Lineapelle",
       "sourceUrl": "https://www.lineapelle-fair.it/en/",
       "id": "lineapelle-lineapelle-london-2027-01-19",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Leather. Lineapelle, the most important leather fair in Italy: accessories, components, synthetics and models for footwear, leather goods, garments and furniture. LINEAPELLE LONDON is held twice a year, in January and July. The trends of the Trend Selection Fashion Committee are presented to an audience of British designers and stylists.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Menswear Fall/Winter 2027-2028",
@@ -245,9 +245,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-paris-fashion-week-menswear-fall-winter-2027-2028-2027-01-19",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "",
@@ -262,10 +262,10 @@
       "sourceName": "Pitti Immagine",
       "sourceUrl": "https://www.pittimmagine.com/en",
       "id": "pitti-pitti-bimbo-104-2027-01-20",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Un piccolo guardaroba fatato, fatto di abiti e accessori che definire luxury sarebbe riduttivo. Questa sezione si caratterizza proprio per dare una visione selezionata dei brand che rivisitano il concetto di lusso. Sofisticate scelte sartoriali, materiali... Register to visit our fairs, obtain your tickets and organize your visit.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "",
@@ -280,10 +280,10 @@
       "sourceName": "Pitti Immagine",
       "sourceUrl": "https://www.pittimmagine.com/en",
       "id": "pitti-pitti-filati-100-2027-01-20",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "The leading trade event showcasing yarns for the knitting sector. Held in Florence twice a year, it features technological innovation, services for the industry and previews of future trends. Register to visit our fairs, obtain your tickets and organize your visit.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "",
@@ -298,12 +298,12 @@
       "sourceName": "Tranoï",
       "sourceUrl": "https://www.tranoi.com/en/",
       "id": "tranoi-tranoi-showcase-2027-01-20",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageCredit": "Tranoï",
       "imageCreditUrl": "https://www.tranoi.com/en/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageW": 1293,
       "imageH": 267
@@ -321,9 +321,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-haute-couture-spring-summer-2027-2027-01-25",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "",
@@ -338,8 +338,8 @@
       "sourceName": "Première Vision Paris",
       "sourceUrl": "https://paris.premierevision.com/en/",
       "id": "premiere-vision-2027-01-26",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/event/bfe538a6-3c21-f111-9a49-0022487fb441/asset/c0456b92-cdb1-f111-a6a7-000d3a20b67c/file/pvp-jan27-claim_720x335px.webp?mw=1920",
       "imageCredit": "Première Vision Paris",
       "imageCreditUrl": "https://paris.premierevision.com/en/",
@@ -362,10 +362,10 @@
       "sourceName": "Lineapelle",
       "sourceUrl": "https://www.lineapelle-fair.it/en/",
       "id": "lineapelle-lineapelle-new-york-2027-01-27",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Leather. Lineapelle, the most important leather fair in Italy: accessories, components, synthetics and models for footwear, leather goods, garments and furniture. Started in 2001, this is an event reserved to the leading manufacturers of leather, textiles, synthetics and components and targeted to the top-range American market. It is held in New York twice a year, January and July. Several designers attend the event to have a look at the latest trends before they develop their collections.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Fall/Winter 27-28",
@@ -380,12 +380,12 @@
       "sourceName": "Tranoï",
       "sourceUrl": "https://www.tranoi.com/en/",
       "id": "tranoi-tranoi-tokyo-2027-02-16",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageCredit": "Tranoï",
       "imageCreditUrl": "https://www.tranoi.com/en/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageW": 1293,
       "imageH": 267
@@ -403,10 +403,10 @@
       "sourceName": "Lineapelle",
       "sourceUrl": "https://www.lineapelle-fair.it/en/",
       "id": "lineapelle-lineapelle-2027-02-23",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Leather. Lineapelle, the most important leather fair in Italy: accessories, components, synthetics and models for footwear, leather goods, garments and furniture. LINEAPELLE is the most important international exhibition dedicated to leather, accessories, components, synthetics and models for footwear, leather goods, garments and furniture. The fair system represented by LINEAPELLE and its connected \"niche\" events showcases the high quality of the exhibiting companies, with their outstanding style and customer service. Launched in 1981, it has become the most qualified international exhibition of leather and accessories, components, synthetics for footwear, leather goods, garments and furniture.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Autumn/Winter 2027/2028",
@@ -421,10 +421,10 @@
       "sourceName": "Camera Nazionale della Moda Italiana",
       "sourceUrl": "https://www.cameramoda.it/en/",
       "id": "camera-moda-milan-fashion-week-autumn-winter-2027-2028-2027-02-23",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Official Website. Live Streaming delle sfilate Donna collezioni SS 2027, Sfilate SS 2027, calendario, foto in real-time e looks, social stream e news, outfit, catwalk.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Womenswear Fall/Winter 2027-2028",
@@ -439,9 +439,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-paris-fashion-week-womenswear-fall-winter-2027-2028-2027-03-01",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Fall/Winter 27-28",
@@ -456,12 +456,12 @@
       "sourceName": "Tranoï",
       "sourceUrl": "https://www.tranoi.com/en/",
       "id": "tranoi-tranoi-paris-2027-03-04",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageCredit": "Tranoï",
       "imageCreditUrl": "https://www.tranoi.com/en/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageW": 1293,
       "imageH": 267
@@ -479,8 +479,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-matter-and-shape-2027-03-05",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-WSN.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/matter-and-shape",
@@ -502,8 +502,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-premiere-classe-2027-03-05",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-premiere-classe.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/premiere-classe",
@@ -525,10 +525,10 @@
       "sourceName": "Camera Nazionale della Moda Italiana",
       "sourceUrl": "https://www.cameramoda.it/en/",
       "id": "camera-moda-milan-fashion-week-men-s-spring-summer-2028-2027-06-18",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Official Website. Live Streaming delle sfilate Uomo collezioni SS 2027, calendario, foto in real-time e looks, social stream e news, outfit, catwalk.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Menswear Spring/Summer 2028",
@@ -543,9 +543,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-paris-fashion-week-menswear-spring-summer-2028-2027-06-22",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Haute Couture Fall/Winter 2027-2028",
@@ -560,9 +560,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-haute-couture-fall-winter-2027-2028-2027-07-05",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Spring/Summer 28",
@@ -577,12 +577,12 @@
       "sourceName": "Tranoï",
       "sourceUrl": "https://www.tranoi.com/en/",
       "id": "tranoi-tranoi-tokyo-2027-09-01",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageCredit": "Tranoï",
       "imageCreditUrl": "https://www.tranoi.com/en/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageW": 1293,
       "imageH": 267
@@ -600,8 +600,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-interfiliere-paris-2027-09-04",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-interfiliere-paris.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/interfiliere-paris",
@@ -623,8 +623,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-shoppe-object-paris-2027-09-04",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/whosnext/SHOPPEOBJECT_logo_final_black.png",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/shoppe-object-paris",
@@ -646,8 +646,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-who-s-next-bijorhca-2027-09-04",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-whosnext.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/whos-next",
@@ -669,10 +669,10 @@
       "sourceName": "Camera Nazionale della Moda Italiana",
       "sourceUrl": "https://www.cameramoda.it/en/",
       "id": "camera-moda-milan-fashion-week-spring-summer-2028-2027-09-21",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "excerpt": "Official Website. Live Streaming delle sfilate Donna collezioni SS 2027, Sfilate SS 2027, calendario, foto in real-time e looks, social stream e news, outfit, catwalk.",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Womenswear Spring/Summer 2028",
@@ -687,9 +687,9 @@
       "sourceName": "FHCM",
       "sourceUrl": "https://www.fhcm.paris/en/upcoming-seasons-and-previous-editions",
       "id": "fhcm-paris-fashion-week-womenswear-spring-summer-2028-2027-09-27",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z"
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z"
     },
     {
       "season": "Spring/Summer 28",
@@ -704,12 +704,12 @@
       "sourceName": "Tranoï",
       "sourceUrl": "https://www.tranoi.com/en/",
       "id": "tranoi-tranoi-paris-2027-09-30",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageCredit": "Tranoï",
       "imageCreditUrl": "https://www.tranoi.com/en/",
-      "excerptCheckedAt": "2026-12-09T16:58:12.547Z",
+      "excerptCheckedAt": "2026-12-10T06:57:04.757Z",
       "imageSrcUrl": "https://api-frontassets.inwink.com/community/994b0382-7622-ef11-86d2-6045bd9a6b3d/asset/49cf933c-f257-f011-8f7c-000d3a2e1c0a/file/0e27ca2f-5b79-4875-e4f8-66776f8e0f14",
       "imageW": 1293,
       "imageH": 267
@@ -727,8 +727,8 @@
       "sourceName": "WSN",
       "sourceUrl": "https://wsn-events.com/en/",
       "id": "wsn-premiere-classe-2027-10-01",
-      "fetchedAt": "2026-12-09T16:58:12.547Z",
-      "fetched_at": "2026-12-09T16:58:12.547Z",
+      "fetchedAt": "2026-12-10T06:57:04.757Z",
+      "fetched_at": "2026-12-10T06:57:04.757Z",
       "imageUrl": "https://wsn-events.com/storage/app/media/default/svg/logo-premiere-classe.svg",
       "imageCredit": "WSN",
       "imageCreditUrl": "https://wsn-events.com/en/events/premiere-classe",

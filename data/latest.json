@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-23T19:06:51.341Z",
-  "updatedAt": "2026-12-23T19:06:51.341Z",
+  "fetched_at": "2026-12-23T23:45:09.863Z",
+  "updatedAt": "2026-12-23T23:45:09.863Z",
   "partial": false,
   "notice": null,
   "sources": [
@@ -9,7 +9,7 @@
       "name": "WWD",
       "url": "https://wwd.com/fashion-news/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 3,
       "keptPrevious": false
@@ -19,7 +19,7 @@
       "name": "Wallpaper",
       "url": "https://www.wallpaper.com/feeds/rss",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FashionUnited",
       "url": "https://fashionunited.com/sitemap.xml",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "ssstein",
       "url": "https://ssstein.com/blogs/news.atom",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "The Industry",
       "url": "https://www.theindustry.fashion/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/rss.xml",
       "ok": true,
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -73,7 +73,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-12-23",
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "author": "Madison Collins",
       "excerpt": "Veronica Beard, Derek Lam and others are taking inspiration from travel destinations for their prints. The contemporary market is going on vacation, and it’s bringing prints along with it. While elevated basics have a place in every wardrobe, the pre-fall collections are taking inspiration from destinations near and far to refresh their print vocabulary. “Easy to pack” was creative director Robert Rodriguez’s mantra for the Derek Lam pre-fall collection. Related Articles Fashion Show Reviews Quick Takes From the Pre-Fall 2027 Luxury and Alternative Collections Fashion Show Reviews Eveningwear'Touches Grass' for Pre-Fall 2027.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/12/split-image-1920.jpeg",
@@ -83,9 +83,8 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-12-23T19:06:51.341Z",
+      "fetched_at": "2026-12-23T23:45:09.863Z",
       "excerptCheckedAt": "2026-12-23T19:06:51.341Z",
-      "imageFetchedAt": "2026-12-23T19:06:51.341Z",
       "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/12/split-image-1920.jpeg?w=1000&h=563&crop=1",
       "imageW": 1920,
       "imageH": 1080
@@ -97,7 +96,7 @@
       "sourceName": "FashionUnited",
       "sourceUrl": "https://fashionunited.com/sitemap.xml",
       "publishedAt": "2026-12-23",
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "author": "",
       "excerpt": "Karen Millen announces its return to the bridal market with'The Art of Forever', a wedding wear collection launching online on December 26. Karen Millen is re-entering the bridal market with the launch of a new collection, ‘The Art of Forever’, extending the British fashion brand’s occasionwear offering into wedding dressing. Positioned around craftsmanship, tailoring and contemporary femininity, the collection is designed to cater to a range of celebrations, from intimate city ceremonies and destination weddings to events beyond the wedding day itself. The relaunch draws on Karen Millen’s heritage in occasionwear, with the brand aiming to offer modern brides alternatives that reflect their individual style and approach to getting married.",
       "imageUrl": "",
@@ -107,8 +106,8 @@
       "partner": "new",
       "topicKey": "collaboration",
       "kind": "collaboration",
-      "fetched_at": "2026-12-23T19:06:51.341Z",
-      "excerptCheckedAt": "2026-12-23T19:06:51.341Z"
+      "fetched_at": "2026-12-23T23:45:09.863Z",
+      "excerptCheckedAt": "2026-12-23T23:45:09.863Z"
     },
     {
       "id": "wwd--reviews-pre-fall-2027-luxury-alternative-collec",
@@ -117,7 +116,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-12-22",
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "author": "Ari Stark",
       "excerpt": "WWD editors break down a few pre-fall 2027 collections from the luxury and alternative markets. A transitional season that delivers in high summer and lasts on store racks well after the leaves turn, pre-fall runs both hot and cold. From statement-making vacationwear to more minimal jackets and knits, the collections in New York offered everything on the spectrum. Matthieu Blazy wasn’t the only one taking a Roman holiday this season. Related Articles Home The Best Home Saunas for Optimizing Your Recovery and Relaxation This Season Fashion Show Reviews Eveningwear'Touches Grass' for Pre-Fall 2027.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/12/6397-Pre-Fall-2027-Collection-Nili-Lotan-Pre-Fall-2027-Collection-Maria-McManus-Pre-Fall-2027-Collection-1920.jpg?crop=0px,6px,1920px,1074px",
@@ -127,7 +126,7 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-12-23T19:06:51.341Z",
+      "fetched_at": "2026-12-23T23:45:09.863Z",
       "excerptCheckedAt": "2026-12-22T23:16:37.320Z",
       "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/12/6397-Pre-Fall-2027-Collection-Nili-Lotan-Pre-Fall-2027-Collection-Maria-McManus-Pre-Fall-2027-Collection-1920.jpg?crop=0px%2C6px%2C1920px%2C1074px&resize=1000%2C563",
       "imageW": 1920,
@@ -140,7 +139,7 @@
       "sourceName": "WWD",
       "sourceUrl": "https://wwd.com/fashion-news/feed/",
       "publishedAt": "2026-12-21",
-      "fetchedAt": "2026-12-23T19:06:51.341Z",
+      "fetchedAt": "2026-12-23T23:45:09.863Z",
       "author": "Sandra Salibian",
       "excerpt": "Sportmax Pre-Fall 2027 ready to wear collection review. The design team tweaked easy wardrobe staples with twists, silver hardware, detachable details. Judging by the collection the Sportmax design team put together for pre-fall 2027, little twists can go a long way. For a brand under the umbrella of the Max Mara Fashion Group that is known for its expertise in all-things outerwear, the rising temperatures and unpredictable weather conditions might offer extra design challenges. Yet the team addressed warmer days with a smart lineup of easy-to-pack wardrobe staples tweaked just enough to counteract their familiarity and gain some edge.",
       "imageUrl": "https://wwd.com/wp-content/uploads/2026/12/01-SPORTMAX-PRE-FALL-2027-1.jpg?crop=0px,104px,2083px,1165px",
@@ -150,7 +149,7 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-12-23T19:06:51.341Z",
+      "fetched_at": "2026-12-23T23:45:09.863Z",
       "excerptCheckedAt": "2026-12-21T15:12:34.645Z",
       "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/12/01-SPORTMAX-PRE-FALL-2027-1.jpg?crop=0px%2C104px%2C2083px%2C1165px&resize=1000%2C563",
       "imageW": 2083,

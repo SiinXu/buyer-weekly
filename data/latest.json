@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-28T09:56:19.317Z",
-  "updatedAt": "2026-12-28T09:56:19.317Z",
+  "fetched_at": "2026-12-28T16:34:08.968Z",
+  "updatedAt": "2026-12-28T16:34:08.968Z",
   "partial": false,
   "notice": null,
   "sources": [
@@ -9,9 +9,9 @@
       "name": "WWD",
       "url": "https://wwd.com/fashion-news/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
-      "storyCount": 1,
+      "storyCount": 0,
       "keptPrevious": false
     },
     {
@@ -19,7 +19,7 @@
       "name": "Wallpaper",
       "url": "https://www.wallpaper.com/feeds/rss",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FashionUnited",
       "url": "https://fashionunited.com/sitemap.xml",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "ssstein",
       "url": "https://ssstein.com/blogs/news.atom",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "The Industry",
       "url": "https://www.theindustry.fashion/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/rss.xml",
       "ok": true,
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -73,7 +73,7 @@
       "sourceName": "Wallpaper",
       "sourceUrl": "https://www.wallpaper.com/feeds/rss",
       "publishedAt": "2026-12-28",
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
+      "fetchedAt": "2026-12-28T16:34:08.968Z",
       "author": "Jack Moss",
       "excerpt": "Wallpaper* looks forward to the next 12 months in fashion, which will see another round of changes at its upper echelons, alongside exhibitions, documentaries and brand new labels",
       "imageUrl": "https://cdn.mos.cms.futurecdn.net/oedQSTnzdjBWWh7uC4Dh6Z-1920-80.jpg",
@@ -83,31 +83,8 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-12-28T09:56:19.317Z",
+      "fetched_at": "2026-12-28T16:34:08.968Z",
       "imageSrcUrl": "https://cdn.mos.cms.futurecdn.net/oedQSTnzdjBWWh7uC4Dh6Z-1920-80.jpg",
-      "imageW": 1920,
-      "imageH": 1080
-    },
-    {
-      "id": "wwd--reviews-contemporary-market-pre-fall-2027-12395",
-      "url": "https://wwd.com/fashion-news/shows-reviews/contemporary-market-pre-fall-2027-1239510592/",
-      "sourceId": "wwd",
-      "sourceName": "WWD",
-      "sourceUrl": "https://wwd.com/fashion-news/feed/",
-      "publishedAt": "2026-12-23",
-      "fetchedAt": "2026-12-28T09:56:19.317Z",
-      "author": "Madison Collins",
-      "excerpt": "Veronica Beard, Derek Lam and others are taking inspiration from travel destinations for their prints. The contemporary market is going on vacation, and it’s bringing prints along with it. While elevated basics have a place in every wardrobe, the pre-fall collections are taking inspiration from destinations near and far to refresh their print vocabulary. “Easy to pack” was creative director Robert Rodriguez’s mantra for the Derek Lam pre-fall collection. Related Articles Fashion Show Reviews Quick Takes From the Pre-Fall 2027 Luxury and Alternative Collections Fashion Show Reviews Eveningwear'Touches Grass' for Pre-Fall 2027.",
-      "imageUrl": "https://wwd.com/wp-content/uploads/2026/12/split-image-1920.jpeg",
-      "imageCredit": "WWD",
-      "imageCreditUrl": "https://wwd.com/fashion-news/shows-reviews/contemporary-market-pre-fall-2027-1239510592/",
-      "who": "Contemporary Brands Take",
-      "partner": "",
-      "topicKey": "new-collection",
-      "kind": "collection",
-      "fetched_at": "2026-12-28T09:56:19.317Z",
-      "excerptCheckedAt": "2026-12-23T19:06:51.341Z",
-      "imageSrcUrl": "https://wwd.com/wp-content/uploads/2026/12/split-image-1920.jpeg?w=1000&h=563&crop=1",
       "imageW": 1920,
       "imageH": 1080
     }

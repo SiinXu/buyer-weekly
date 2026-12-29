@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-28T20:53:03.459Z",
-  "updatedAt": "2026-12-28T20:53:03.459Z",
+  "fetched_at": "2026-12-29T03:45:43.074Z",
+  "updatedAt": "2026-12-29T03:45:43.074Z",
   "partial": false,
   "notice": null,
   "sources": [
@@ -9,7 +9,7 @@
       "name": "WWD",
       "url": "https://wwd.com/fashion-news/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -19,7 +19,7 @@
       "name": "Wallpaper",
       "url": "https://www.wallpaper.com/feeds/rss",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 1,
       "keptPrevious": false
@@ -29,7 +29,7 @@
       "name": "FashionUnited",
       "url": "https://fashionunited.com/sitemap.xml",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -39,7 +39,7 @@
       "name": "ssstein",
       "url": "https://ssstein.com/blogs/news.atom",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -49,7 +49,7 @@
       "name": "The Industry",
       "url": "https://www.theindustry.fashion/feed/",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -59,7 +59,7 @@
       "name": "FHCM",
       "url": "https://www.fhcm.paris/en/rss.xml",
       "ok": true,
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "error": null,
       "storyCount": 0,
       "keptPrevious": false
@@ -73,7 +73,7 @@
       "sourceName": "Wallpaper",
       "sourceUrl": "https://www.wallpaper.com/feeds/rss",
       "publishedAt": "2026-12-28",
-      "fetchedAt": "2026-12-28T20:53:03.459Z",
+      "fetchedAt": "2026-12-29T03:45:43.074Z",
       "author": "Jack Moss",
       "excerpt": "Wallpaper* looks forward to the next 12 months in fashion, which will see another round of changes at its upper echelons, alongside exhibitions, documentaries and brand new labels",
       "imageUrl": "https://cdn.mos.cms.futurecdn.net/oedQSTnzdjBWWh7uC4Dh6Z-1920-80.jpg",
@@ -83,7 +83,7 @@
       "partner": "",
       "topicKey": "new-collection",
       "kind": "collection",
-      "fetched_at": "2026-12-28T20:53:03.459Z",
+      "fetched_at": "2026-12-29T03:45:43.074Z",
       "imageSrcUrl": "https://cdn.mos.cms.futurecdn.net/oedQSTnzdjBWWh7uC4Dh6Z-1920-80.jpg",
       "imageW": 1920,
       "imageH": 1080
